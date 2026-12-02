@@ -150,5 +150,17 @@
   "email.reset.subject": "Recuperar a palavra-passe da Nutaveo",
   "email.reset.body": "Recebemos um pedido para mudar a tua palavra-passe. O link é válido durante 1 hora.",
   "email.reset.button": "Escolher nova palavra-passe",
-  "email.reset.ignore": "Se não pediste isto, ignora este email. A tua palavra-passe continua igual."
+  "email.reset.ignore": "Se não pediste isto, ignora este email. A tua palavra-passe continua igual.",
+  "market.title": "País e preço",
+  "market.country": "País",
+  "market.price": "Subscrição anual: {price}",
+  "market.taxIncluded": "IVA incluído",
+  "market.taxExtra": "Ao preço soma-se o imposto local, quando existir.",
+  "market.units": "Medidas",
+  "market.changeHint": "O país muda o preço, a moeda e as medidas. Para o mudar, edita o perfil.",
+  "units.metric": "Métricas (cm, kg)",
+  "units.imperial": "Imperiais (pés, polegadas, libras)",
+  "profile.heightFt": "Altura (pés)",
+  "profile.heightIn": "Polegadas",
+  "profile.weightLb": "Peso (lb)"
 }
