@@ -1,0 +1,19 @@
+{
+  "app.name": "Nutaveo",
+  "app.tagline": "Saber o que você come é o primeiro passo para a sua saúde.",
+  "app.install": "Instalar no celular",
+  "app.comingSoon": "Em breve",
+  "app.language": "Idioma",
+  "module.login": "Entrar",
+  "module.plate": "Leitura de prato",
+  "module.supermarket": "Supermercado",
+  "module.recipes": "Receitas",
+  "module.dictionary": "Dicionário de alimentos",
+  "module.waste": "Desperdício de alimentos",
+  "module.diabetes": "Entenda o diabetes",
+  "module.exercise": "Exercício físico",
+  "module.hazards": "Perigos alimentares",
+  "module.additives": "Aditivos",
+  "module.tips": "Dicas de alimentação",
+  "disclaimer": "A Nutaveo informa e educa. Não substitui a orientação do seu médico."
+}

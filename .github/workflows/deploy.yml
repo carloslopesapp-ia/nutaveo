@@ -1,0 +1,45 @@
+# Publica tudo na Cloudflare sempre que o ramo main muda.
+# Precisa de dois segredos no GitHub (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Ver docs/FASE-0.md.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Confirmar segredos da Cloudflare
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Faltam os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Ver docs/FASE-0.md."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Publicar api.nutaveo.com
+        run: pnpm --filter @nutaveo/api run deploy
+      - name: Publicar app.nutaveo.com
+        run: pnpm --filter @nutaveo/app run deploy
+      - name: Publicar admin.nutaveo.com
+        run: pnpm --filter @nutaveo/admin run deploy
+      - name: Publicar help.nutaveo.com
+        run: pnpm --filter @nutaveo/help run deploy
+      - name: Publicar nutaveo.com
+        run: pnpm --filter @nutaveo/site run deploy

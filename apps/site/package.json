@@ -1,0 +1,19 @@
+{
+  "name": "@nutaveo/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@nutaveo/i18n": "workspace:*",
+    "astro": "^7.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "wrangler": "^4.170.0"
+  }
+}

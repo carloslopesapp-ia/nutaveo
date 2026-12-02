@@ -1,0 +1,11 @@
+// admin.nutaveo.com: backoffice (conteúdos, utilizadores). Protegido por Cloudflare Access.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "nutaveo-admin",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "admin.nutaveo.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

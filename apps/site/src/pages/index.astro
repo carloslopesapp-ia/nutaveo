@@ -1,0 +1,22 @@
+---
+import { t } from "@nutaveo/i18n";
+const locale = "pt-PT";
+const appUrl = "https://app.nutaveo.com";
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nutaveo: educação alimentar</title>
+    <meta name="description" content={t(locale, "app.tagline")} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nutaveo.com/" />
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px;">
+    <h1 style="color: #2e7d4f;">Nutaveo</h1>
+    <p>{t(locale, "app.tagline")}</p>
+    <p>Página em construção. As páginas de cada funcionalidade e os 5 idiomas chegam na Fase 5.</p>
+    <p><a href={appUrl} style="display:inline-block;background:#2e7d4f;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;">{t(locale, "app.install")}</a></p>
+  </body>
+</html>

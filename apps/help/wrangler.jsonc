@@ -1,0 +1,8 @@
+// help.nutaveo.com: páginas de ajuda ao utilizador.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "nutaveo-help",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "help.nutaveo.com", "custom_domain": true }],
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
