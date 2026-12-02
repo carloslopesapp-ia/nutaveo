@@ -7,6 +7,12 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
+      workbox: {
+        // Módulo 4: o leitor de códigos (ZXing, ~1 MB) só se descarrega quando é preciso (iPhone),
+        // e fica guardado depois da primeira vez.
+        globIgnores: ["**/*.wasm"],
+        runtimeCaching: [{ urlPattern: /\.wasm$/, handler: "CacheFirst", options: { cacheName: "nutaveo-wasm" } }],
+      },
       includeAssets: ["favicon.png", "apple-touch-icon.png", "logo-word.png", "logo.png"],
       manifest: {
         name: "Nutaveo",

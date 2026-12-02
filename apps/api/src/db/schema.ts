@@ -252,3 +252,120 @@ export const plateReading = pgTable(
   },
   (t) => [index("plate_reading_user_created_idx").on(t.userId, t.createdAt)],
 );
+
+// ---------- Módulo 4: supermercado ----------
+
+/**
+ * Tabelas oficiais de composição de alimentos (a "estante": um livro por país).
+ * Valores por 100 g de parte comestível. Carregadas pelo script scripts/import-foods.ts.
+ * source: insa, bedca, taco, cofid, usda (ver LICENSED_FOOD_TABLES em @nutaveo/domain).
+ */
+export const foodComposition = pgTable(
+  "food_composition",
+  {
+    id: serial("id").primaryKey(),
+    source: text("source").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    /** JSON: Nutrients por 100 g. */
+    per100g: text("per100g").notNull(),
+  },
+  (t) => [uniqueIndex("food_composition_source_code_uq").on(t.source, t.code), index("food_composition_source_idx").on(t.source)],
+);
+
+/**
+ * Cada leitura de um produto (fresco ou embalado). Valores por 100 g.
+ * Os conselhos NÃO se guardam (dependem dos dados de saúde): calculam-se ao mostrar.
+ */
+export const productReading = pgTable(
+  "product_reading",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** fresh | packaged */
+    kind: text("kind").notNull(),
+    name: text("name").notNull(),
+    brand: text("brand"),
+    barcode: text("barcode"),
+    detail: text("detail"),
+    isDrink: boolean("is_drink").notNull().default(false),
+    /** insa, bedca, taco, cofid, usda, off, label, estimate */
+    source: text("source").notNull(),
+    foodCode: text("food_code"),
+    /** JSON: Nutrients por 100 g. */
+    per100g: text("per100g").notNull(),
+    /** Termos de procura na tabela (frescos), para poder trocar o alimento. JSON: string[]. */
+    searchTerms: text("search_terms"),
+    ingredients: text("ingredients"),
+    /** JSON: Allergen[] */
+    allergens: text("allergens").notNull().default("[]"),
+    /** JSON: códigos E (ex.: ["E330","E211"]) */
+    additives: text("additives").notNull().default("[]"),
+    nutriScore: text("nutri_score"),
+    /** Validade: AAAA-MM-DD e tipo (use_by | best_before). */
+    expiryDate: text("expiry_date"),
+    expiryKind: text("expiry_kind"),
+    /** Modelo de IA usado (null quando veio só do Open Food Facts). */
+    model: text("model"),
+    photoKey: text("photo_key"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("product_reading_user_created_idx").on(t.userId, t.createdAt)],
+);
+
+/** Supermercados de cada pessoa (criados na hora, na janela dos interesses). */
+export const supermarket = pgTable(
+  "supermarket",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** Nome em minúsculas, para não haver "Continente" e "continente" repetidos. */
+    nameKey: text("name_key").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("supermarket_user_name_uq").on(t.userId, t.nameKey)],
+);
+
+/**
+ * Lista de interesses: "vi isto, um dia compro". O mesmo nome pode repetir-se
+ * em supermercados diferentes (ex.: o mesmo azeite no Continente e no Pingo Doce).
+ */
+export const interestItem = pgTable(
+  "interest_item",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    priceMinor: integer("price_minor"),
+    currency: text("currency"),
+    supermarketId: text("supermarket_id").references(() => supermarket.id, { onDelete: "set null" }),
+    /** Foto no R2 (fica enquanto o item existir). */
+    photoKey: text("photo_key"),
+    readingId: text("reading_id").references(() => productReading.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("interest_item_user_idx").on(t.userId)],
+);
+
+/** Lista de compras: texto livre ou um item dos interesses. */
+export const shoppingItem = pgTable(
+  "shopping_item",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    text: text("text").notNull(),
+    done: boolean("done").notNull().default(false),
+    interestId: text("interest_id").references(() => interestItem.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("shopping_item_user_idx").on(t.userId)],
+);

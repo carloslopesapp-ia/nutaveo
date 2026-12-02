@@ -11,11 +11,13 @@ import { fakeProvider } from "../src/payments/fake";
 import { fakeVision } from "../src/vision/fake";
 import { memoryStore } from "../src/storage/photos";
 import type { PlateVision } from "../src/vision/types";
+import { fakeProductVision, type ProductVision } from "../src/vision/products";
+import { memoryCatalog, type ProductCatalog } from "../src/catalog/openfoodfacts";
 
 export const ORIGIN = "http://localhost:5173";
 export const HEALTH_KEY = btoa(String.fromCharCode(...new Uint8Array(32).map((_, i) => i + 1)));
 
-export async function setup(opts: { vision?: PlateVision | null } = {}) {
+export async function setup(opts: { vision?: PlateVision | null; productVision?: ProductVision | null; catalog?: ProductCatalog } = {}) {
   const client = new PGlite();
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: new URL("../migrations", import.meta.url).pathname });
@@ -33,6 +35,8 @@ export async function setup(opts: { vision?: PlateVision | null } = {}) {
   const payments = fakeProvider("webhook-secret-de-teste");
   const vision = opts.vision === undefined ? fakeVision() : opts.vision;
   const photos = memoryStore();
+  const productVision = opts.productVision === undefined ? fakeProductVision() : opts.productVision;
+  const catalog = opts.catalog ?? memoryCatalog();
   const app = createApp(() => ({
     db: db as unknown as Db,
     auth,
@@ -43,6 +47,8 @@ export async function setup(opts: { vision?: PlateVision | null } = {}) {
     apiOrigin: "http://localhost:8787",
     vision,
     photos,
+    productVision,
+    catalog,
   }));
   const env = {};
 
@@ -74,7 +80,7 @@ export async function setup(opts: { vision?: PlateVision | null } = {}) {
     return { req, jar, upload };
   }
 
-  return { db, client, outbox, app, browser, payments, env, vision, photos };
+  return { db, client, outbox, app, browser, payments, env, vision, photos, productVision, catalog };
 }
 
 export function linkFrom(email: Email): string {

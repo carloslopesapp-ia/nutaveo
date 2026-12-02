@@ -11,6 +11,8 @@ export class ApiError extends Error {
   constructor(
     public status: number,
     public code: string,
+    /** Corpo da resposta (ex.: { barcode } quando o código não existe). */
+    public body: unknown = null,
   ) {
     super(code);
   }
@@ -24,7 +26,7 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const data = (await res.json().catch(() => null)) as { code?: string; error?: string } | null;
-  if (!res.ok) throw new ApiError(res.status, data?.code ?? data?.error ?? "unknown");
+  if (!res.ok) throw new ApiError(res.status, data?.code ?? data?.error ?? "unknown", data);
   return data as T;
 }
 
@@ -58,10 +60,10 @@ export function errorMessage(e: unknown): MessageKey {
 export const appUrl = (path: string) => location.origin + path;
 
 /** Envia uma foto (corpo binário). Módulo 3. */
-export async function apiUpload<T = unknown>(path: string, blob: Blob): Promise<T> {
-  const res = await fetch(API_URL + path, { method: "POST", credentials: "include", headers: { "Content-Type": blob.type }, body: blob });
+export async function apiUpload<T = unknown>(path: string, blob: Blob, method: "POST" | "PUT" = "POST"): Promise<T> {
+  const res = await fetch(API_URL + path, { method, credentials: "include", headers: { "Content-Type": blob.type }, body: blob });
   const data = (await res.json().catch(() => null)) as { error?: string } | null;
-  if (!res.ok) throw new ApiError(res.status, data?.error ?? "unknown");
+  if (!res.ok) throw new ApiError(res.status, data?.error ?? "unknown", data);
   return data as T;
 }
 

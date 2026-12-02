@@ -16,6 +16,10 @@ import type { PaymentProvider } from "./payments/types";
 import type { PlateVision } from "./vision/types";
 import type { PhotoStore } from "./storage/photos";
 import { plates } from "./routes/plates";
+import { products } from "./routes/products";
+import { interests, shopping, supermarkets } from "./routes/lists";
+import type { ProductVision } from "./vision/products";
+import type { ProductCatalog } from "./catalog/openfoodfacts";
 
 export type Deps = {
   db: Db;
@@ -27,6 +31,8 @@ export type Deps = {
   apiOrigin: string;
   vision: PlateVision | null;
   photos: PhotoStore;
+  productVision: ProductVision | null;
+  catalog: ProductCatalog;
 };
 
 export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
@@ -48,6 +54,8 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
     c.set("apiOrigin", deps.apiOrigin);
     c.set("vision", deps.vision);
     c.set("photos", deps.photos);
+    c.set("productVision", deps.productVision);
+    c.set("catalog", deps.catalog);
     return cors({ origin: deps.allowedOrigins, credentials: true, allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] })(
       c,
       next,
@@ -65,6 +73,10 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
   app.on(["GET", "POST"], "/auth/*", (c) => c.var.auth.handler(c.req.raw));
   app.route("/me/billing", billing);
   app.route("/me/plates", plates);
+  app.route("/me/products", products);
+  app.route("/me/supermarkets", supermarkets);
+  app.route("/me/interests", interests);
+  app.route("/me/shopping", shopping);
   app.route("/me", me);
   app.route("/payments", webhooks);
   app.route("/market", market);

@@ -17,20 +17,7 @@ import {
 import { Camera, CircleCheck, ImageUp, Info, Pencil, Trash2, TriangleAlert } from "lucide-react";
 import { ApiError, api, apiImage, apiUpload } from "../api";
 import { useLocale, useT } from "../i18n";
-
-const MAX_SIDE = 1600;
-
-/** Reduz a foto e tira os metadados (incl. GPS): o canvas só guarda os píxeis. */
-async function shrink(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob"))), "image/jpeg", 0.85));
-}
+import { shrink } from "../photo";
 
 function errorKey(e: unknown): MessageKey {
   if (!(e instanceof ApiError)) return "plate.error.vision";

@@ -12,7 +12,7 @@ export type AppModule = { id: string; number: number; label: MessageKey; icon: L
 
 export const modules: AppModule[] = [
   { id: "plate", number: 3, label: "module.plate", icon: UtensilsCrossed, ready: true },
-  { id: "supermarket", number: 4, label: "module.supermarket", icon: ShoppingCart, ready: false },
+  { id: "supermarket", number: 4, label: "module.supermarket", icon: ShoppingCart, ready: true },
   { id: "recipes", number: 5, label: "module.recipes", icon: Salad, ready: false },
   { id: "dictionary", number: 6, label: "module.dictionary", icon: BookOpen, ready: false },
   { id: "waste", number: 7, label: "module.waste", icon: Recycle, ready: false },

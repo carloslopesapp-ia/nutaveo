@@ -124,7 +124,10 @@ plates.delete("/:id", async (c) => {
 });
 
 plates.delete("/", async (c) => {
-  await c.var.photos.deleteUser(c.var.userId);
+  // Só as fotos dos pratos (as do supermercado e dos interesses ficam).
+  const rows = await c.var.db.select({ photoKey: plateReading.photoKey }).from(plateReading).where(eq(plateReading.userId, c.var.userId));
+  const keys = rows.flatMap((r) => (r.photoKey ? [r.photoKey] : []));
+  if (keys.length) await c.var.photos.delete(keys);
   await c.var.db.delete(plateReading).where(eq(plateReading.userId, c.var.userId));
   return c.json({ ok: true });
 });

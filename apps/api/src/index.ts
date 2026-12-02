@@ -6,6 +6,9 @@ import { cloudflareSender, logSender } from "./email";
 import { eupagoProvider } from "./payments/eupago";
 import { sendRenewalReminders } from "./services/billing";
 import { expireOldPhotos } from "./services/plates";
+import { expireOldProductPhotos } from "./services/products";
+import { claudeProductVision } from "./vision/products";
+import { openFoodFacts } from "./catalog/openfoodfacts";
 import { claudeVision } from "./vision/claude";
 import { r2Store } from "./storage/photos";
 
@@ -18,6 +21,8 @@ type Env = {
   EUPAGO_SANDBOX: string;
   /** Módulo 3: modelo de IA que lê os pratos (decisão do Carlos: claude-sonnet-5-5). */
   AI_MODEL: string;
+  /** Módulo 4: modelo para tarefas simples (ler a data de validade): claude-haiku-5-5. */
+  AI_MODEL_FAST: string;
   /** Segredos (Cloudflare → Workers → nutaveo-api → Settings → Variables and Secrets). */
   DATABASE_URL: string;
   BETTER_AUTH_SECRET: string;
@@ -47,6 +52,10 @@ function depsFor(env: Env) {
         : null,
     vision: env.ANTHROPIC_API_KEY ? claudeVision({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL }) : null,
     photos: r2Store(env.PLATES),
+    productVision: env.ANTHROPIC_API_KEY
+      ? claudeProductVision({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL, fastModel: env.AI_MODEL_FAST })
+      : null,
+    catalog: openFoodFacts(),
     auth: createAuth({
       db,
       secret: env.BETTER_AUTH_SECRET,
@@ -61,11 +70,12 @@ const app = createApp<Env>(depsFor);
 
 export default {
   fetch: app.fetch,
-  /** Todos os dias às 9h (UTC): lembretes de renovação (30, 7 e 1 dia antes) e fotos de pratos com mais de 30 dias. */
+  /** Todos os dias às 9h (UTC): lembretes de renovação (30, 7 e 1 dia antes) e fotos de pratos e produtos com mais de 30 dias. */
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
     const send = env.EMAIL ? cloudflareSender(env.EMAIL, env.EMAIL_FROM) : logSender;
     const db = neonDb(env.DATABASE_URL);
     ctx.waitUntil(sendRenewalReminders(db, send, env.APP_ORIGIN).then((n) => console.log("lembretes enviados", n)));
     ctx.waitUntil(expireOldPhotos(db, r2Store(env.PLATES)).then((n) => console.log("fotos apagadas", n)));
+    ctx.waitUntil(expireOldProductPhotos(db, r2Store(env.PLATES)).then((n) => console.log("fotos de produtos apagadas", n)));
   },
 } satisfies ExportedHandler<Env>;
