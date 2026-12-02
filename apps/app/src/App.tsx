@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { locales, localeNames, matchLocale, t, isLocale, type Locale, type MessageKey } from "@nutaveo/i18n";
-import type { MeResponse } from "@nutaveo/domain";
+import { locales, localeNames, matchLocale, refineLocale, t, isLocale, type Locale, type MessageKey } from "@nutaveo/i18n";
+import { markets, type Country, type MeResponse } from "@nutaveo/domain";
 import { modules } from "./modules";
 import { ApiError, api } from "./api";
 import { LocaleContext } from "./i18n";
@@ -12,15 +12,18 @@ import { House, UserRound } from "lucide-react";
 
 const STORAGE_KEY = "nutaveo.locale";
 
-function initialLocale(): Locale {
+function savedLocale(): Locale | null {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && isLocale(saved)) return saved;
   } catch {
     // localStorage indisponível (modo privado): usa o idioma do browser.
   }
-  return matchLocale(navigator.languages ?? [navigator.language]);
+  return null;
 }
+
+const browserLocale = () => matchLocale(navigator.languages ?? [navigator.language]);
+const initialLocale = (): Locale => savedLocale() ?? browserLocale();
 
 /** Lê o que os links dos emails trazem no endereço (confirmação, recuperação). */
 function readUrl(): { mode: AuthMode; token?: string; notice?: MessageKey } {
@@ -50,6 +53,9 @@ export function App() {
   const [me, setMe] = useState<MeResponse | null | undefined>(undefined);
   const [view, setView] = useState<View>("home");
   const [entry, setEntry] = useState(readUrl);
+  /** País sugerido pela API (onde a pessoa está), usado até haver um no perfil. */
+  const [suggestedCountry, setSuggestedCountry] = useState<Country | null>(null);
+  const [hadSavedLocale] = useState(() => savedLocale() !== null);
 
   const loadMe = useCallback(async () => {
     try {
@@ -63,6 +69,17 @@ export function App() {
   useEffect(() => {
     void loadMe();
   }, [loadMe]);
+
+  // Módulo 2: de que país é a pessoa? Afina o idioma (ex.: "pt" no Brasil -> pt-BR).
+  useEffect(() => {
+    api<{ detected: Country | null; suggested: Country }>("GET", "/market").then(
+      (m) => {
+        setSuggestedCountry(m.suggested);
+        if (!hadSavedLocale && m.detected) setLocale((l) => refineLocale(l, markets[m.detected!].locale));
+      },
+      () => undefined,
+    );
+  }, [hadSavedLocale]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -104,6 +121,7 @@ export function App() {
     content = (
       <Profile
         consents={me.consents}
+        suggestedCountry={suggestedCountry}
         onDone={async () => {
           await loadMe();
           setView("home");

@@ -128,6 +128,7 @@ legend { font-weight: 600; font-size: 13px; padding: 0 6px; }
 .tag { font-size: 12px; font-weight: 600; color: var(--nt-seed); white-space: nowrap; }
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
+.row > label { flex: 1; min-width: 0; }
 
 /* Conta */
 .setting {

@@ -15,7 +15,7 @@
 import { Hono } from "hono";
 import { asc, desc, eq } from "drizzle-orm";
 import { isLocale } from "@nutaveo/i18n";
-import { CONSENT_VERSIONS, consentTypes, type ConsentState, type ConsentType, type HealthData, type MeResponse, type Profile } from "@nutaveo/domain";
+import { CONSENT_VERSIONS, consentTypes, isCountry, type ConsentState, type ConsentType, type HealthData, type MeResponse, type Profile } from "@nutaveo/domain";
 import type { AppEnv } from "../context";
 import { schema } from "../db/client";
 import { decryptJson, encryptJson } from "../crypto";
@@ -78,6 +78,7 @@ me.get("/", async (c) => {
   const consents = await consentState(c, userId);
   const body: MeResponse = {
     user: { id: u!.id, name: u!.name, email: u!.email, emailVerified: u!.emailVerified, locale: u!.locale },
+    country: isCountry(p?.country) ? p.country : null,
     consents,
     termsAccepted: consents.terms.current,
     profileComplete: Boolean(p?.birthYear && p.country),

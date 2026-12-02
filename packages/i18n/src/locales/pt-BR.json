@@ -150,5 +150,17 @@
   "email.reset.subject": "Recuperar a senha da Nutaveo",
   "email.reset.body": "Recebemos um pedido para mudar sua senha. O link vale por 1 hora.",
   "email.reset.button": "Escolher nova senha",
-  "email.reset.ignore": "Se você não pediu isso, ignore este e-mail. Sua senha continua a mesma."
+  "email.reset.ignore": "Se você não pediu isso, ignore este e-mail. Sua senha continua a mesma.",
+  "market.title": "País e preço",
+  "market.country": "País",
+  "market.price": "Assinatura anual: {price}",
+  "market.taxIncluded": "Impostos incluídos",
+  "market.taxExtra": "O imposto local é somado ao preço, quando houver.",
+  "market.units": "Medidas",
+  "market.changeHint": "O país muda o preço, a moeda e as medidas. Para mudar, edite o perfil.",
+  "units.metric": "Métricas (cm, kg)",
+  "units.imperial": "Imperiais (pés, polegadas, libras)",
+  "profile.heightFt": "Altura (pés)",
+  "profile.heightIn": "Polegadas",
+  "profile.weightLb": "Peso (lb)"
 }

@@ -150,5 +150,17 @@
   "email.reset.subject": "Reset your Nutaveo password",
   "email.reset.body": "We received a request to change your password. The link is valid for 1 hour.",
   "email.reset.button": "Choose a new password",
-  "email.reset.ignore": "If you didn't ask for this, please ignore this email. Your password stays the same."
+  "email.reset.ignore": "If you didn't ask for this, please ignore this email. Your password stays the same.",
+  "market.title": "Country and price",
+  "market.country": "Country",
+  "market.price": "Yearly subscription: {price}",
+  "market.taxIncluded": "VAT included",
+  "market.taxExtra": "Local sales tax is added where it applies.",
+  "market.units": "Units",
+  "market.changeHint": "Your country sets the price, currency and units. To change it, edit your profile.",
+  "units.metric": "Metric (cm, kg)",
+  "units.imperial": "Imperial (feet, inches, pounds)",
+  "profile.heightFt": "Height (ft)",
+  "profile.heightIn": "Inches",
+  "profile.weightLb": "Weight (lb)"
 }

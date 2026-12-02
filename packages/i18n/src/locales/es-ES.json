@@ -150,5 +150,17 @@
   "email.reset.subject": "Recuperar la contraseña de Nutaveo",
   "email.reset.body": "Hemos recibido una solicitud para cambiar tu contraseña. El enlace es válido durante 1 hora.",
   "email.reset.button": "Elegir nueva contraseña",
-  "email.reset.ignore": "Si no lo has pedido tú, ignora este correo. Tu contraseña sigue igual."
+  "email.reset.ignore": "Si no lo has pedido tú, ignora este correo. Tu contraseña sigue igual.",
+  "market.title": "País y precio",
+  "market.country": "País",
+  "market.price": "Suscripción anual: {price}",
+  "market.taxIncluded": "IVA incluido",
+  "market.taxExtra": "Al precio se suma el impuesto local, si lo hay.",
+  "market.units": "Medidas",
+  "market.changeHint": "El país cambia el precio, la moneda y las medidas. Para cambiarlo, edita el perfil.",
+  "units.metric": "Métricas (cm, kg)",
+  "units.imperial": "Imperiales (pies, pulgadas, libras)",
+  "profile.heightFt": "Altura (pies)",
+  "profile.heightIn": "Pulgadas",
+  "profile.weightLb": "Peso (lb)"
 }

@@ -96,7 +96,7 @@ describe("perfil, saúde e RGPD", () => {
     };
     expect((await b.req("PUT", "/me/profile", profile)).status).toBe(200);
     expect(await (await b.req("GET", "/me/profile")).json()).toEqual(profile);
-    expect(((await (await b.req("GET", "/me")).json()) as { profileComplete: boolean }).profileComplete).toBe(true);
+    expect(await (await b.req("GET", "/me")).json()).toMatchObject({ profileComplete: true, country: "PT" });
 
     // Saúde sem consentimento: recusado.
     const health = { conditions: ["diabetes_type2"], allergies: ["peanuts", "milk"] };

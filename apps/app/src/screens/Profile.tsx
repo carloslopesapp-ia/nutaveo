@@ -4,11 +4,17 @@ import type { MessageKey } from "@nutaveo/i18n";
 import {
   activityLevels,
   allergens,
+  cmToFtIn,
   countries,
+  ftInToCm,
+  kgToLb,
+  lbToKg,
+  markets,
   diets,
   healthConditions,
   sexes,
   type ConsentState,
+  type Country,
   type HealthData,
   type Profile as ProfileData,
 } from "@nutaveo/domain";
@@ -28,7 +34,9 @@ const empty: ProfileData = {
 
 const num = (v: string) => (v === "" ? null : Number(v));
 
-export function Profile({ consents, onDone }: { consents: ConsentState; onDone: () => void }) {
+type Props = { consents: ConsentState; suggestedCountry: Country | null; onDone: () => void };
+
+export function Profile({ consents, suggestedCountry, onDone }: Props) {
   const t = useT();
   const [step, setStep] = useState(1);
   const [p, setP] = useState<ProfileData>(empty);
@@ -38,9 +46,19 @@ export function Profile({ consents, onDone }: { consents: ConsentState; onDone: 
   const healthAllowed = consents.health_data.current;
 
   useEffect(() => {
-    api<ProfileData>("GET", "/me/profile").then(setP, () => undefined);
+    // Guarda o país sugerido se o perfil ainda não tiver um.
+    api<ProfileData>("GET", "/me/profile").then((data) => setP((old) => ({ ...data, country: data.country ?? old.country })), () => undefined);
     if (healthAllowed) api<HealthData>("GET", "/me/health").then(setHealth, () => undefined);
   }, [healthAllowed]);
+
+  // Sem país no perfil, sugere o país onde a pessoa está (Módulo 2). Nunca troca um país já escolhido.
+  useEffect(() => {
+    if (suggestedCountry) setP((old) => (old.country ? old : { ...old, country: suggestedCountry }));
+  }, [suggestedCountry]);
+
+  // Medidas do país: EUA em pés/polegadas/libras; o perfil guarda sempre cm e kg.
+  const imperial = p.country ? markets[p.country].units === "imperial" : false;
+  const ftIn = p.heightCm ? cmToFtIn(p.heightCm) : null;
 
   const set = <K extends keyof ProfileData>(k: K, v: ProfileData[K]) => setP((old) => ({ ...old, [k]: v }));
 
@@ -134,14 +152,63 @@ export function Profile({ consents, onDone }: { consents: ConsentState; onDone: 
 
       {step === 2 && (
         <div className="form">
-          <label>
-            {t("profile.height")}
-            <input type="number" inputMode="numeric" min={50} max={250} value={p.heightCm ?? ""} onChange={(e) => set("heightCm", num(e.target.value))} />
-          </label>
-          <label>
-            {t("profile.weight")}
-            <input type="number" inputMode="decimal" step="0.1" min={20} max={400} value={p.weightKg ?? ""} onChange={(e) => set("weightKg", num(e.target.value))} />
-          </label>
+          {imperial ? (
+            <>
+              <div className="row">
+                <label>
+                  {t("profile.heightFt")}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={2}
+                    max={8}
+                    value={ftIn?.ft ?? ""}
+                    onChange={(e) => {
+                      const ft = num(e.target.value);
+                      set("heightCm", ft === null ? null : ftInToCm(ft, ftIn?.in ?? 0));
+                    }}
+                  />
+                </label>
+                <label>
+                  {t("profile.heightIn")}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={11}
+                    value={ftIn?.in ?? ""}
+                    onChange={(e) => set("heightCm", ftInToCm(ftIn?.ft ?? 0, num(e.target.value) ?? 0))}
+                  />
+                </label>
+              </div>
+              <label>
+                {t("profile.weightLb")}
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  step="0.1"
+                  min={45}
+                  max={880}
+                  value={p.weightKg ? kgToLb(p.weightKg) : ""}
+                  onChange={(e) => {
+                    const lb = num(e.target.value);
+                    set("weightKg", lb === null ? null : lbToKg(lb));
+                  }}
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <label>
+                {t("profile.height")}
+                <input type="number" inputMode="numeric" min={50} max={250} value={p.heightCm ?? ""} onChange={(e) => set("heightCm", num(e.target.value))} />
+              </label>
+              <label>
+                {t("profile.weight")}
+                <input type="number" inputMode="decimal" step="0.1" min={20} max={400} value={p.weightKg ?? ""} onChange={(e) => set("weightKg", num(e.target.value))} />
+              </label>
+            </>
+          )}
           <label>
             {t("profile.activity")}
             <select value={p.activityLevel ?? ""} onChange={(e) => set("activityLevel", (e.target.value || null) as ProfileData["activityLevel"])}>

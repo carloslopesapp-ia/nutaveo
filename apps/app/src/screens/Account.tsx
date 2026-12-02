@@ -1,9 +1,9 @@
 /** A minha conta: perfil, autorizações, exportar e apagar (direitos do RGPD). */
 import { useState } from "react";
-import type { MessageKey } from "@nutaveo/i18n";
-import type { ConsentState, ConsentType, MeResponse } from "@nutaveo/domain";
+import { formatPrice, type MessageKey } from "@nutaveo/i18n";
+import { markets, type ConsentState, type ConsentType, type MeResponse } from "@nutaveo/domain";
 import { API_URL, api, errorMessage } from "../api";
-import { useT } from "../i18n";
+import { useLocale, useT } from "../i18n";
 
 type Props = {
   me: MeResponse;
@@ -15,6 +15,8 @@ type Props = {
 
 export function Account({ me, onChanged, onEditProfile, onSignOut, onDeleted }: Props) {
   const t = useT();
+  const locale = useLocale();
+  const market = me.country ? markets[me.country] : null;
   const [confirmWithdraw, setConfirmWithdraw] = useState(false);
   const [deleteCheck, setDeleteCheck] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -70,6 +72,31 @@ export function Account({ me, onChanged, onEditProfile, onSignOut, onDeleted }: 
       <button className="btn secondary" onClick={onEditProfile}>
         {t("account.editProfile")}
       </button>
+
+      {market && (
+        <>
+          <h3>{t("market.title")}</h3>
+          <div className="setting">
+            <div>
+              <strong>{t("market.country")}</strong>
+              <div className="muted small">{t(`country.${market.country}`)}</div>
+            </div>
+          </div>
+          <div className="setting">
+            <div>
+              <strong>{t("market.price", { price: formatPrice(locale, market.yearlyPriceMinor, market.currency) })}</strong>
+              <div className="muted small">{market.taxIncluded ? t("market.taxIncluded") : t("market.taxExtra")}</div>
+            </div>
+          </div>
+          <div className="setting">
+            <div>
+              <strong>{t("market.units")}</strong>
+              <div className="muted small">{t(`units.${market.units}`)}</div>
+            </div>
+          </div>
+          <p className="muted small">{t("market.changeHint")}</p>
+        </>
+      )}
 
       <h3>{t("account.consents")}</h3>
       <div className="setting">

@@ -10,6 +10,7 @@ import type { AppEnv } from "./context";
 import type { Auth } from "./auth";
 import type { Db } from "./db/client";
 import { me } from "./routes/me";
+import { market } from "./routes/market";
 
 export type Deps = { db: Db; auth: Auth; healthKey: string; allowedOrigins: string[] };
 
@@ -43,6 +44,7 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
 
   app.on(["GET", "POST"], "/auth/*", (c) => c.var.auth.handler(c.req.raw));
   app.route("/me", me);
+  app.route("/market", market);
 
   app.notFound((c) => c.json({ error: "not_found" }, 404));
   app.onError((err, c) => {

@@ -15,8 +15,8 @@ export const CONSENT_VERSIONS = {
 export type ConsentType = keyof typeof CONSENT_VERSIONS;
 export const consentTypes = Object.keys(CONSENT_VERSIONS) as ConsentType[];
 
-export const countries = ["PT", "ES", "BR", "GB", "US"] as const;
-export type Country = (typeof countries)[number];
+export * from "./markets";
+import type { Country } from "./markets";
 
 export const sexes = ["female", "male", "unspecified"] as const;
 export const activityLevels = ["sedentary", "light", "moderate", "active", "very_active"] as const;
@@ -72,6 +72,8 @@ export type ConsentState = Record<ConsentType, { granted: boolean; version: stri
 /** Resposta de GET /me: tudo o que a app precisa para decidir o ecrã seguinte. */
 export type MeResponse = {
   user: { id: string; name: string; email: string; emailVerified: boolean; locale: string };
+  /** País do perfil (mercado: preço, moeda, medidas). null até preencher o perfil. */
+  country: Country | null;
   consents: ConsentState;
   /** true quando os Termos (versão atual) foram aceites. */
   termsAccepted: boolean;
