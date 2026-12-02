@@ -1,0 +1,11 @@
+// nutaveo.com: site público (páginas estáticas geradas pelo Astro).
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "nutaveo-site",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "nutaveo.com", "custom_domain": true },
+    { "pattern": "www.nutaveo.com", "custom_domain": true }
+  ],
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

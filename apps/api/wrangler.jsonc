@@ -1,0 +1,15 @@
+// api.nutaveo.com: a API (backend) da Nutaveo, em Cloudflare Workers.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "nutaveo-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "api.nutaveo.com", "custom_domain": true }],
+  "vars": {
+    "APP_ORIGIN": "https://app.nutaveo.com",
+    "ADMIN_ORIGIN": "https://admin.nutaveo.com"
+  },
+  "observability": { "enabled": true }
+  // Fase 1: Hyperdrive (Neon), R2 (fotos) e segredos (Better Auth) entram aqui.
+}

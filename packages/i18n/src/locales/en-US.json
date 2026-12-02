@@ -1,0 +1,19 @@
+{
+  "app.name": "Nutaveo",
+  "app.tagline": "Knowing what you eat is the first step to good health.",
+  "app.install": "Install on your phone",
+  "app.comingSoon": "Coming soon",
+  "app.language": "Language",
+  "module.login": "Sign in",
+  "module.plate": "Plate scan",
+  "module.supermarket": "Supermarket",
+  "module.recipes": "Recipes",
+  "module.dictionary": "Food dictionary",
+  "module.waste": "Food waste",
+  "module.diabetes": "Understanding diabetes",
+  "module.exercise": "Exercise",
+  "module.hazards": "Food hazards",
+  "module.additives": "Additives",
+  "module.tips": "Nutrition tips",
+  "disclaimer": "Nutaveo informs and educates. It is not a substitute for advice from your doctor."
+}
