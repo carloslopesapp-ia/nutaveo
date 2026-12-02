@@ -8,8 +8,14 @@
   "routes": [{ "pattern": "api.nutaveo.com", "custom_domain": true }],
   "vars": {
     "APP_ORIGIN": "https://app.nutaveo.com",
-    "ADMIN_ORIGIN": "https://admin.nutaveo.com"
+    "ADMIN_ORIGIN": "https://admin.nutaveo.com",
+    "API_ORIGIN": "https://api.nutaveo.com",
+    "EMAIL_FROM": "nao-responder@nutaveo.com"
   },
+  // Emails de confirmação e recuperação (Cloudflare Email Service). Ver docs/MODULO-0.md.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["nao-responder@nutaveo.com"] }],
+  // Segredos (nunca aqui, nunca no Git): DATABASE_URL, BETTER_AUTH_SECRET, HEALTH_DATA_KEY.
+  // Guardam-se na Cloudflare: Workers → nutaveo-api → Settings → Variables and Secrets.
+  // No computador: ficheiro apps/api/.dev.vars (ignorado pelo Git), ver .dev.vars.example.
   "observability": { "enabled": true }
-  // Fase 1: Hyperdrive (Neon), R2 (fotos) e segredos (Better Auth) entram aqui.
 }

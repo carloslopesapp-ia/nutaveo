@@ -1,0 +1,8 @@
+# Copia para .dev.vars (nunca vai para o Git) e preenche para correr a API no computador.
+# Gerar chaves: openssl rand -base64 32
+API_ORIGIN=http://localhost:8787
+APP_ORIGIN=http://localhost:5173
+ADMIN_ORIGIN=http://localhost:5174
+DATABASE_URL=postgresql://...  # ramo "dev" do Neon (nunca o principal)
+BETTER_AUTH_SECRET=
+HEALTH_DATA_KEY=

@@ -33,6 +33,17 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # Cria/atualiza as tabelas no Neon antes de publicar a API.
+      # Precisa do segredo DATABASE_URL no GitHub (ver docs/MODULO-0.md); sem ele, este passo é saltado.
+      - name: Atualizar base de dados (Neon)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::Sem DATABASE_URL: migrações não aplicadas. Ver docs/MODULO-0.md."
+          else
+            pnpm --filter @nutaveo/api run db:migrate
+          fi
       - name: Publicar api.nutaveo.com
         run: pnpm --filter @nutaveo/api run deploy
       - name: Publicar app.nutaveo.com

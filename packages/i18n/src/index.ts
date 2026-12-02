@@ -44,6 +44,9 @@ export function matchLocale(preferred: readonly string[]): Locale {
   return defaultLocale;
 }
 
-export function t(locale: Locale, key: MessageKey): string {
-  return messages[locale][key] ?? messages[defaultLocale][key];
+/** Texto no idioma pedido. `vars` troca {nome} pelo valor (ex.: t(l, "email.greeting", { name: "Ana" })). */
+export function t(locale: Locale, key: MessageKey, vars?: Record<string, string | number>): string {
+  const text = messages[locale][key] ?? messages[defaultLocale][key];
+  if (!vars) return text;
+  return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }

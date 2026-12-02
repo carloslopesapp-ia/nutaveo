@@ -11,9 +11,10 @@ apps/admin   → admin.nutaveo.com  (React + Vite, backoffice)
 apps/help    → help.nutaveo.com   (Astro, ajuda)
 apps/api     → api.nutaveo.com    (Hono em Cloudflare Workers)
 packages/i18n → traduções pt-PT, pt-BR, es-ES, en-GB, en-US
+packages/domain → regras e listas partilhadas (perfil, saúde, consentimentos)
 ```
 
-Tudo corre na Cloudflare. Base de dados Neon (Frankfurt) e fotos em R2 entram na Fase 1.
+Tudo corre na Cloudflare. Base de dados Neon (Frankfurt). Login, perfil e RGPD: [docs/MODULO-0.md](docs/MODULO-0.md).
 
 ## Comandos
 
