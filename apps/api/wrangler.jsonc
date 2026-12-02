@@ -10,11 +10,16 @@
     "APP_ORIGIN": "https://app.nutaveo.com",
     "ADMIN_ORIGIN": "https://admin.nutaveo.com",
     "API_ORIGIN": "https://api.nutaveo.com",
-    "EMAIL_FROM": "nao-responder@nutaveo.com"
+    "EMAIL_FROM": "nao-responder@nutaveo.com",
+    // Módulo 1: "true" = Eupago de testes (sandbox). Mudar para "false" só no lançamento.
+    "EUPAGO_SANDBOX": "true"
   },
   // Emails de confirmação e recuperação (Cloudflare Email Service). Ver docs/MODULO-0.md.
+  // Módulo 1: todos os dias às 9h (UTC) envia os lembretes de renovação.
+  "triggers": { "crons": ["0 9 * * *"] },
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["nao-responder@nutaveo.com"] }],
-  // Segredos (nunca aqui, nunca no Git): DATABASE_URL, BETTER_AUTH_SECRET, HEALTH_DATA_KEY.
+  // Segredos (nunca aqui, nunca no Git): DATABASE_URL, BETTER_AUTH_SECRET, HEALTH_DATA_KEY,
+  // EUPAGO_API_KEY, EUPAGO_WEBHOOK_SECRET.
   // Guardam-se na Cloudflare: Workers → nutaveo-api → Settings → Variables and Secrets.
   // No computador: ficheiro apps/api/.dev.vars (ignorado pelo Git), ver .dev.vars.example.
   "observability": { "enabled": true }

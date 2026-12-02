@@ -23,7 +23,7 @@ export type Market = {
   yearlyPriceMinor: number;
   /** true: o preço já inclui IVA/VAT. false: o imposto local soma-se no pagamento (EUA). */
   taxIncluded: boolean;
-  /** Taxa de IVA/VAT aplicada (só informativa; a fatura sai do Moloni). null quando não se aplica. */
+  /** Taxa de IVA/VAT aplicada (só informativa; a fatura é emitida pela Eupago). null quando não se aplica. */
   vatRate: number | null;
   /** Medidas do perfil (altura e peso). */
   units: UnitSystem;

@@ -8,6 +8,13 @@
       "when": 1796244486013,
       "tag": "0000_modulo0_login_perfil_rgpd",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796249324339,
+      "tag": "0001_modulo1_demo_pagamentos_creditos",
+      "breakpoints": true
     }
   ]
 }

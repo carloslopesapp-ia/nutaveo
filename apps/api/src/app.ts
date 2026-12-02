@@ -11,8 +11,18 @@ import type { Auth } from "./auth";
 import type { Db } from "./db/client";
 import { me } from "./routes/me";
 import { market } from "./routes/market";
+import { billing, webhooks } from "./routes/billing";
+import type { PaymentProvider } from "./payments/types";
 
-export type Deps = { db: Db; auth: Auth; healthKey: string; allowedOrigins: string[] };
+export type Deps = {
+  db: Db;
+  auth: Auth;
+  healthKey: string;
+  allowedOrigins: string[];
+  payments: PaymentProvider | null;
+  appOrigin: string;
+  apiOrigin: string;
+};
 
 export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
   const app = new Hono<AppEnv & { Bindings: E }>();
@@ -28,6 +38,9 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
     c.set("db", deps.db);
     c.set("auth", deps.auth);
     c.set("healthKey", deps.healthKey);
+    c.set("payments", deps.payments);
+    c.set("appOrigin", deps.appOrigin);
+    c.set("apiOrigin", deps.apiOrigin);
     return cors({ origin: deps.allowedOrigins, credentials: true, allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"] })(
       c,
       next,
@@ -43,7 +56,9 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
   app.get("/health", (c) => c.json({ status: "ok", locales, time: new Date().toISOString() }));
 
   app.on(["GET", "POST"], "/auth/*", (c) => c.var.auth.handler(c.req.raw));
+  app.route("/me/billing", billing);
   app.route("/me", me);
+  app.route("/payments", webhooks);
   app.route("/market", market);
 
   app.notFound((c) => c.json({ error: "not_found" }, 404));

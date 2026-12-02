@@ -1,5 +1,5 @@
 /**
- * Envio de emails (confirmação de email e recuperação da palavra-passe).
+ * Envio de emails (confirmação de email, recuperação da palavra-passe e lembrete de renovação).
  * Fornecedor: Cloudflare Email Service (ligação "EMAIL" no wrangler.jsonc).
  * Sem essa ligação (ex.: em testes ou no computador) o email não sai:
  * o link aparece só no registo da API.
@@ -23,12 +23,12 @@ function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
-type Kind = "verify" | "reset";
+type Kind = "verify" | "reset" | "renew";
 
 /** Monta o email no idioma do utilizador, com textos de @nutaveo/i18n. */
-export function buildEmail(kind: Kind, to: string, name: string, url: string, locale: string): Email {
+export function buildEmail(kind: Kind, to: string, name: string, url: string, locale: string, vars?: Record<string, string | number>): Email {
   const l: Locale = isLocale(locale) ? locale : defaultLocale;
-  const k = (key: string) => t(l, `email.${kind}.${key}` as MessageKey);
+  const k = (key: string) => t(l, `email.${kind}.${key}` as MessageKey, vars);
   const greeting = t(l, "email.greeting", { name });
   const subject = k("subject");
   const body = k("body");
@@ -45,4 +45,11 @@ export function buildEmail(kind: Kind, to: string, name: string, url: string, lo
 <p style="color:#777;font-size:12px">${escapeHtml(footer)}</p>
 </body></html>`;
   return { to, subject, text, html };
+}
+
+/** Lembrete de renovação (Módulo 1): a assinatura acaba daqui a {days} dias, a {date}. */
+export function buildRenewalEmail(to: string, name: string, days: number, endsAt: Date, appOrigin: string, locale: string): Email {
+  const l: Locale = isLocale(locale) ? locale : defaultLocale;
+  const date = new Intl.DateTimeFormat(l, { dateStyle: "long" }).format(endsAt);
+  return buildEmail("renew", to, name, `${appOrigin}/?renew=1`, l, { days, date });
 }

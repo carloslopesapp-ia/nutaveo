@@ -1,5 +1,5 @@
 /** A minha conta: perfil, autorizações, exportar e apagar (direitos do RGPD). */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { formatPrice, type MessageKey } from "@nutaveo/i18n";
 import { markets, type ConsentState, type ConsentType, type MeResponse } from "@nutaveo/domain";
 import { API_URL, api, errorMessage } from "../api";
@@ -11,9 +11,11 @@ type Props = {
   onEditProfile: () => void;
   onSignOut: () => void;
   onDeleted: () => void;
+  /** Secção de créditos (Módulo 1). */
+  credits?: ReactNode;
 };
 
-export function Account({ me, onChanged, onEditProfile, onSignOut, onDeleted }: Props) {
+export function Account({ me, onChanged, onEditProfile, onSignOut, onDeleted, credits }: Props) {
   const t = useT();
   const locale = useLocale();
   const market = me.country ? markets[me.country] : null;
@@ -97,6 +99,8 @@ export function Account({ me, onChanged, onEditProfile, onSignOut, onDeleted }: 
           <p className="muted small">{t("market.changeHint")}</p>
         </>
       )}
+
+      {credits}
 
       <h3>{t("account.consents")}</h3>
       <div className="setting">

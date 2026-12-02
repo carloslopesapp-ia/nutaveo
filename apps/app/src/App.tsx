@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { locales, localeNames, matchLocale, refineLocale, t, isLocale, type Locale, type MessageKey } from "@nutaveo/i18n";
-import { markets, type Country, type MeResponse } from "@nutaveo/domain";
+import { markets, type BillingState, type Country, type MeResponse, type PurchaseKind } from "@nutaveo/domain";
 import { modules } from "./modules";
 import { ApiError, api } from "./api";
 import { LocaleContext } from "./i18n";
@@ -8,6 +8,7 @@ import { Auth, type AuthMode } from "./screens/Auth";
 import { Consent } from "./screens/Consent";
 import { Profile } from "./screens/Profile";
 import { Account } from "./screens/Account";
+import { Checkout, CreditsSection, DemoBanner } from "./screens/Billing";
 import { House, UserRound } from "lucide-react";
 
 const STORAGE_KEY = "nutaveo.locale";
@@ -46,7 +47,23 @@ function readUrl(): { mode: AuthMode; token?: string; notice?: MessageKey } {
   return { mode: "signIn" };
 }
 
-type View = "home" | "account" | "profile";
+type View = "home" | "account" | "profile" | "checkout";
+
+/** Ao voltar do cartão/Bizum, o endereço traz ?payment=<id>. */
+function readPaymentReturn(): string | null {
+  const url = new URL(location.href);
+  const id = url.searchParams.get("payment");
+  if (id) history.replaceState(null, "", "/");
+  return id;
+}
+
+/** O email de lembrete abre a app com ?renew=1. */
+function readRenewLink(): boolean {
+  const url = new URL(location.href);
+  if (!url.searchParams.get("renew")) return false;
+  history.replaceState(null, "", "/");
+  return true;
+}
 
 export function App() {
   const [locale, setLocale] = useState<Locale>(initialLocale);
@@ -56,6 +73,33 @@ export function App() {
   /** País sugerido pela API (onde a pessoa está), usado até haver um no perfil. */
   const [suggestedCountry, setSuggestedCountry] = useState<Country | null>(null);
   const [hadSavedLocale] = useState(() => savedLocale() !== null);
+  const [billing, setBilling] = useState<BillingState | null>(null);
+  const [purchase, setPurchase] = useState<PurchaseKind>("subscription");
+  const [returningPayment] = useState(readPaymentReturn);
+  const [renewLink] = useState(readRenewLink);
+
+  const loadBilling = useCallback(async () => {
+    try {
+      setBilling(await api<BillingState>("GET", "/me/billing"));
+    } catch {
+      setBilling(null);
+    }
+  }, []);
+
+  const ready = Boolean(me && me.termsAccepted && me.profileComplete);
+  useEffect(() => {
+    if (ready) void loadBilling();
+  }, [ready, loadBilling]);
+
+  // Voltou de um pagamento por cartão/Bizum: mostra o ecrã de espera.
+  useEffect(() => {
+    if (ready && (returningPayment || renewLink)) setView("checkout");
+  }, [ready, returningPayment, renewLink]);
+
+  const openCheckout = (kind: PurchaseKind) => {
+    setPurchase(kind);
+    setView("checkout");
+  };
 
   const loadMe = useCallback(async () => {
     try {
@@ -128,9 +172,12 @@ export function App() {
         }}
       />
     );
+  } else if (view === "checkout" && billing) {
+    content = <Checkout state={billing} kind={purchase} resumePaymentId={returningPayment} onPaid={loadBilling} />;
   } else if (view === "account") {
     content = (
       <Account
+        credits={billing && <CreditsSection state={billing} onBuy={() => openCheckout("credits")} />}
         me={me}
         onChanged={(consents) => setMe({ ...me, consents })}
         onEditProfile={() => setView("profile")}
@@ -146,6 +193,7 @@ export function App() {
     content = (
       <>
         <p className="tagline">{t(locale, "app.tagline")}</p>
+        {billing && <DemoBanner state={billing} onSubscribe={() => openCheckout("subscription")} />}
         <nav className="grid" aria-label={t(locale, "nav.home")}>
           {modules.map((m) => (
             <button key={m.id} className="card" disabled={!m.ready}>
@@ -160,8 +208,6 @@ export function App() {
       </>
     );
   }
-
-  const ready = me && me.termsAccepted && me.profileComplete;
 
   return (
     <LocaleContext.Provider value={locale}>
