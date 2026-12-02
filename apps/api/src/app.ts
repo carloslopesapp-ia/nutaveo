@@ -13,6 +13,9 @@ import { me } from "./routes/me";
 import { market } from "./routes/market";
 import { billing, webhooks } from "./routes/billing";
 import type { PaymentProvider } from "./payments/types";
+import type { PlateVision } from "./vision/types";
+import type { PhotoStore } from "./storage/photos";
+import { plates } from "./routes/plates";
 
 export type Deps = {
   db: Db;
@@ -22,6 +25,8 @@ export type Deps = {
   payments: PaymentProvider | null;
   appOrigin: string;
   apiOrigin: string;
+  vision: PlateVision | null;
+  photos: PhotoStore;
 };
 
 export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
@@ -41,7 +46,9 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
     c.set("payments", deps.payments);
     c.set("appOrigin", deps.appOrigin);
     c.set("apiOrigin", deps.apiOrigin);
-    return cors({ origin: deps.allowedOrigins, credentials: true, allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"] })(
+    c.set("vision", deps.vision);
+    c.set("photos", deps.photos);
+    return cors({ origin: deps.allowedOrigins, credentials: true, allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] })(
       c,
       next,
     );
@@ -57,6 +64,7 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
 
   app.on(["GET", "POST"], "/auth/*", (c) => c.var.auth.handler(c.req.raw));
   app.route("/me/billing", billing);
+  app.route("/me/plates", plates);
   app.route("/me", me);
   app.route("/payments", webhooks);
   app.route("/market", market);

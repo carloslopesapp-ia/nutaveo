@@ -15,6 +15,13 @@
       "when": 1796249324339,
       "tag": "0001_modulo1_demo_pagamentos_creditos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796249953338,
+      "tag": "0002_modulo3_leitura_prato",
+      "breakpoints": true
     }
   ]
 }

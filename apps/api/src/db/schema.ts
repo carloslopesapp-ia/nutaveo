@@ -227,3 +227,28 @@ export const webhookEvent = pgTable("webhook_event", {
   provider: text("provider").notNull(),
   receivedAt: createdAt(),
 });
+
+// ---------- Módulo 3: leitura de prato ----------
+
+/**
+ * Cada leitura de prato. Guarda só o que a IA viu (alimentos, gramas, nutrientes).
+ * Os conselhos NÃO se guardam: dependem dos dados de saúde e calculam-se ao mostrar.
+ * A foto vive no R2; `photoKey` fica a null quando a foto é apagada (prazo de 30 dias).
+ */
+export const plateReading = pgTable(
+  "plate_reading",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** JSON: PlateFood[] */
+    foods: text("foods").notNull(),
+    confidence: text("confidence").notNull(),
+    /** Modelo de IA que fez a leitura (para comparar qualidade). */
+    model: text("model").notNull(),
+    photoKey: text("photo_key"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("plate_reading_user_created_idx").on(t.userId, t.createdAt)],
+);

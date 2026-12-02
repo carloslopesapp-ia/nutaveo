@@ -56,3 +56,18 @@ export function errorMessage(e: unknown): MessageKey {
 
 /** Para onde voltam os links dos emails. */
 export const appUrl = (path: string) => location.origin + path;
+
+/** Envia uma foto (corpo binário). Módulo 3. */
+export async function apiUpload<T = unknown>(path: string, blob: Blob): Promise<T> {
+  const res = await fetch(API_URL + path, { method: "POST", credentials: "include", headers: { "Content-Type": blob.type }, body: blob });
+  const data = (await res.json().catch(() => null)) as { error?: string } | null;
+  if (!res.ok) throw new ApiError(res.status, data?.error ?? "unknown");
+  return data as T;
+}
+
+/** Descarrega uma imagem privada (com a sessão) e devolve um endereço local para <img>. */
+export async function apiImage(path: string): Promise<string | null> {
+  const res = await fetch(API_URL + path, { credentials: "include" });
+  if (!res.ok) return null;
+  return URL.createObjectURL(await res.blob());
+}

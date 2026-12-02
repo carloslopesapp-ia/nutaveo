@@ -11,7 +11,7 @@ import type { MessageKey } from "@nutaveo/i18n";
 export type AppModule = { id: string; number: number; label: MessageKey; icon: LucideIcon; ready: boolean };
 
 export const modules: AppModule[] = [
-  { id: "plate", number: 3, label: "module.plate", icon: UtensilsCrossed, ready: false },
+  { id: "plate", number: 3, label: "module.plate", icon: UtensilsCrossed, ready: true },
   { id: "supermarket", number: 4, label: "module.supermarket", icon: ShoppingCart, ready: false },
   { id: "recipes", number: 5, label: "module.recipes", icon: Salad, ready: false },
   { id: "dictionary", number: 6, label: "module.dictionary", icon: BookOpen, ready: false },
