@@ -155,3 +155,18 @@ legend { font-weight: 600; font-size: 13px; padding: 0 6px; }
 }
 .tab.on { background: var(--nt-surface); color: var(--nt-text); box-shadow: 0 1px 3px rgba(28, 35, 29, 0.12); }
 .hero-mark { width: 96px; height: auto; align-self: center; margin: 8px 0 0; }
+
+/* Módulo 1: demo e pagamentos */
+.demo { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; margin: 0 0 16px; border-radius: var(--nt-radius-ctl); background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.demo .btn { margin-top: 6px; align-self: flex-start; padding: 0 16px; }
+.small-banner { margin: 0 0 16px; font-size: 14px; }
+.price { font-family: var(--nt-font-head); font-size: 22px; font-weight: 800; margin: 0; }
+.benefits { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.benefits li { display: flex; align-items: center; gap: 10px; }
+.benefits svg { color: var(--nt-seed); flex: none; }
+.mb { display: grid; gap: 10px; padding: 16px; border-radius: var(--nt-radius-ctl); background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.mb div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.mb strong { font-size: 18px; letter-spacing: 0.5px; }
+.pix { display: block; padding: 12px 16px; border-radius: var(--nt-radius-ctl); background: var(--nt-surface); border: 1px solid var(--nt-line); word-break: break-all; font-size: 13px; }
+.qr { width: 200px; height: 200px; align-self: center; }
+.renew { display: block; margin-top: 10px; padding: 0 16px; }

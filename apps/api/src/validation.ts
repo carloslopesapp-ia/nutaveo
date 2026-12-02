@@ -8,6 +8,7 @@ import {
   countries,
   diets,
   healthConditions,
+  paymentMethods,
   sexes,
 } from "@nutaveo/domain";
 
@@ -37,4 +38,21 @@ export const healthInput = z.object({
 export const consentInput = z.object({
   type: z.enum(consentTypes as [string, ...string[]]),
   granted: z.boolean(),
+});
+
+/** Módulo 1: começar um pagamento. */
+export const checkoutInput = z.object({
+  kind: z.enum(["subscription", "credits"]),
+  method: z.enum(paymentMethods),
+  /** Telemóvel português para MB WAY (9 dígitos, começa por 9), com ou sem +351. */
+  phone: z
+    .string()
+    .trim()
+    .transform((s) => s.replace(/[\s-]/g, ""))
+    .pipe(z.string().regex(/^(\+351)?9\d{8}$/))
+    .optional(),
+  /** NIF/VAT opcional para a fatura. */
+  taxId: z.string().trim().regex(/^[A-Za-z0-9]{5,20}$/).optional(),
+  /** "Quero começar já e sei que perco o direito de arrependimento de 14 dias." */
+  waiver: z.boolean(),
 });

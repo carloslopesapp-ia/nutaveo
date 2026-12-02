@@ -8,7 +8,7 @@ Esforço "high" por padrão; "max" só em problemas difíceis.
 | 1 | Fase 0: preparação (monorepo, Workers, deploy) | Opus 5.5 | high |
 | 2 | Módulo 0: Login + perfil + RGPD (Neon, Better Auth) | Opus 5.5 | high |
 | 3 | Módulo 2: Países e idiomas (preços por país, moeda) | Sonnet 5.5 | high |
-| 4 | Módulo 1: Demo e pagamentos (Eupago, Moloni, créditos) | Opus 5.5 | high |
+| 4 | Módulo 1: Demo e pagamentos (Eupago, Moloni, créditos) ✓ | Opus 5.5 | high |
 | 5 | Módulo 3: Leitura de prato (foto, IA, nutrientes) | Opus 5.5 para planear, Sonnet 5.5 para construir | high |
 | 6 | Módulo 4: Supermercado (código de barras, frescos, comparação) | Sonnet 5.5 | high |
 | 7 | Módulos 10 e 11: Perigos alimentares e aditivos | Sonnet 5.5 | high |

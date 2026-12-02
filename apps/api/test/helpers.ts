@@ -7,6 +7,7 @@ import { createAuth } from "../src/auth";
 import type { Db } from "../src/db/client";
 import * as schema from "../src/db/schema";
 import type { Email } from "../src/email";
+import { fakeProvider } from "../src/payments/fake";
 
 export const ORIGIN = "http://localhost:5173";
 export const HEALTH_KEY = btoa(String.fromCharCode(...new Uint8Array(32).map((_, i) => i + 1)));
@@ -26,7 +27,16 @@ export async function setup() {
     },
     rateLimit: false,
   });
-  const app = createApp(() => ({ db: db as unknown as Db, auth, healthKey: HEALTH_KEY, allowedOrigins: [ORIGIN] }));
+  const payments = fakeProvider("webhook-secret-de-teste");
+  const app = createApp(() => ({
+    db: db as unknown as Db,
+    auth,
+    healthKey: HEALTH_KEY,
+    allowedOrigins: [ORIGIN],
+    payments,
+    appOrigin: ORIGIN,
+    apiOrigin: "http://localhost:8787",
+  }));
   const env = {};
 
   /** Um "browser" simples: guarda os cookies entre pedidos. */
@@ -54,7 +64,7 @@ export async function setup() {
     return { req, jar };
   }
 
-  return { db, client, outbox, app, browser };
+  return { db, client, outbox, app, browser, payments, env };
 }
 
 export function linkFrom(email: Email): string {

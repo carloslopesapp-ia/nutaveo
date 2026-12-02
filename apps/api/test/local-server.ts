@@ -6,13 +6,22 @@
 import { createServer } from "node:http";
 import { setup } from "./helpers";
 
-const { app, outbox } = await setup();
+const { app, outbox, payments } = await setup();
 let seen = 0;
 
 createServer(async (req, res) => {
   const chunks: Buffer[] = [];
   for await (const c of req) chunks.push(c as Buffer);
   const body = chunks.length ? Buffer.concat(chunks) : undefined;
+  // Só no computador: simula a Eupago a confirmar um pagamento. Ex.: abrir http://localhost:8787/dev/pay/pay_xxx
+  const devPay = req.url?.match(/^\/dev\/pay\/(pay_\w+)(?:\?amount=(\d+))?$/);
+  if (devPay) {
+    const raw = JSON.stringify({ eventId: `dev-${Date.now()}`, paymentId: devPay[1], status: "paid", amountMinor: Number(devPay[2] ?? 4990) });
+    const r = await app.request("/payments/webhook/fake", { method: "POST", headers: { "X-Signature": await payments.sign(raw) }, body: raw }, {});
+    res.writeHead(r.status, { "content-type": "application/json" });
+    res.end(await r.text());
+    return;
+  }
   const headers = new Headers();
   for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string") headers.set(k, v);
   const response = await app.fetch(

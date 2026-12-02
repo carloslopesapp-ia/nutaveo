@@ -5,7 +5,7 @@
  * Dados de saúde (categoria especial do RGPD) vivem só em `health_profile`,
  * cifrados. Apagar um utilizador apaga tudo em cascata.
  */
-import { bigint, boolean, index, integer, pgEnum, pgTable, real, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { bigint, boolean, index, integer, pgEnum, pgTable, real, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
@@ -145,4 +145,85 @@ export const auditLog = pgTable("audit_log", {
   userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
   action: text("action").notNull(),
   createdAt: createdAt(),
+});
+
+// ---------- Módulo 1: demo, pagamentos e créditos ----------
+
+/** Leituras grátis já gastas (demo). Uma linha por conta. */
+export const usageCounter = pgTable("usage_counter", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  plates: integer("plates").notNull().default(0),
+  products: integer("products").notNull().default(0),
+  updatedAt: updatedAt(),
+});
+
+/** Assinatura anual. Pagar de novo prolonga `endsAt`. */
+export const subscription = pgTable("subscription", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
+  endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+  /** Último lembrete de renovação enviado (30, 7 ou 1 dias antes). 0 = nenhum para este `endsAt`. */
+  reminderDays: integer("reminder_days").notNull().default(0),
+  updatedAt: updatedAt(),
+});
+
+export const purchaseKindEnum = pgEnum("purchase_kind", ["subscription", "credits"]);
+export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "failed", "expired", "refunded"]);
+
+/**
+ * Cada pagamento. Ao apagar a conta fica anónimo (user_id a null), porque a lei
+ * fiscal obriga a guardar o registo da venda; a fatura é emitida e enviada pela Eupago.
+ */
+export const payment = pgTable(
+  "payment",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+    kind: purchaseKindEnum("kind").notNull(),
+    provider: text("provider").notNull(),
+    method: text("method").notNull(),
+    country: text("country").notNull(),
+    amountMinor: integer("amount_minor").notNull(),
+    currency: text("currency").notNull(),
+    status: paymentStatusEnum("status").notNull().default("pending"),
+    /** Id da transação no fornecedor (ex.: trid da Eupago). */
+    providerRef: text("provider_ref"),
+    /** Dados para mostrar à pessoa (referência Multibanco, link do cartão). JSON. */
+    display: text("display"),
+    /** A pessoa pediu para começar já e aceitou perder o direito de arrependimento. */
+    waiverAccepted: boolean("waiver_accepted").notNull().default(false),
+    /** NIF/VAT opcional para a fatura. */
+    taxId: text("tax_id"),
+    createdAt: createdAt(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (t) => [index("payment_user_idx").on(t.userId)],
+);
+
+/** Livro de créditos: cada entrada ou saída é uma linha (como um extrato). Saldo = soma. */
+export const creditLedger = pgTable(
+  "credit_ledger",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    delta: integer("delta").notNull(),
+    /** subscription, pack, referral, agent_question, adjustment */
+    reason: text("reason").notNull(),
+    paymentId: text("payment_id"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("credit_ledger_user_idx").on(t.userId), uniqueIndex("credit_ledger_payment_uq").on(t.paymentId, t.reason)],
+);
+
+/** Avisos (webhooks) já tratados, para não contar o mesmo pagamento duas vezes. */
+export const webhookEvent = pgTable("webhook_event", {
+  id: text("id").primaryKey(),
+  provider: text("provider").notNull(),
+  receivedAt: createdAt(),
 });
