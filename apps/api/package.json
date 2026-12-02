@@ -14,6 +14,7 @@
     "dev:memory": "tsx test/local-server.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@neondatabase/serverless": "^1.2.2",
     "@nutaveo/domain": "workspace:*",
     "@nutaveo/i18n": "workspace:*",

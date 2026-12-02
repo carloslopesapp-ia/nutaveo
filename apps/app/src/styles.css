@@ -170,3 +170,37 @@ legend { font-weight: 600; font-size: 13px; padding: 0 6px; }
 .pix { display: block; padding: 12px 16px; border-radius: var(--nt-radius-ctl); background: var(--nt-surface); border: 1px solid var(--nt-line); word-break: break-all; font-size: 13px; }
 .qr { width: 200px; height: 200px; align-self: center; }
 .renew { display: block; margin-top: 10px; padding: 0 16px; }
+
+/* Módulo 3: leitura de prato */
+.plate-photo { width: 100%; max-height: 320px; object-fit: cover; border-radius: var(--nt-radius-card); background: var(--nt-sand); }
+.plate-busy {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px;
+  border-radius: var(--nt-radius-card); background: var(--nt-surface); border: 1px solid var(--nt-line);
+}
+.plate-busy img { opacity: 0.6; }
+.plate-list, .foods, .advice { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.plate-list button {
+  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: inherit;
+  padding: 12px 16px; border-radius: 20px; border: 1px solid var(--nt-line); background: var(--nt-surface); color: var(--nt-text); cursor: pointer;
+}
+.foods li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-radius: 20px; background: var(--nt-surface); border: 1px solid var(--nt-line);
+}
+.grams { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.grams input { width: 88px; height: 44px; text-align: right; }
+.link svg { vertical-align: -2px; }
+.advice li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: var(--nt-radius-ctl); line-height: 1.5; }
+.advice svg { flex: none; margin-top: 1px; }
+.advice-attention { background: var(--nt-warn-bg); }
+.advice-attention svg { color: var(--nt-warn); }
+.advice-info { background: var(--nt-info-bg); }
+.advice-info svg { color: var(--nt-info); }
+.advice-good { background: var(--nt-primary-50); }
+.advice-good svg { color: var(--nt-success); }
+.nutrients { margin: 0; padding: 4px 16px; border-radius: 20px; background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.nutrients div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--nt-line); }
+.nutrients div:last-child { border-bottom: 0; }
+.nutrients dt { font-weight: 600; }
+.nutrients dd { margin: 0; font-variant-numeric: tabular-nums; }
+.nutrients .sub dt { font-weight: 400; color: var(--nt-text-2); padding-left: 16px; }

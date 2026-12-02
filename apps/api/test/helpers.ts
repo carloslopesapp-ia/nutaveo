@@ -8,11 +8,14 @@ import type { Db } from "../src/db/client";
 import * as schema from "../src/db/schema";
 import type { Email } from "../src/email";
 import { fakeProvider } from "../src/payments/fake";
+import { fakeVision } from "../src/vision/fake";
+import { memoryStore } from "../src/storage/photos";
+import type { PlateVision } from "../src/vision/types";
 
 export const ORIGIN = "http://localhost:5173";
 export const HEALTH_KEY = btoa(String.fromCharCode(...new Uint8Array(32).map((_, i) => i + 1)));
 
-export async function setup() {
+export async function setup(opts: { vision?: PlateVision | null } = {}) {
   const client = new PGlite();
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: new URL("../migrations", import.meta.url).pathname });
@@ -28,6 +31,8 @@ export async function setup() {
     rateLimit: false,
   });
   const payments = fakeProvider("webhook-secret-de-teste");
+  const vision = opts.vision === undefined ? fakeVision() : opts.vision;
+  const photos = memoryStore();
   const app = createApp(() => ({
     db: db as unknown as Db,
     auth,
@@ -36,19 +41,22 @@ export async function setup() {
     payments,
     appOrigin: ORIGIN,
     apiOrigin: "http://localhost:8787",
+    vision,
+    photos,
   }));
   const env = {};
 
   /** Um "browser" simples: guarda os cookies entre pedidos. */
   function browser() {
     const jar = new Map<string, string>();
-    async function req(method: string, path: string, body?: unknown) {
+    async function req(method: string, path: string, body?: unknown, raw?: { bytes: Uint8Array; type: string }) {
       const headers: Record<string, string> = { Origin: ORIGIN };
       if (body !== undefined) headers["Content-Type"] = "application/json";
+      if (raw) headers["Content-Type"] = raw.type;
       if (jar.size) headers.Cookie = [...jar].map(([k, v]) => `${k}=${v}`).join("; ");
       const res = await app.request(
         path,
-        { method, headers, body: body === undefined ? undefined : JSON.stringify(body), redirect: "manual" },
+        { method, headers, body: raw ? raw.bytes : body === undefined ? undefined : JSON.stringify(body), redirect: "manual" },
         env,
       );
       for (const c of res.headers.getSetCookie()) {
@@ -61,10 +69,12 @@ export async function setup() {
       }
       return res;
     }
-    return { req, jar };
+    /** Envia uma foto (corpo binário). */
+    const upload = (path: string, bytes = new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]), type = "image/jpeg") => req("POST", path, undefined, { bytes, type });
+    return { req, jar, upload };
   }
 
-  return { db, client, outbox, app, browser, payments, env };
+  return { db, client, outbox, app, browser, payments, env, vision, photos };
 }
 
 export function linkFrom(email: Email): string {

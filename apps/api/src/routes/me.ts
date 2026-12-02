@@ -9,7 +9,7 @@
  * DELETE /me/health
  * GET    /me/consents   estado atual de cada consentimento
  * POST   /me/consents   dar ou retirar um consentimento
- * GET    /me/export     descarregar todos os meus dados (RGPD, art. 15 e 20)
+ * GET    /me/export     descarregar todos os meus dados (RGPD, art. 15 e 20), incl. leituras de prato
  * DELETE /me            apagar a conta (RGPD, art. 17)
  */
 import { Hono } from "hono";
@@ -21,7 +21,7 @@ import { schema } from "../db/client";
 import { decryptJson, encryptJson } from "../crypto";
 import { consentInput, healthInput, profileInput } from "../validation";
 
-const { profile, healthProfile, consent, auditLog, user, session, account } = schema;
+const { profile, healthProfile, consent, auditLog, user, session, account, plateReading } = schema;
 
 export const me = new Hono<AppEnv>();
 
@@ -190,6 +190,11 @@ me.get("/export", async (c) => {
     .from(auditLog)
     .where(eq(auditLog.userId, userId))
     .orderBy(asc(auditLog.createdAt));
+  const plates = await db
+    .select({ id: plateReading.id, foods: plateReading.foods, confidence: plateReading.confidence, model: plateReading.model, createdAt: plateReading.createdAt, photoKey: plateReading.photoKey })
+    .from(plateReading)
+    .where(eq(plateReading.userId, userId))
+    .orderBy(asc(plateReading.createdAt));
   await audit(c, userId, "account.export");
   const data = {
     exportedAt: new Date().toISOString(),
@@ -200,6 +205,15 @@ me.get("/export", async (c) => {
     loginMethods: accounts,
     sessions,
     activity,
+    // Módulo 3: as fotos descarregam-se uma a uma em /me/plates/<id>/photo enquanto existirem (30 dias).
+    plateReadings: plates.map((p) => ({
+      id: p.id,
+      createdAt: p.createdAt,
+      foods: JSON.parse(p.foods) as unknown,
+      confidence: p.confidence,
+      aiModel: p.model,
+      photo: p.photoKey ? `${c.var.apiOrigin}/me/plates/${p.id}/photo` : null,
+    })),
   };
   c.header("Content-Disposition", `attachment; filename="nutaveo-dados-${new Date().toISOString().slice(0, 10)}.json"`);
   c.header("Cache-Control", "no-store");
@@ -212,6 +226,8 @@ me.delete("/", async (c) => {
   if (body?.confirm !== "DELETE") return c.json({ error: "confirmation_required" }, 400);
   // O registo fica anónimo (user_id passa a null pela regra "set null").
   await audit(c, userId, "account.delete");
+  // Fotos dos pratos no R2 (as leituras na base de dados vão em cascata).
+  await c.var.photos.deleteUser(userId);
   // Apaga o utilizador; sessões, contas, perfil, saúde e consentimentos vão em cascata.
   await c.var.db.delete(user).where(eq(user.id, userId));
   // Links de recuperação de palavra-passe pendentes guardam o id do utilizador.

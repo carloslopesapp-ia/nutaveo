@@ -9,7 +9,7 @@ Esforço "high" por padrão; "max" só em problemas difíceis.
 | 2 | Módulo 0: Login + perfil + RGPD (Neon, Better Auth) | Opus 5.5 | high |
 | 3 | Módulo 2: Países e idiomas (preços por país, moeda) | Sonnet 5.5 | high |
 | 4 | Módulo 1: Demo e pagamentos (Eupago, Moloni, créditos) ✓ | Opus 5.5 | high |
-| 5 | Módulo 3: Leitura de prato (foto, IA, nutrientes) | Opus 5.5 para planear, Sonnet 5.5 para construir | high |
+| 5 | Módulo 3: Leitura de prato (foto, IA, nutrientes) ✓ | Opus 5.5 | high |
 | 6 | Módulo 4: Supermercado (código de barras, frescos, comparação) | Sonnet 5.5 | high |
 | 7 | Módulos 10 e 11: Perigos alimentares e aditivos | Sonnet 5.5 | high |
 | 8 | Módulo 6: Dicionário de alimentos | Sonnet 5.5 | medium |
