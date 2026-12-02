@@ -1,0 +1,53 @@
+/**
+ * A API montada, sem depender de onde corre.
+ * Em produção (index.ts) usa Neon + email da Cloudflare; nos testes usa PGlite + emails em memória.
+ */
+import { Hono } from "hono";
+import { cors } from "hono/cors";
+import { secureHeaders } from "hono/secure-headers";
+import { locales } from "@nutaveo/i18n";
+import type { AppEnv } from "./context";
+import type { Auth } from "./auth";
+import type { Db } from "./db/client";
+import { me } from "./routes/me";
+
+export type Deps = { db: Db; auth: Auth; healthKey: string; allowedOrigins: string[] };
+
+export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
+  const app = new Hono<AppEnv & { Bindings: E }>();
+  const cache = new WeakMap<object, Deps>();
+
+  // Prepara base de dados e login uma vez por "env" (um por Worker em produção).
+  app.use("*", async (c, next) => {
+    let deps = cache.get(c.env);
+    if (!deps) {
+      deps = makeDeps(c.env);
+      cache.set(c.env, deps);
+    }
+    c.set("db", deps.db);
+    c.set("auth", deps.auth);
+    c.set("healthKey", deps.healthKey);
+    return cors({ origin: deps.allowedOrigins, credentials: true, allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"] })(
+      c,
+      next,
+    );
+  });
+  app.use("*", secureHeaders());
+  app.use("/me/*", async (c, next) => {
+    await next();
+    c.header("Cache-Control", "no-store");
+  });
+
+  app.get("/", (c) => c.json({ name: "Nutaveo API", status: "ok" }));
+  app.get("/health", (c) => c.json({ status: "ok", locales, time: new Date().toISOString() }));
+
+  app.on(["GET", "POST"], "/auth/*", (c) => c.var.auth.handler(c.req.raw));
+  app.route("/me", me);
+
+  app.notFound((c) => c.json({ error: "not_found" }, 404));
+  app.onError((err, c) => {
+    console.error(err);
+    return c.json({ error: "server_error" }, 500);
+  });
+  return app;
+}

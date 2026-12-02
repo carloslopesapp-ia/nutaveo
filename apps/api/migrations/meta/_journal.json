@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796244486013,
+      "tag": "0000_modulo0_login_perfil_rgpd",
+      "breakpoints": true
+    }
+  ]
+}
