@@ -1,0 +1,3883 @@
+{
+ "version": "3.0",
+ "updated": "2026-06-28",
+ "items": [
+  {
+   "code": "E100",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "bakery"
+   ],
+   "name": "Curcumina",
+   "category": "Corante",
+   "functionText": "Corante amarelo-alaranjado",
+   "foods": "Caril, mostarda, lacticínios, pastelaria",
+   "adverse": "Geralmente seguro; raras reações alérgicas em doses altas",
+   "origin": "Natural (cúrcuma)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E101",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "maybe",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "desserts"
+   ],
+   "name": "Riboflavina (B2)",
+   "category": "Corante",
+   "functionText": "Corante amarelo; vitamina",
+   "foods": "Cereais, sobremesas, molhos",
+   "adverse": "Seguro; urina amarela intensa em doses altas",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": "pode ser de origem animal"
+  },
+  {
+   "code": "E102",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "warning",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "snacks"
+   ],
+   "name": "Tartrazina",
+   "category": "Corante",
+   "functionText": "Corante amarelo-limão",
+   "foods": "Refrigerantes, gelados, doces, snacks",
+   "adverse": "Hiperatividade infantil; urticária e asma em sensíveis e intolerantes à aspirina",
+   "origin": "Sintético (azoico)",
+   "whoShouldAvoid": "Crianças; asmáticos; sensíveis à aspirina",
+   "allergenText": "Pode reagir cruzado com aspirina",
+   "veganNote": null
+  },
+  {
+   "code": "E104",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "warning",
+   "us": "banned",
+   "foodTypes": [
+    "beverages",
+    "bakery",
+    "sweets"
+   ],
+   "name": "Amarelo de quinoleína",
+   "category": "Corante",
+   "functionText": "Corante amarelo",
+   "foods": "Bebidas, doces, pastelaria",
+   "adverse": "Hiperatividade infantil; reações alérgicas",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; alérgicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E110",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "warning",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "snacks",
+    "desserts"
+   ],
+   "name": "Amarelo-crepúsculo FCF",
+   "category": "Corante",
+   "functionText": "Corante amarelo-alaranjado",
+   "foods": "Refrigerantes, gelados, snacks",
+   "adverse": "Hiperatividade infantil; urticária",
+   "origin": "Sintético (azoico)",
+   "whoShouldAvoid": "Crianças; asmáticos; sensíveis à aspirina",
+   "allergenText": "Pode reagir cruzado com aspirina",
+   "veganNote": null
+  },
+  {
+   "code": "E120",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy",
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "no",
+   "vegetarian": "no",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "meat_fish",
+    "dairy_fats"
+   ],
+   "name": "Cochonilha / Carmim",
+   "category": "Corante",
+   "functionText": "Corante vermelho",
+   "foods": "Iogurtes, gelados, enchidos, bebidas",
+   "adverse": "Reações alérgicas, raramente anafilaxia",
+   "origin": "Natural (inseto Dactylopius coccus)",
+   "whoShouldAvoid": "Alérgicos; vegetarianos/vegans",
+   "allergenText": "Alergénio (carmim)",
+   "veganNote": null
+  },
+  {
+   "code": "E122",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "warning",
+   "us": "banned",
+   "foodTypes": [
+    "sweets"
+   ],
+   "name": "Azorrubina / Carmoisina",
+   "category": "Corante",
+   "functionText": "Corante vermelho",
+   "foods": "Marzipã, gelatinas, doces",
+   "adverse": "Hiperatividade infantil; reações em sensíveis à aspirina",
+   "origin": "Sintético (azoico)",
+   "whoShouldAvoid": "Crianças; asmáticos",
+   "allergenText": "Pode reagir cruzado com aspirina",
+   "veganNote": null
+  },
+  {
+   "code": "E124",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "warning",
+   "us": "banned",
+   "foodTypes": [
+    "sweets",
+    "desserts"
+   ],
+   "name": "Ponceau 4R",
+   "category": "Corante",
+   "functionText": "Corante vermelho",
+   "foods": "Doces, sobremesas, xaropes",
+   "adverse": "Hiperatividade infantil; reações alérgicas",
+   "origin": "Sintético (azoico)",
+   "whoShouldAvoid": "Crianças; asmáticos",
+   "allergenText": "Pode reagir cruzado com aspirina",
+   "veganNote": null
+  },
+  {
+   "code": "E127",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "thyroid"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "restricted",
+   "foodTypes": [
+    "sweets"
+   ],
+   "name": "Eritrosina",
+   "category": "Corante",
+   "functionText": "Corante vermelho-cereja",
+   "foods": "Cerejas em calda, doces",
+   "adverse": "Pode afetar a tiroide (iodo)",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Doentes da tiroide; crianças",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E129",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "warning",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "snacks"
+   ],
+   "name": "Vermelho Allura AC",
+   "category": "Corante",
+   "functionText": "Corante vermelho",
+   "foods": "Refrigerantes, doces, snacks, cereais",
+   "adverse": "Hiperatividade infantil; reações alérgicas",
+   "origin": "Sintético (azoico)",
+   "whoShouldAvoid": "Crianças; alérgicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E131",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "banned",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "desserts"
+   ],
+   "name": "Azul patente V",
+   "category": "Corante",
+   "functionText": "Corante azul",
+   "foods": "Doces, gelados, bebidas",
+   "adverse": "Reações alérgicas, raramente anafilaxia",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Alérgicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E132",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery",
+    "sweets",
+    "desserts"
+   ],
+   "name": "Indigotina",
+   "category": "Corante",
+   "functionText": "Corante azul",
+   "foods": "Doces, gelados, biscoitos",
+   "adverse": "Náuseas e reações alérgicas (raro)",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Alérgicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E133",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "preserves_sauces",
+    "desserts"
+   ],
+   "name": "Azul brilhante FCF",
+   "category": "Corante",
+   "functionText": "Corante azul",
+   "foods": "Bebidas, gelados, ervilhas em conserva",
+   "adverse": "Raras reações alérgicas",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Alérgicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E140",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "ready_meals",
+    "desserts"
+   ],
+   "name": "Clorofilas",
+   "category": "Corante",
+   "functionText": "Corante verde",
+   "foods": "Gelados, doces, sopas, óleos",
+   "adverse": "Seguro",
+   "origin": "Natural (plantas)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E141",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "preserves_sauces"
+   ],
+   "name": "Complexos de cobre de clorofilas",
+   "category": "Corante",
+   "functionText": "Corante verde",
+   "foods": "Doces, bebidas, conservas",
+   "adverse": "Seguro nas doses usadas",
+   "origin": "Semi-sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E142",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "banned",
+   "foodTypes": [
+    "sweets",
+    "preserves_sauces",
+    "desserts"
+   ],
+   "name": "Verde S",
+   "category": "Corante",
+   "functionText": "Corante verde",
+   "foods": "Ervilhas em conserva, doces, gelados",
+   "adverse": "Possível hiperatividade; reações alérgicas",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; alérgicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E150a-d",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "sulphites"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "bakery",
+    "preserves_sauces"
+   ],
+   "name": "Caramelo",
+   "category": "Corante",
+   "functionText": "Corante castanho",
+   "foods": "Colas, molhos, cervejas, bolachas",
+   "adverse": "E150c/d podem conter 4-MEI (suspeito carcinogénico em dose alta)",
+   "origin": "Processado",
+   "whoShouldAvoid": "Crianças (consumo elevado de colas)",
+   "allergenText": "Pode conter sulfitos (E150d)",
+   "veganNote": null
+  },
+  {
+   "code": "E151",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "banned",
+   "foodTypes": [
+    "meat_fish",
+    "sweets",
+    "preserves_sauces"
+   ],
+   "name": "Negro brilhante BN",
+   "category": "Corante",
+   "functionText": "Corante preto",
+   "foods": "Doces, molhos, ovas de peixe",
+   "adverse": "Possível hiperatividade; reações alérgicas",
+   "origin": "Sintético (azoico)",
+   "whoShouldAvoid": "Crianças; alérgicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E153",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "restricted",
+   "foodTypes": [
+    "dairy_fats",
+    "bakery",
+    "sweets"
+   ],
+   "name": "Carvão vegetal",
+   "category": "Corante",
+   "functionText": "Corante preto",
+   "foods": "Queijos, doces, pastelaria 'detox'",
+   "adverse": "Pode reduzir absorção de medicamentos",
+   "origin": "Natural (vegetal carbonizado)",
+   "whoShouldAvoid": "Quem toma medicação (afasta horários)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E160a",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats"
+   ],
+   "name": "Beta-caroteno",
+   "category": "Corante",
+   "functionText": "Corante laranja; pró-vitamina A",
+   "foods": "Margarinas, manteiga, sumos",
+   "adverse": "Suplementos em dose alta associados a risco em fumadores",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Fumadores (suplementos)",
+   "allergenText": null,
+   "veganNote": "gelatina no revestimento"
+  },
+  {
+   "code": "E160b",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "snacks"
+   ],
+   "name": "Urucum / Annatto",
+   "category": "Corante",
+   "functionText": "Corante laranja-vermelho",
+   "foods": "Queijos, manteiga, snacks",
+   "adverse": "Um dos corantes naturais que mais causa alergia",
+   "origin": "Natural (semente de urucum)",
+   "whoShouldAvoid": "Alérgicos",
+   "allergenText": "Alergénio possível",
+   "veganNote": null
+  },
+  {
+   "code": "E160c",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "snacks",
+    "preserves_sauces"
+   ],
+   "name": "Extrato de paprica",
+   "category": "Corante",
+   "functionText": "Corante vermelho-alaranjado",
+   "foods": "Molhos, snacks, enchidos",
+   "adverse": "Geralmente seguro",
+   "origin": "Natural (pimentão)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E161b",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "restricted",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats",
+    "base_other"
+   ],
+   "name": "Luteína",
+   "category": "Corante",
+   "functionText": "Corante amarelo",
+   "foods": "Bebidas, lacticínios, suplementos",
+   "adverse": "Seguro",
+   "origin": "Natural (flores/plantas)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E162",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "desserts"
+   ],
+   "name": "Vermelho de beterraba",
+   "category": "Corante",
+   "functionText": "Corante vermelho-rosa",
+   "foods": "Gelados, iogurtes, sobremesas",
+   "adverse": "Seguro; urina/fezes avermelhadas em sensíveis",
+   "origin": "Natural (beterraba)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E163",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "sulphites"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats",
+    "sweets"
+   ],
+   "name": "Antocianinas",
+   "category": "Corante",
+   "functionText": "Corante vermelho/roxo",
+   "foods": "Doces, geleias, bebidas, iogurtes",
+   "adverse": "Seguro",
+   "origin": "Natural (frutos vermelhos)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Pode conter sulfitos (extração)",
+   "veganNote": null
+  },
+  {
+   "code": "E170",
+   "functions": [
+    "colour",
+    "anticaking"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery",
+    "sweets",
+    "base_other"
+   ],
+   "name": "Carbonato de cálcio",
+   "category": "Corante/Antiaglomerante",
+   "functionText": "Corante branco, antiaglomerante, fonte de cálcio",
+   "foods": "Doces, pastelaria, suplementos",
+   "adverse": "Seguro; obstipação em excesso",
+   "origin": "Mineral",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E171",
+   "functions": [
+    "colour"
+   ],
+   "caution": true,
+   "bannedEU": true,
+   "groups": [
+    "children",
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "banned",
+   "us": "approved",
+   "foodTypes": [
+    "sweets"
+   ],
+   "name": "Dióxido de titânio",
+   "category": "Corante",
+   "functionText": "Corante/branqueador branco",
+   "foods": "Pastilhas, rebuçados, coberturas",
+   "adverse": "Proibido na UE: não se exclui genotoxicidade (danos no ADN)",
+   "origin": "Sintético (mineral)",
+   "whoShouldAvoid": "Todos (banido UE); grávidas e crianças",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E172",
+   "functions": [
+    "colour"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets"
+   ],
+   "name": "Óxidos de ferro",
+   "category": "Corante",
+   "functionText": "Corante amarelo/vermelho/preto",
+   "foods": "Doces, coberturas, pastas para barrar",
+   "adverse": "Seguro nas doses usadas",
+   "origin": "Mineral/sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E200",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats",
+    "bakery"
+   ],
+   "name": "Ácido sórbico",
+   "category": "Conservante",
+   "functionText": "Antifúngico e antibacteriano",
+   "foods": "Queijos, pão, vinho, molhos",
+   "adverse": "Raras reações cutâneas",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Sensíveis cutâneos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E202",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats"
+   ],
+   "name": "Sorbato de potássio",
+   "category": "Conservante",
+   "functionText": "Antifúngico",
+   "foods": "Queijos, iogurtes, vinhos",
+   "adverse": "Raras reações alérgicas cutâneas",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sensíveis cutâneos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E210",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "preserves_sauces"
+   ],
+   "name": "Ácido benzoico",
+   "category": "Conservante",
+   "functionText": "Antimicrobiano (meios ácidos)",
+   "foods": "Refrigerantes, molhos, picles",
+   "adverse": "Forma benzeno com vitamina C; hiperatividade; urticária/asma",
+   "origin": "Sintético (existe em frutos)",
+   "whoShouldAvoid": "Crianças; asmáticos",
+   "allergenText": "Pode reagir cruzado com aspirina",
+   "veganNote": null
+  },
+  {
+   "code": "E211",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "preserves_sauces"
+   ],
+   "name": "Benzoato de sódio",
+   "category": "Conservante",
+   "functionText": "Antimicrobiano",
+   "foods": "Refrigerantes, sumos, molhos",
+   "adverse": "Forma benzeno com ácido ascórbico; hiperatividade; alergias",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; asmáticos",
+   "allergenText": "Pode reagir cruzado com aspirina",
+   "veganNote": null
+  },
+  {
+   "code": "E212",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats"
+   ],
+   "name": "Benzoato de potássio",
+   "category": "Conservante",
+   "functionText": "Antimicrobiano",
+   "foods": "Bebidas, margarinas",
+   "adverse": "Semelhante ao E211; hiperatividade em sensíveis",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; asmáticos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E220",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "asthma",
+    "sulphites"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "sulphites"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages"
+   ],
+   "name": "Dióxido de enxofre",
+   "category": "Conservante",
+   "functionText": "Conservante e antioxidante",
+   "foods": "Vinho, frutos secos, sumos",
+   "adverse": "Crises de asma, cefaleias; destrói vitamina B1",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Asmáticos; sensíveis a sulfitos",
+   "allergenText": "Alergénio (sulfitos) — declaração obrigatória",
+   "veganNote": null
+  },
+  {
+   "code": "E221",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "asthma",
+    "sulphites"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "sulphites"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "plant"
+   ],
+   "name": "Sulfito de sódio",
+   "category": "Conservante",
+   "functionText": "Conservante, antioxidante",
+   "foods": "Vinho, vegetais processados",
+   "adverse": "Reações asmáticas; destrói tiamina",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Asmáticos; sensíveis a sulfitos",
+   "allergenText": "Alergénio (sulfitos)",
+   "veganNote": null
+  },
+  {
+   "code": "E223",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "asthma",
+    "sulphites"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "sulphites"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "meat_fish"
+   ],
+   "name": "Metabissulfito de sódio",
+   "category": "Conservante",
+   "functionText": "Conservante, antioxidante, branqueador",
+   "foods": "Frutos secos, camarão, vinho",
+   "adverse": "Reações asmáticas graves; destrói tiamina",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Asmáticos; sensíveis a sulfitos",
+   "allergenText": "Alergénio (sulfitos)",
+   "veganNote": null
+  },
+  {
+   "code": "E224",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "asthma",
+    "sulphites"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "sulphites"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages"
+   ],
+   "name": "Metabissulfito de potássio",
+   "category": "Conservante",
+   "functionText": "Conservante, antioxidante",
+   "foods": "Vinho, sumos, frutos secos",
+   "adverse": "Reações asmáticas em sensíveis",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Asmáticos; sensíveis a sulfitos",
+   "allergenText": "Alergénio (sulfitos)",
+   "veganNote": null
+  },
+  {
+   "code": "E249",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "pregnancy",
+    "babies"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish"
+   ],
+   "name": "Nitrito de potássio",
+   "category": "Conservante",
+   "functionText": "Conservante de carne, cor, anti-botulismo",
+   "foods": "Enchidos, fiambre, carnes curadas",
+   "adverse": "Nitrosaminas carcinogénicas; metemoglobinemia em bebés",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Bebés; grávidas; doentes oncológicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E250",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "pregnancy",
+    "babies"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "base_other"
+   ],
+   "name": "Nitrito de sódio",
+   "category": "Conservante",
+   "functionText": "Conservante de carne, cor rosada, anti-botulismo",
+   "foods": "Bacon, fiambre, salsichas",
+   "adverse": "Nitrosaminas carcinogénicas; metemoglobinemia",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Bebés; grávidas; doentes oncológicos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E251",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "pregnancy",
+    "babies"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "dairy_fats"
+   ],
+   "name": "Nitrato de sódio",
+   "category": "Conservante",
+   "functionText": "Conservante de carne e queijo",
+   "foods": "Enchidos, queijos curados",
+   "adverse": "Converte-se em nitrito/nitrosaminas",
+   "origin": "Sintético/mineral",
+   "whoShouldAvoid": "Bebés; grávidas",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E252",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "pregnancy",
+    "babies"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "dairy_fats"
+   ],
+   "name": "Nitrato de potássio",
+   "category": "Conservante",
+   "functionText": "Conservante de carne/queijo",
+   "foods": "Enchidos, queijos, presunto",
+   "adverse": "Converte-se em nitrito/nitrosaminas",
+   "origin": "Sintético/mineral",
+   "whoShouldAvoid": "Bebés; grávidas",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E260",
+   "functions": [
+    "preservative",
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces"
+   ],
+   "name": "Ácido acético",
+   "category": "Conservante/Regulador",
+   "functionText": "Acidulante e conservante",
+   "foods": "Picles, molhos, conservas (vinagre)",
+   "adverse": "Seguro",
+   "origin": "Natural/fermentação",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E270",
+   "functions": [
+    "acidity_regulator",
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "babies"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "yes",
+   "allergens": [
+    "milk"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats",
+    "preserves_sauces"
+   ],
+   "name": "Ácido láctico",
+   "category": "Regulador/Conservante",
+   "functionText": "Acidulante e conservante",
+   "foods": "Lacticínios, bebidas, conservas",
+   "adverse": "Seguro (evitar em bebés muito pequenos em dose alta)",
+   "origin": "Natural/fermentação",
+   "whoShouldAvoid": "Lactentes (precaução)",
+   "allergenText": "Pode derivar de leite",
+   "veganNote": "fermentação de soro de leite possível"
+  },
+  {
+   "code": "E280",
+   "functions": [
+    "preservative"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "bakery"
+   ],
+   "name": "Ácido propiónico",
+   "category": "Conservante",
+   "functionText": "Antifúngico (pão)",
+   "foods": "Pão de forma, panificação, queijo",
+   "adverse": "Geralmente seguro; irritação digestiva em excesso",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E282",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery"
+   ],
+   "name": "Propionato de cálcio",
+   "category": "Conservante",
+   "functionText": "Antifúngico (pão)",
+   "foods": "Pão embalado, bolos",
+   "adverse": "Associado a irritabilidade/distúrbios em crianças sensíveis (relatos)",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças sensíveis (relatos)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E284",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "restricted",
+   "us": "banned",
+   "foodTypes": [
+    "meat_fish"
+   ],
+   "name": "Ácido bórico",
+   "category": "Conservante",
+   "functionText": "Conservante (caviar)",
+   "foods": "Caviar",
+   "adverse": "Tóxico em excesso; acumula no organismo",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Grávidas; crianças",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E300",
+   "functions": [
+    "antioxidant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "kidney"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "meat_fish",
+    "bakery"
+   ],
+   "name": "Ácido ascórbico (Vit. C)",
+   "category": "Antioxidante",
+   "functionText": "Antioxidante; conservação da cor",
+   "foods": "Sumos, carne processada, fruta cortada, pão",
+   "adverse": "Seguro; desconforto GI em excesso",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Cálculos renais (megadoses)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E301",
+   "functions": [
+    "antioxidant"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "preserves_sauces"
+   ],
+   "name": "Ascorbato de sódio",
+   "category": "Antioxidante",
+   "functionText": "Antioxidante",
+   "foods": "Carnes processadas, conservas",
+   "adverse": "Seguro",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E306-309",
+   "functions": [
+    "antioxidant"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "maybe",
+   "vegetarian": "yes",
+   "allergens": [
+    "soy"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "snacks",
+    "base_other"
+   ],
+   "name": "Tocoferóis (Vit. E)",
+   "category": "Antioxidante",
+   "functionText": "Evita rancificação",
+   "foods": "Óleos, margarinas, snacks",
+   "adverse": "Seguro nas doses alimentares",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Pode derivar de soja",
+   "veganNote": "origem por vezes animal"
+  },
+  {
+   "code": "E310",
+   "functions": [
+    "antioxidant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "asthma"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "snacks"
+   ],
+   "name": "Galato de propilo",
+   "category": "Antioxidante",
+   "functionText": "Antioxidante de gorduras",
+   "foods": "Gorduras, snacks, pastilhas",
+   "adverse": "Reações alérgicas; possível efeito hormonal",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; asmáticos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E319",
+   "functions": [
+    "antioxidant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "snacks",
+    "base_other"
+   ],
+   "name": "TBHQ",
+   "category": "Antioxidante",
+   "functionText": "Antioxidante de gorduras",
+   "foods": "Óleos, fritos, snacks",
+   "adverse": "Náuseas em dose alta; suspeitas em estudo (imunidade)",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças (precaução)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E320",
+   "functions": [
+    "antioxidant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "snacks"
+   ],
+   "name": "BHA",
+   "category": "Antioxidante",
+   "functionText": "Evita rancificação",
+   "foods": "Gorduras, snacks, pastilhas",
+   "adverse": "Suspeito carcinogénico/desregulador endócrino",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; grávidas (precaução)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E321",
+   "functions": [
+    "antioxidant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "snacks",
+    "base_other"
+   ],
+   "name": "BHT",
+   "category": "Antioxidante",
+   "functionText": "Antioxidante de gorduras",
+   "foods": "Óleos, snacks, pastilhas, cereais",
+   "adverse": "Suspeito de efeitos hormonais/hepáticos em excesso",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; grávidas (precaução)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E322",
+   "functions": [
+    "emulsifier",
+    "antioxidant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "yes",
+   "allergens": [
+    "eggs",
+    "soy"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats",
+    "bakery"
+   ],
+   "name": "Lecitinas",
+   "category": "Emulsionante/Antioxidante",
+   "functionText": "Emulsionante e antioxidante",
+   "foods": "Chocolate, margarina, pastelaria",
+   "adverse": "Seguro",
+   "origin": "Natural (soja, ovo, girassol)",
+   "whoShouldAvoid": "Alérgicos à soja/ovo",
+   "allergenText": "Soja ou ovo (consoante origem)",
+   "veganNote": "Depende (ovo) / Sim (soja, girassol)"
+  },
+  {
+   "code": "E325",
+   "functions": [
+    "acidity_regulator",
+    "humectant"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "maybe",
+   "vegetarian": "yes",
+   "allergens": [
+    "milk"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "dairy_fats"
+   ],
+   "name": "Lactato de sódio",
+   "category": "Regulador/Humectante",
+   "functionText": "Regulador de acidez, humectante",
+   "foods": "Carnes processadas, queijos",
+   "adverse": "Seguro",
+   "origin": "Sintético/fermentação",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Pode derivar de leite",
+   "veganNote": "origem do ácido láctico"
+  },
+  {
+   "code": "E330",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "preserves_sauces"
+   ],
+   "name": "Ácido cítrico",
+   "category": "Regulador de acidez",
+   "functionText": "Acidulante, antioxidante, quelante",
+   "foods": "Refrigerantes, doces, conservas",
+   "adverse": "Seguro; erosão dentária com bebidas ácidas",
+   "origin": "Natural/fermentação",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E331",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats",
+    "desserts"
+   ],
+   "name": "Citrato de sódio",
+   "category": "Regulador de acidez",
+   "functionText": "Regulador de acidez, emulsionante",
+   "foods": "Refrigerantes, queijo fundido, gelados",
+   "adverse": "Seguro",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E338",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "kidney"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages"
+   ],
+   "name": "Ácido fosfórico",
+   "category": "Regulador de acidez",
+   "functionText": "Acidulante (colas)",
+   "foods": "Refrigerantes de cola, processados",
+   "adverse": "Excesso de fósforo afeta cálcio (ossos); risco renal",
+   "origin": "Sintético/mineral",
+   "whoShouldAvoid": "Doentes renais; osteoporose; crianças",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E339",
+   "functions": [
+    "acidity_regulator",
+    "emulsifier"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "kidney",
+    "heart"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "meat_fish",
+    "dairy_fats"
+   ],
+   "name": "Fosfatos de sódio",
+   "category": "Regulador/Emulsionante",
+   "functionText": "Regulador de acidez, emulsionante",
+   "foods": "Queijo fundido, carnes, refrigerantes",
+   "adverse": "Excesso de fósforo: risco renal e cardiovascular",
+   "origin": "Sintético/mineral",
+   "whoShouldAvoid": "Doentes renais; cardíacos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E341",
+   "functions": [
+    "acidity_regulator",
+    "anticaking"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "kidney"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "bakery"
+   ],
+   "name": "Fosfatos de cálcio",
+   "category": "Regulador/Antiaglomerante",
+   "functionText": "Regulador, antiaglomerante, fonte de cálcio",
+   "foods": "Pó para bolos, leite em pó, cereais",
+   "adverse": "Excesso de fósforo (doença renal)",
+   "origin": "Sintético/mineral",
+   "whoShouldAvoid": "Doentes renais",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E350-352",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "preserves_sauces"
+   ],
+   "name": "Malatos",
+   "category": "Regulador de acidez",
+   "functionText": "Regulador de acidez",
+   "foods": "Doces, conservas, bebidas",
+   "adverse": "Seguro",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E363",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "desserts"
+   ],
+   "name": "Ácido succínico",
+   "category": "Regulador de acidez",
+   "functionText": "Acidulante, aromatizante",
+   "foods": "Sobremesas, bebidas",
+   "adverse": "Seguro",
+   "origin": "Sintético/fermentação",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E375",
+   "functions": [
+    "colour_stabiliser"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish"
+   ],
+   "name": "Niacina (B3)",
+   "category": "Estabilizador de cor",
+   "functionText": "Vitamina; estabilizador de cor",
+   "foods": "Cereais, carnes processadas",
+   "adverse": "Rubor cutâneo em dose alta",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E380",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "unknown",
+   "foodTypes": [
+    "dairy_fats"
+   ],
+   "name": "Citrato de triamónio",
+   "category": "Regulador de acidez",
+   "functionText": "Regulador de acidez, emulsionante",
+   "foods": "Queijo fundido processado",
+   "adverse": "Seguro",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E385",
+   "functions": [
+    "antioxidant",
+    "chelating"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces"
+   ],
+   "name": "EDTA cálcio dissódico",
+   "category": "Antioxidante/Quelante",
+   "functionText": "Sequestrante de metais",
+   "foods": "Molhos, conservas, maionese",
+   "adverse": "Em excesso pode reduzir absorção de minerais",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças; grávidas (precaução)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E400-404",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "desserts"
+   ],
+   "name": "Ácido algínico e alginatos",
+   "category": "Espessante",
+   "functionText": "Espessante, gelificante, estabilizador",
+   "foods": "Gelados, molhos, recheios",
+   "adverse": "Geralmente seguro; reduz absorção de alguns nutrientes em excesso",
+   "origin": "Natural (algas castanhas)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E406",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "desserts"
+   ],
+   "name": "Ágar-ágar",
+   "category": "Espessante",
+   "functionText": "Gelificante e espessante",
+   "foods": "Gomas, sobremesas, gelados",
+   "adverse": "Seguro; efeito laxante em excesso",
+   "origin": "Natural (algas)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E407",
+   "functions": [
+    "thickener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "babies",
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "meat_fish",
+    "dairy_fats"
+   ],
+   "name": "Carragenina",
+   "category": "Espessante",
+   "functionText": "Gelificante e estabilizador",
+   "foods": "Lacticínios, bebidas vegetais, fiambre",
+   "adverse": "Suspeita de inflamação/úlceras intestinais (degradada)",
+   "origin": "Natural (algas vermelhas)",
+   "whoShouldAvoid": "Doença inflamatória intestinal; bebés",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E410",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "preserves_sauces",
+    "desserts"
+   ],
+   "name": "Goma de alfarroba",
+   "category": "Espessante",
+   "functionText": "Espessante e estabilizador",
+   "foods": "Gelados, molhos, leite anti-refluxo",
+   "adverse": "Geralmente seguro",
+   "origin": "Natural (alfarrobeira)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E412",
+   "functions": [
+    "thickener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "plant",
+    "desserts"
+   ],
+   "name": "Goma de guar",
+   "category": "Espessante",
+   "functionText": "Espessante e estabilizador",
+   "foods": "Molhos, gelados, produtos sem glúten",
+   "adverse": "Gases, inchaço, efeito laxante em excesso",
+   "origin": "Natural (semente de guar)",
+   "whoShouldAvoid": "Sensíveis intestinais",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E414",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets"
+   ],
+   "name": "Goma-arábica",
+   "category": "Espessante",
+   "functionText": "Estabilizador, emulsionante, suporte",
+   "foods": "Rebuçados, refrigerantes, glaceados",
+   "adverse": "Seguro; raras alergias",
+   "origin": "Natural (resina de acácia)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Alergénio raro",
+   "veganNote": null
+  },
+  {
+   "code": "E415",
+   "functions": [
+    "thickener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gut"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "yes",
+   "allergens": [
+    "soy",
+    "milk"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "plant",
+    "desserts"
+   ],
+   "name": "Goma xantana",
+   "category": "Espessante",
+   "functionText": "Espessante e estabilizador",
+   "foods": "Molhos, produtos sem glúten, gelados",
+   "adverse": "Gases e desconforto intestinal em excesso",
+   "origin": "Natural (fermentação)",
+   "whoShouldAvoid": "Sensíveis intestinais",
+   "allergenText": "Pode derivar de milho/soja/leite",
+   "veganNote": "substrato pode ser milho/soja/leite"
+  },
+  {
+   "code": "E417",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "unknown",
+   "foodTypes": [
+    "preserves_sauces",
+    "desserts"
+   ],
+   "name": "Goma tara",
+   "category": "Espessante",
+   "functionText": "Espessante e estabilizador",
+   "foods": "Gelados, sobremesas, molhos",
+   "adverse": "Geralmente seguro",
+   "origin": "Natural (semente de tara)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E418",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "plant",
+    "desserts"
+   ],
+   "name": "Goma gelana",
+   "category": "Espessante",
+   "functionText": "Gelificante e estabilizador",
+   "foods": "Bebidas vegetais, sobremesas, geleias",
+   "adverse": "Geralmente seguro",
+   "origin": "Natural (fermentação)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E420",
+   "functions": [
+    "sweetener",
+    "humectant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "diet"
+   ],
+   "name": "Sorbitol",
+   "category": "Edulcorante/Humectante",
+   "functionText": "Adoçante de volume e humectante",
+   "foods": "Doces e pastilhas sem açúcar",
+   "adverse": "Efeito laxante e gases acima de ~20 g/dia",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Intestino irritável; crianças",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E421",
+   "functions": [
+    "sweetener",
+    "humectant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "diet"
+   ],
+   "name": "Manitol",
+   "category": "Edulcorante/Humectante",
+   "functionText": "Adoçante de volume, antiaglomerante",
+   "foods": "Pastilhas, doces sem açúcar",
+   "adverse": "Efeito laxante forte em excesso",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Intestino irritável; crianças",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E422",
+   "functions": [
+    "humectant"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery",
+    "sweets"
+   ],
+   "name": "Glicerol (Glicerina)",
+   "category": "Humectante",
+   "functionText": "Humectante, edulcorante, suporte",
+   "foods": "Pastelaria, barras energéticas, glaceados",
+   "adverse": "Seguro; efeito laxante em excesso",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": "pode ser de gordura animal"
+  },
+  {
+   "code": "E440",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats"
+   ],
+   "name": "Pectina",
+   "category": "Espessante",
+   "functionText": "Gelificante (compotas)",
+   "foods": "Compotas, geleias, iogurtes",
+   "adverse": "Seguro",
+   "origin": "Natural (frutos)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E441",
+   "functions": [
+    "thickener",
+    "gelling"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "no",
+   "vegetarian": "no",
+   "allergens": [
+    "fish"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "desserts"
+   ],
+   "name": "Gelatina",
+   "category": "Espessante/Gelificante",
+   "functionText": "Gelificante",
+   "foods": "Gomas, gelatinas, sobremesas",
+   "adverse": "Seguro; origem animal",
+   "origin": "Animal (colagénio)",
+   "whoShouldAvoid": "Vegetarianos/vegans",
+   "allergenText": "Origem animal (porco/bovino/peixe)",
+   "veganNote": null
+  },
+  {
+   "code": "E450-452",
+   "functions": [
+    "stabiliser",
+    "emulsifier"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "kidney",
+    "heart"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "dairy_fats",
+    "bakery"
+   ],
+   "name": "Difosfatos/Polifosfatos",
+   "category": "Estabilizador/Emulsionante",
+   "functionText": "Estabilizadores, retenção de água",
+   "foods": "Carnes, queijo fundido, fermento",
+   "adverse": "Excesso de fósforo: risco renal e cardiovascular",
+   "origin": "Sintético/mineral",
+   "whoShouldAvoid": "Doentes renais; cardíacos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E460",
+   "functions": [
+    "thickener",
+    "anticaking"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "bakery",
+    "diet"
+   ],
+   "name": "Celulose",
+   "category": "Espessante/Antiaglomerante",
+   "functionText": "Espessante, anti-aglomerante, fibra",
+   "foods": "Queijo ralado, pão, produtos light",
+   "adverse": "Seguro; fibra",
+   "origin": "Natural (vegetal)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E461",
+   "functions": [
+    "thickener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "plant",
+    "desserts"
+   ],
+   "name": "Metilcelulose",
+   "category": "Espessante",
+   "functionText": "Espessante e gelificante",
+   "foods": "Produtos vegetais, molhos, gelados",
+   "adverse": "Gases/laxante em excesso",
+   "origin": "Semi-sintético (celulose)",
+   "whoShouldAvoid": "Sensíveis intestinais",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E466",
+   "functions": [
+    "thickener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "diet",
+    "desserts"
+   ],
+   "name": "Carboximetilcelulose (CMC)",
+   "category": "Espessante",
+   "functionText": "Espessante e estabilizador",
+   "foods": "Gelados, molhos, produtos light",
+   "adverse": "Possível alteração da microbiota (em estudo)",
+   "origin": "Semi-sintético (celulose)",
+   "whoShouldAvoid": "Doença inflamatória intestinal",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E471",
+   "functions": [
+    "emulsifier"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "bakery",
+    "desserts"
+   ],
+   "name": "Mono e diglicéridos",
+   "category": "Emulsionante",
+   "functionText": "Emulsionante",
+   "foods": "Pão, bolos, margarinas, gelados",
+   "adverse": "Geralmente seguro; possíveis trans residuais",
+   "origin": "Natural/sintético (gorduras)",
+   "whoShouldAvoid": "Vegetarianos/vegans (origem)",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": "gordura animal ou vegetal"
+  },
+  {
+   "code": "E472e",
+   "functions": [
+    "emulsifier"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery"
+   ],
+   "name": "Ésteres DATEM",
+   "category": "Emulsionante",
+   "functionText": "Emulsionante (panificação)",
+   "foods": "Pão, bolos, produtos de pastelaria",
+   "adverse": "Geralmente seguro",
+   "origin": "Sintético (de gorduras)",
+   "whoShouldAvoid": "Vegetarianos/vegans (origem)",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": "origem da gordura"
+  },
+  {
+   "code": "E476",
+   "functions": [
+    "emulsifier"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets"
+   ],
+   "name": "PGPR",
+   "category": "Emulsionante",
+   "functionText": "Emulsionante (reduz viscosidade)",
+   "foods": "Chocolate, coberturas",
+   "adverse": "Geralmente seguro nas doses usadas",
+   "origin": "Sintético (óleo de rícino)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E481",
+   "functions": [
+    "emulsifier"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [
+    "milk"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery"
+   ],
+   "name": "Estearoil-2-lactilato de sódio",
+   "category": "Emulsionante",
+   "functionText": "Emulsionante (panificação)",
+   "foods": "Pão, bolos",
+   "adverse": "Geralmente seguro",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Vegetarianos/vegans (origem)",
+   "allergenText": "Pode derivar de leite",
+   "veganNote": "origem da gordura"
+  },
+  {
+   "code": "E500",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "hypertension"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "bakery"
+   ],
+   "name": "Bicarbonato de sódio",
+   "category": "Regulador de acidez",
+   "functionText": "Levedante e regulador de acidez",
+   "foods": "Bolos, biscoitos, refrigerantes",
+   "adverse": "Seguro; alto teor de sódio em excesso",
+   "origin": "Mineral/sintético",
+   "whoShouldAvoid": "Hipertensos; dieta sem sal",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E501",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "kidney"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "ready_meals",
+    "base_other"
+   ],
+   "name": "Carbonatos de potássio",
+   "category": "Regulador de acidez",
+   "functionText": "Regulador de acidez",
+   "foods": "Cacau, vinho, noodles",
+   "adverse": "Seguro nas doses usadas",
+   "origin": "Mineral/sintético",
+   "whoShouldAvoid": "Doentes renais (potássio)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E503",
+   "functions": [
+    "acidity_regulator",
+    "raising"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery"
+   ],
+   "name": "Carbonatos de amónio",
+   "category": "Regulador/Levedante",
+   "functionText": "Levedante (bolachas)",
+   "foods": "Bolachas, biscoitos",
+   "adverse": "Seguro; cheiro a amoníaco",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E504",
+   "functions": [
+    "acidity_regulator",
+    "anticaking"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "base_other"
+   ],
+   "name": "Carbonatos de magnésio",
+   "category": "Regulador/Antiaglomerante",
+   "functionText": "Regulador, antiaglomerante",
+   "foods": "Sal, queijo, cacau",
+   "adverse": "Efeito laxante em excesso",
+   "origin": "Mineral",
+   "whoShouldAvoid": "Sensíveis intestinais",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E507",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets"
+   ],
+   "name": "Ácido clorídrico",
+   "category": "Regulador de acidez",
+   "functionText": "Acidulante (auxiliar)",
+   "foods": "Cerveja, gelatina, processados",
+   "adverse": "Seguro nas doses residuais",
+   "origin": "Sintético/mineral",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E508",
+   "functions": [
+    "acidity_regulator",
+    "salt_substitute"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "kidney",
+    "heart"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "ready_meals",
+    "plant",
+    "base_other"
+   ],
+   "name": "Cloreto de potássio",
+   "category": "Regulador/Substituto sal",
+   "functionText": "Substituto do sal, estabilizador",
+   "foods": "Substitutos de sal, sopas",
+   "adverse": "Excesso: risco renal e cardíaco",
+   "origin": "Mineral",
+   "whoShouldAvoid": "Doentes renais; cardíacos",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E509",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "preserves_sauces",
+    "plant"
+   ],
+   "name": "Cloreto de cálcio",
+   "category": "Regulador de acidez",
+   "functionText": "Firmador, estabilizador",
+   "foods": "Conservas de vegetais, queijo",
+   "adverse": "Geralmente seguro; sabor salgado",
+   "origin": "Mineral",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E516",
+   "functions": [
+    "acidity_regulator",
+    "firming"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery",
+    "plant"
+   ],
+   "name": "Sulfato de cálcio",
+   "category": "Regulador/Firmador",
+   "functionText": "Firmador, agente de tratamento de farinha",
+   "foods": "Tofu, pão, pastelaria",
+   "adverse": "Seguro",
+   "origin": "Mineral",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E524",
+   "functions": [
+    "acidity_regulator"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery",
+    "preserves_sauces",
+    "base_other"
+   ],
+   "name": "Hidróxido de sódio",
+   "category": "Regulador de acidez",
+   "functionText": "Regulador de acidez (auxiliar)",
+   "foods": "Azeitonas, cacau, pretzels",
+   "adverse": "Corrosivo na forma pura; seguro como residual",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E535",
+   "functions": [
+    "anticaking"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "restricted",
+   "foodTypes": [
+    "base_other"
+   ],
+   "name": "Ferrocianeto de sódio",
+   "category": "Antiaglomerante",
+   "functionText": "Antiaglomerante (sal)",
+   "foods": "Sal de cozinha",
+   "adverse": "Seguro nas doses permitidas",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E551",
+   "functions": [
+    "anticaking"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "base_other"
+   ],
+   "name": "Dióxido de silício",
+   "category": "Antiaglomerante",
+   "functionText": "Antiaglomerante",
+   "foods": "Sal, especiarias, leite em pó, suplementos",
+   "adverse": "Geralmente seguro; nanopartículas em reavaliação",
+   "origin": "Mineral/sintético",
+   "whoShouldAvoid": "Precaução com formas nano",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E552",
+   "functions": [
+    "anticaking"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery",
+    "base_other"
+   ],
+   "name": "Silicato de cálcio",
+   "category": "Antiaglomerante",
+   "functionText": "Antiaglomerante",
+   "foods": "Sal, pó para bolos, especiarias",
+   "adverse": "Geralmente seguro",
+   "origin": "Mineral/sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E575",
+   "functions": [
+    "acidity_regulator",
+    "raising"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "meat_fish",
+    "bakery",
+    "plant"
+   ],
+   "name": "Glucono-delta-lactona",
+   "category": "Regulador/Levedante",
+   "functionText": "Acidulante, levedante",
+   "foods": "Tofu, charcutaria, pó para bolos",
+   "adverse": "Seguro",
+   "origin": "Sintético/fermentação",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E579",
+   "functions": [
+    "colour_stabiliser"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces"
+   ],
+   "name": "Gluconato ferroso",
+   "category": "Estabilizador de cor",
+   "functionText": "Estabilizador de cor; fonte de ferro",
+   "foods": "Azeitonas pretas",
+   "adverse": "Excesso de ferro em sensíveis",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Hemocromatose (excesso de ferro)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E620-625",
+   "functions": [
+    "flavour_enhancer"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "snacks",
+    "ready_meals"
+   ],
+   "name": "Ácido glutâmico e glutamatos",
+   "category": "Realçador de sabor",
+   "functionText": "Realça o sabor umami",
+   "foods": "Sopas, snacks, caldos, pratos prontos",
+   "adverse": "Cefaleias, rubor, suores em sensíveis",
+   "origin": "Natural/fermentação",
+   "whoShouldAvoid": "Sensíveis ao glutamato; crianças pequenas",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E621",
+   "functions": [
+    "flavour_enhancer"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "babies"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "snacks",
+    "preserves_sauces",
+    "ready_meals"
+   ],
+   "name": "Glutamato monossódico (MSG)",
+   "category": "Realçador de sabor",
+   "functionText": "Realça o sabor umami",
+   "foods": "Snacks, caldos, molho de soja, pratos prontos",
+   "adverse": "Cefaleias, rubor, palpitações em sensíveis",
+   "origin": "Sintético (fermentação)",
+   "whoShouldAvoid": "Sensíveis ao MSG; lactentes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E627",
+   "functions": [
+    "flavour_enhancer"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gout"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "snacks",
+    "ready_meals"
+   ],
+   "name": "Guanilato dissódico",
+   "category": "Realçador de sabor",
+   "functionText": "Realçador (sinérgico com MSG)",
+   "foods": "Snacks, caldos, noodles",
+   "adverse": "Evitar na gota (purinas)",
+   "origin": "Sintético/fermentação",
+   "whoShouldAvoid": "Doentes com gota",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": "pode ser de peixe/levedura"
+  },
+  {
+   "code": "E631",
+   "functions": [
+    "flavour_enhancer"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gout",
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "no",
+   "vegetarian": "no",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "snacks",
+    "ready_meals"
+   ],
+   "name": "Inosinato dissódico",
+   "category": "Realçador de sabor",
+   "functionText": "Realçador (sinérgico com MSG)",
+   "foods": "Snacks, caldos, temperos",
+   "adverse": "Evitar na gota (purinas)",
+   "origin": "Sintético/animal",
+   "whoShouldAvoid": "Doentes com gota; vegetarianos/vegans",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": "frequentemente de peixe/carne"
+  },
+  {
+   "code": "E635",
+   "functions": [
+    "flavour_enhancer"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gout",
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "no",
+   "vegetarian": "no",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "snacks",
+    "ready_meals"
+   ],
+   "name": "5'-ribonucleótidos de sódio",
+   "category": "Realçador de sabor",
+   "functionText": "Realçador de sabor",
+   "foods": "Snacks, caldos, pratos prontos",
+   "adverse": "Purinas (gota); reações cutâneas em sensíveis",
+   "origin": "Sintético/animal",
+   "whoShouldAvoid": "Doentes com gota; vegetarianos/vegans",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": "mistura com E631"
+  },
+  {
+   "code": "E640",
+   "functions": [
+    "flavour_enhancer",
+    "stabiliser"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "unknown",
+   "foodTypes": [
+    "beverages",
+    "base_other"
+   ],
+   "name": "Glicina",
+   "category": "Realçador/Estabilizador",
+   "functionText": "Modificador de sabor, mascarante",
+   "foods": "Bebidas, suplementos",
+   "adverse": "Geralmente seguro",
+   "origin": "Sintético/animal",
+   "whoShouldAvoid": "Vegetarianos/vegans (origem)",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": null
+  },
+  {
+   "code": "E900",
+   "functions": [
+    "antifoaming"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "base_other"
+   ],
+   "name": "Dimetilpolisiloxano",
+   "category": "Antiespumante",
+   "functionText": "Antiespumante",
+   "foods": "Óleos de fritura, refrigerantes",
+   "adverse": "Geralmente seguro nas doses usadas",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E901",
+   "functions": [
+    "glazing"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan"
+   ],
+   "vegan": "no",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "base_other"
+   ],
+   "name": "Cera de abelha",
+   "category": "Glaceante",
+   "functionText": "Agente de revestimento/glaceante",
+   "foods": "Rebuçados, frutos revestidos, suplementos",
+   "adverse": "Seguro",
+   "origin": "Natural (abelhas)",
+   "whoShouldAvoid": "Vegans",
+   "allergenText": "Origem animal",
+   "veganNote": null
+  },
+  {
+   "code": "E903",
+   "functions": [
+    "glazing"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets"
+   ],
+   "name": "Cera de carnaúba",
+   "category": "Glaceante",
+   "functionText": "Agente de revestimento",
+   "foods": "Rebuçados, pastilhas, chocolates",
+   "adverse": "Geralmente seguro",
+   "origin": "Natural (palmeira)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E904",
+   "functions": [
+    "glazing"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan"
+   ],
+   "vegan": "no",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets"
+   ],
+   "name": "Goma-laca (Shellac)",
+   "category": "Glaceante",
+   "functionText": "Agente de revestimento",
+   "foods": "Rebuçados, frutos, comprimidos",
+   "adverse": "Geralmente seguro",
+   "origin": "Natural (inseto lac)",
+   "whoShouldAvoid": "Vegans",
+   "allergenText": "Origem animal",
+   "veganNote": null
+  },
+  {
+   "code": "E920",
+   "functions": [
+    "flour_treatment"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "vegan",
+    "vegetarian"
+   ],
+   "vegan": "maybe",
+   "vegetarian": "maybe",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery"
+   ],
+   "name": "L-cisteína",
+   "category": "Agente de farinha",
+   "functionText": "Melhorador de farinha",
+   "foods": "Pão, produtos de panificação",
+   "adverse": "Geralmente seguro",
+   "origin": "Animal/sintético (penas, pelos, ou fermentação)",
+   "whoShouldAvoid": "Vegetarianos/vegans (origem)",
+   "allergenText": "Origem por vezes animal",
+   "veganNote": null
+  },
+  {
+   "code": "E950",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "diet"
+   ],
+   "name": "Acessulfame-K",
+   "category": "Edulcorante",
+   "functionText": "Adoçante intenso (~200x)",
+   "foods": "Refrigerantes 'zero', doces sem açúcar",
+   "adverse": "Geralmente seguro; sabor residual",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Consumo moderado",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E951",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "pregnancy",
+    "pku"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "diet"
+   ],
+   "name": "Aspartame",
+   "category": "Edulcorante",
+   "functionText": "Adoçante intenso (~200x)",
+   "foods": "Refrigerantes light, gomas, sobremesas",
+   "adverse": "Perigoso na fenilcetonúria; 'possivelmente carcinogénico' (IARC 2023, em debate)",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Fenilcetonúricos (obrigatório); grávidas e crianças (precaução)",
+   "allergenText": "Contém fenilalanina (aviso obrigatório)",
+   "veganNote": null
+  },
+  {
+   "code": "E952",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "banned",
+   "foodTypes": [
+    "beverages"
+   ],
+   "name": "Ciclamatos",
+   "category": "Edulcorante",
+   "functionText": "Adoçante intenso (~30–50x)",
+   "foods": "Adoçantes de mesa, refrigerantes",
+   "adverse": "Antigas suspeitas de carcinogenicidade",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Grávidas (precaução)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E954",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages"
+   ],
+   "name": "Sacarina",
+   "category": "Edulcorante",
+   "functionText": "Adoçante intenso (~300–400x)",
+   "foods": "Adoçantes de mesa, refrigerantes",
+   "adverse": "Sabor residual; antigas suspeitas (hoje segura)",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Grávidas (precaução)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E955",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "bakery",
+    "diet"
+   ],
+   "name": "Sucralose",
+   "category": "Edulcorante",
+   "functionText": "Adoçante intenso (~600x)",
+   "foods": "Refrigerantes, pastelaria sem açúcar",
+   "adverse": "Debate sobre microbiota e aquecimento a altas temperaturas",
+   "origin": "Sintético (da sacarose)",
+   "whoShouldAvoid": "Precaução ao cozinhar a altas temperaturas",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E957",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "restricted",
+   "foodTypes": [
+    "dairy_fats",
+    "sweets",
+    "desserts"
+   ],
+   "name": "Taumatina",
+   "category": "Edulcorante",
+   "functionText": "Adoçante/realçador (~2000x)",
+   "foods": "Pastilhas, lacticínios, sobremesas",
+   "adverse": "Geralmente seguro",
+   "origin": "Natural (planta Katemfe)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Proteína (alergénio raro)",
+   "veganNote": null
+  },
+  {
+   "code": "E960",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats"
+   ],
+   "name": "Glicósidos de esteviol (Estévia)",
+   "category": "Edulcorante",
+   "functionText": "Adoçante intenso natural (~200–300x)",
+   "foods": "Refrigerantes, adoçantes, iogurtes",
+   "adverse": "Geralmente seguro; sabor residual",
+   "origin": "Natural (Stevia rebaudiana)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E965",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "sweets",
+    "diet"
+   ],
+   "name": "Maltitol",
+   "category": "Edulcorante",
+   "functionText": "Adoçante de volume (poliol)",
+   "foods": "Chocolates e doces sem açúcar",
+   "adverse": "Efeito laxante, gases, inchaço em excesso",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Intestino irritável; crianças",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E967",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "diet"
+   ],
+   "name": "Xilitol",
+   "category": "Edulcorante",
+   "functionText": "Adoçante de volume (poliol)",
+   "foods": "Pastilhas, doces sem açúcar, higiene oral",
+   "adverse": "Efeito laxante; MUITO tóxico para cães",
+   "origin": "Natural/sintético",
+   "whoShouldAvoid": "Donos de cães; sensíveis intestinais",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E968",
+   "functions": [
+    "sweetener"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "heart"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "diet"
+   ],
+   "name": "Eritritol",
+   "category": "Edulcorante",
+   "functionText": "Adoçante de volume (poliol)",
+   "foods": "Produtos 'keto'/sem açúcar, bebidas",
+   "adverse": "Melhor tolerado; doses altas associadas a risco cardiovascular (em estudo)",
+   "origin": "Natural/fermentação",
+   "whoShouldAvoid": "Doentes cardiovasculares (em estudo)",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E999",
+   "functions": [
+    "foaming"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages"
+   ],
+   "name": "Extrato de quilaia",
+   "category": "Espumante",
+   "functionText": "Agente espumante",
+   "foods": "Refrigerantes, bebidas espumantes",
+   "adverse": "Geralmente seguro nas doses usadas",
+   "origin": "Natural (casca de árvore)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E1100",
+   "functions": [
+    "flour_treatment"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "bakery"
+   ],
+   "name": "Amilases",
+   "category": "Agente de tratamento de farinha",
+   "functionText": "Enzima (melhora panificação)",
+   "foods": "Pão, panificação, cerveja",
+   "adverse": "Possível alergénio ocupacional (inalado)",
+   "origin": "Natural/microbiana",
+   "whoShouldAvoid": "Padeiros (alergia ocupacional)",
+   "allergenText": "Alergénio (enzima)",
+   "veganNote": null
+  },
+  {
+   "code": "E1105",
+   "functions": [
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "allergy",
+    "vegan"
+   ],
+   "vegan": "no",
+   "vegetarian": "yes",
+   "allergens": [
+    "eggs"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "beverages",
+    "dairy_fats"
+   ],
+   "name": "Lisozima",
+   "category": "Conservante",
+   "functionText": "Conservante (queijos)",
+   "foods": "Queijos curados, vinho",
+   "adverse": "Alergénio (derivado do ovo)",
+   "origin": "Animal (clara de ovo)",
+   "whoShouldAvoid": "Alérgicos ao ovo; vegans",
+   "allergenText": "Ovo",
+   "veganNote": null
+  },
+  {
+   "code": "E1200",
+   "functions": [
+    "thickener",
+    "fibre"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "gut"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "diet",
+    "desserts"
+   ],
+   "name": "Polidextrose",
+   "category": "Espessante/Fibra",
+   "functionText": "Espessante, agente de volume, fibra",
+   "foods": "Produtos light, barras, sobremesas",
+   "adverse": "Efeito laxante em excesso",
+   "origin": "Sintético (da glucose)",
+   "whoShouldAvoid": "Sensíveis intestinais",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E1400-1450",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "gluten"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "ready_meals",
+    "desserts"
+   ],
+   "name": "Amidos modificados",
+   "category": "Espessante",
+   "functionText": "Espessante e estabilizador",
+   "foods": "Molhos, sopas, alimentos para bebés, congelados",
+   "adverse": "Geralmente seguro",
+   "origin": "Processado (de amido)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Pode derivar de trigo/milho",
+   "veganNote": null
+  },
+  {
+   "code": "E1414",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "gluten"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "preserves_sauces",
+    "ready_meals"
+   ],
+   "name": "Fosfato de diamido acetilado",
+   "category": "Espessante",
+   "functionText": "Espessante e estabilizador",
+   "foods": "Sopas, molhos, recheios",
+   "adverse": "Geralmente seguro",
+   "origin": "Processado (de amido)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Pode derivar de trigo/milho",
+   "veganNote": null
+  },
+  {
+   "code": "E1442",
+   "functions": [
+    "thickener"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [
+    "gluten"
+   ],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "dairy_fats",
+    "preserves_sauces",
+    "desserts"
+   ],
+   "name": "Fosfato de hidroxipropilo de diamido",
+   "category": "Espessante",
+   "functionText": "Espessante (resiste ao calor/frio)",
+   "foods": "Molhos, congelados, lacticínios",
+   "adverse": "Geralmente seguro",
+   "origin": "Processado (de amido)",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": "Pode derivar de trigo/milho",
+   "veganNote": null
+  },
+  {
+   "code": "E1505",
+   "functions": [
+    "stabiliser"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "base_other"
+   ],
+   "name": "Citrato de trietilo",
+   "category": "Estabilizador",
+   "functionText": "Estabilizador, suporte de aromas",
+   "foods": "Claras de ovo em pó, aromas",
+   "adverse": "Geralmente seguro",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E1510",
+   "functions": [
+    "carrier",
+    "preservative"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "base_other"
+   ],
+   "name": "Etanol",
+   "category": "Suporte/Conservante",
+   "functionText": "Solvente, suporte de aromas",
+   "foods": "Aromas, recheios, glaceados",
+   "adverse": "Álcool — relevante para abstinentes",
+   "origin": "Fermentação/sintético",
+   "whoShouldAvoid": "Grávidas; crianças; abstinentes; recuperação de alcoolismo",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E1518",
+   "functions": [
+    "humectant",
+    "carrier"
+   ],
+   "caution": false,
+   "bannedEU": false,
+   "groups": [],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "sweets",
+    "base_other"
+   ],
+   "name": "Triacetina",
+   "category": "Humectante/Suporte",
+   "functionText": "Humectante, suporte de aromas",
+   "foods": "Pastilhas, aromas, glaceados",
+   "adverse": "Geralmente seguro",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Sem restrições relevantes",
+   "allergenText": null,
+   "veganNote": null
+  },
+  {
+   "code": "E1520",
+   "functions": [
+    "humectant"
+   ],
+   "caution": true,
+   "bannedEU": false,
+   "groups": [
+    "children",
+    "pregnancy"
+   ],
+   "vegan": "yes",
+   "vegetarian": "yes",
+   "allergens": [],
+   "eu": "approved",
+   "us": "approved",
+   "foodTypes": [
+    "bakery",
+    "base_other"
+   ],
+   "name": "Propilenoglicol",
+   "category": "Humectante",
+   "functionText": "Humectante e suporte de aromas",
+   "foods": "Aromas, coberturas, pastelaria",
+   "adverse": "Em dose alta: sintomas neurológicos/renais",
+   "origin": "Sintético",
+   "whoShouldAvoid": "Crianças e grávidas (excesso)",
+   "allergenText": null,
+   "veganNote": null
+  }
+ ]
+}

@@ -11,6 +11,9 @@ import { Account } from "./screens/Account";
 import { Checkout, CreditsSection, DemoBanner } from "./screens/Billing";
 import { Plate } from "./screens/Plate";
 import { Supermarket } from "./screens/Supermarket";
+import { Hazards } from "./screens/Hazards";
+import { Additives } from "./screens/Additives";
+import { NavContext } from "./nav";
 import { House, UserRound } from "lucide-react";
 
 const STORAGE_KEY = "nutaveo.locale";
@@ -49,7 +52,19 @@ function readUrl(): { mode: AuthMode; token?: string; notice?: MessageKey } {
   return { mode: "signIn" };
 }
 
-type View = "home" | "account" | "profile" | "checkout" | "plate" | "supermarket";
+type View = "home" | "account" | "profile" | "checkout" | "module";
+
+/**
+ * Ecrãs dos módulos. Ficam numa pilha: ao abrir uma ficha a partir de outro ecrã (ex.: um perigo a partir
+ * de um prato), o ecrã de baixo fica escondido mas vivo, por isso a leitura não se perde ao voltar.
+ */
+type ModuleEntry = { view: "plate" } | { view: "supermarket" } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null };
+const moduleStart: Record<string, ModuleEntry | undefined> = {
+  plate: { view: "plate" },
+  supermarket: { view: "supermarket" },
+  hazards: { view: "hazards", slug: null },
+  additives: { view: "additives", code: null },
+};
 
 /** Ao voltar do cartão/Bizum, o endereço traz ?payment=<id>. */
 function readPaymentReturn(): string | null {
@@ -79,6 +94,7 @@ export function App() {
   const [purchase, setPurchase] = useState<PurchaseKind>("subscription");
   const [returningPayment] = useState(readPaymentReturn);
   const [renewLink] = useState(readRenewLink);
+  const [stack, setStack] = useState<ModuleEntry[]>([]);
 
   const loadBilling = useCallback(async () => {
     try {
@@ -97,6 +113,10 @@ export function App() {
   useEffect(() => {
     if (ready && (returningPayment || renewLink)) setView("checkout");
   }, [ready, returningPayment, renewLink]);
+
+  const push = (e: ModuleEntry) => setStack((st) => [...st, e]);
+  const pop = () => setStack((st) => st.slice(0, -1));
+  const nav = { openHazard: (slug: string) => push({ view: "hazards", slug }), openAdditive: (code: string) => push({ view: "additives", code }) };
 
   const openCheckout = (kind: PurchaseKind) => {
     setPurchase(kind);
@@ -176,10 +196,29 @@ export function App() {
     );
   } else if (view === "checkout" && billing) {
     content = <Checkout state={billing} kind={purchase} resumePaymentId={returningPayment} onPaid={loadBilling} />;
-  } else if (view === "plate") {
-    content = <Plate billing={billing} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
-  } else if (view === "supermarket") {
-    content = <Supermarket billing={billing} country={me.country} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
+  } else if (view === "module") {
+    const top = stack.length - 1;
+    const screen = (e: ModuleEntry) => {
+      switch (e.view) {
+        case "plate":
+          return <Plate billing={billing} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
+        case "supermarket":
+          return <Supermarket billing={billing} country={me.country} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
+        case "hazards":
+          return <Hazards country={me.country} initialSlug={e.slug} onClose={top > 0 ? pop : null} />;
+        case "additives":
+          return <Additives initialCode={e.code} onClose={top > 0 ? pop : null} />;
+      }
+    };
+    content = (
+      <>
+        {stack.map((e, i) => (
+          <div key={`${i}:${e.view}`} hidden={i !== top}>
+            {screen(e)}
+          </div>
+        ))}
+      </>
+    );
   } else if (view === "account") {
     content = (
       <Account
@@ -202,7 +241,12 @@ export function App() {
         {billing && <DemoBanner state={billing} onSubscribe={() => openCheckout("subscription")} />}
         <nav className="grid" aria-label={t(locale, "nav.home")}>
           {modules.map((m) => (
-            <button key={m.id} className="card" disabled={!m.ready} onClick={() => (m.id === "plate" || m.id === "supermarket") && setView(m.id)}>
+            <button key={m.id} className="card" disabled={!m.ready} onClick={() => {
+                const start = moduleStart[m.id];
+                if (!start) return;
+                setStack([start]);
+                setView("module");
+              }}>
               <span className="icon" aria-hidden="true">
                 <m.icon size={24} strokeWidth={2} />
               </span>
@@ -217,6 +261,7 @@ export function App() {
 
   return (
     <LocaleContext.Provider value={locale}>
+      <NavContext.Provider value={nav}>
       <div className="shell">
         <header className="top">
           <h1 className="brand">
@@ -249,6 +294,7 @@ export function App() {
 
         <footer className="disclaimer">{t(locale, "disclaimer")}</footer>
       </div>
+      </NavContext.Provider>
     </LocaleContext.Provider>
   );
 }

@@ -87,3 +87,5 @@ export function ageFromBirthYear(birthYear: number, now = new Date()): number {
 export * from "./billing";
 export * from "./plates";
 export * from "./supermarket";
+export * from "./hazards";
+export * from "./ecodes";

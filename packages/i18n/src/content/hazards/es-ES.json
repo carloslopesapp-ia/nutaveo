@@ -1,0 +1,574 @@
+{
+  "hazards": [
+    {
+      "slug": "bolores", "category": "biological", "icon": "Sprout", "risk": 4, "evidence": 5,
+      "name": "Moho (hongos)",
+      "summary": "Hongos que crecen sobre los alimentos. Algunos producen toxinas muy peligrosas, las micotoxinas.",
+      "keywords": ["pan", "frutos secos", "cacahuete", "cacahuetes", "fruta", "mermelada", "queso", "cereales", "moho"],
+      "whatIs": "Los mohos son hongos microscópicos que crecen sobre los alimentos, sobre todo en ambientes húmedos y cálidos. No todos son peligrosos (algunos se usan para elaborar quesos como el roquefort), pero muchos producen toxinas llamadas micotoxinas, que suponen un riesgo serio para la salud.",
+      "whereFound": ["Pan y productos de panadería", "Frutos secos (nueces, almendras, avellanas)", "Cacahuetes y mantequilla de cacahuete", "Fruta (sobre todo blanda o dañada)", "Mermeladas y dulces", "Quesos frescos y curados", "Cereales y granos almacenados", "Zumos de fruta"],
+      "blocks": [
+        {
+          "kind": "table", "title": "¿Puedo aprovechar el resto?",
+          "rows": [
+            { "label": "Queso duro (p. ej., parmesano)", "status": "safe", "note": "Cortar de 2 a 3 cm alrededor del moho." },
+            { "label": "Queso fresco o blando", "status": "unsafe", "note": "Tirarlo: el moho penetra con facilidad." },
+            { "label": "Pan", "status": "unsafe", "note": "El moho se extiende por la miga porosa." },
+            { "label": "Fruta blanda (fresa, melocotón)", "status": "unsafe", "note": "Tirarla: el moho penetra deprisa." },
+            { "label": "Fruta dura (manzana)", "status": "partial", "note": "Cortar con generosidad alrededor de la zona afectada." },
+            { "label": "Mermelada", "status": "unsafe", "note": "Tirarla: las micotoxinas pueden estar en el líquido." },
+            { "label": "Embutidos curados", "status": "safe", "note": "El moho de la corteza es normal: limpiar la superficie." }
+          ]
+        }
+      ],
+      "risks": "El principal riesgo son las micotoxinas, sustancias que producen ciertos mohos. Las aflatoxinas son potentes cancerígenos del hígado. La exposición repetida puede causar problemas de hígado y riñón, debilitar las defensas y aumentar el riesgo de cáncer. Algunas micotoxinas resisten el calor: la cocción no las destruye.",
+      "vulnerable": ["Niños (hígado en desarrollo)", "Personas con enfermedades del hígado", "Personas con las defensas bajas (inmunodeprimidas)", "Embarazadas"],
+      "prevention": ["La regla de oro: ante la duda, tíralo. No siempre es seguro cortar solo la parte con moho."],
+      "evidenceNote": "Las micotoxinas están entre los contaminantes alimentarios más estudiados. La EFSA (autoridad europea de seguridad alimentaria) fija límites máximos estrictos.",
+      "myths": [
+        { "text": "Si rasco el moho del pan, el resto es seguro.", "verdict": "false", "explanation": "El moho del pan penetra por los poros de la miga, aunque no se vea. El pan con moho debe tirarse entero." },
+        { "text": "El moho blanco de los quesos curados es peligroso.", "verdict": "false", "explanation": "En los quesos curados (brie, camembert), el moho blanco de la corteza forma parte de la elaboración y es seguro. El problema son los mohos que no se han puesto a propósito." }
+      ],
+      "faqs": [
+        { "q": "¿Puedo comer queso duro con moho si corto la parte afectada?", "a": "Sí, en los quesos muy duros (parmesano, manchego): corta al menos de 2 a 3 cm alrededor y por debajo de la zona visible. En los quesos blandos o frescos, no." },
+        { "q": "¿Es peligroso el moho verde de los cítricos?", "a": "El moho verde azulado de los cítricos puede producir micotoxinas. Evita la corteza; la pulpa del interior puede aprovecharse si la fruta no está blanda." }
+      ]
+    },
+    {
+      "slug": "salmonela", "category": "biological", "icon": "Bug", "risk": 5, "evidence": 5,
+      "name": "Salmonela",
+      "summary": "Bacteria responsable de una de las intoxicaciones alimentarias más comunes. Está sobre todo en huevos, pollo y carne poco cocinada.",
+      "keywords": ["huevo", "huevos", "pollo", "carne", "mayonesa", "leche cruda", "salmonela"],
+      "whatIs": "La salmonela es una bacteria que causa la salmonelosis, una de las intoxicaciones alimentarias más frecuentes del mundo. Los síntomas aparecen entre 6 y 72 horas después de comer: diarrea, fiebre, vómitos y dolor de tripa, que suelen durar de 4 a 7 días.",
+      "whereFound": ["Huevos crudos o poco cocinados", "Pollo y otras aves, crudos o poco cocinados", "Carne poco cocinada", "Mayonesa casera y salsas con huevo crudo", "Leche cruda, sin pasteurizar", "Frutas y verduras contaminadas"],
+      "risks": "En personas sanas la enfermedad suele pasar sola, pero puede ser grave en los grupos más vulnerables. Puede causar una infección que se extiende por el cuerpo y, en bebés y mayores, deshidratación grave.",
+      "vulnerable": ["Bebés y niños pequeños", "Embarazadas", "Mayores", "Personas con las defensas bajas (inmunodeprimidas)"],
+      "prevention": ["Cocinar bien las aves y los huevos (74 °C o más en el interior)", "Lavarse las manos antes y después de tocar alimentos crudos", "Usar tablas de cortar distintas para la carne y las verduras", "Guardar los alimentos en la nevera deprisa (menos de 2 horas a temperatura ambiente)", "Evitar la mayonesa casera en los grupos de riesgo"],
+      "evidenceNote": "La salmonela es una de las bacterias más estudiadas en seguridad alimentaria. Los datos de salud pública son sólidos.",
+      "myths": [
+        { "text": "Si el huevo no tiene la cáscara rota, no puede tener salmonela.", "verdict": "false", "explanation": "La salmonela puede contaminar el interior del huevo ya en la gallina, antes de que se forme la cáscara." },
+        { "text": "Oler el pollo basta para saber si es seguro.", "verdict": "false", "explanation": "El pollo contaminado con Campylobacter o salmonela puede tener un olor perfectamente normal." }
+      ],
+      "faqs": [
+        { "q": "¿Puedo comer huevos fritos con la yema líquida?", "a": "En los grupos vulnerables (embarazadas, mayores, bebés, personas con las defensas bajas) se aconsejan huevos con la yema y la clara bien cocinadas (71 °C o más)." },
+        { "q": "¿Cuánto tiempo sobrevive la salmonela en un alimento?", "a": "La salmonela puede duplicarse cada 20 minutos a temperatura ambiente y sobrevivir días en alimentos húmedos." }
+      ]
+    },
+    {
+      "slug": "listeria", "category": "biological", "icon": "Bug", "risk": 5, "evidence": 5,
+      "name": "Listeria",
+      "summary": "Bacteria peligrosa sobre todo para embarazadas, mayores y personas con las defensas bajas. Puede crecer a la temperatura de la nevera.",
+      "keywords": ["queso de leche cruda", "embutidos", "salmón ahumado", "alimentos listos para comer", "embarazadas", "listeria", "paté", "jamón cocido"],
+      "whatIs": "La Listeria monocytogenes es una bacteria especialmente peligrosa porque crece incluso a temperaturas de nevera (de 0 a 4 °C). La listeriosis es rara en personas sanas, pero puede ser grave o mortal en los grupos vulnerables. El periodo hasta que aparecen los síntomas puede llegar a 70 días.",
+      "whereFound": ["Quesos de leche cruda (brie, camembert, queso de cabra fresco)", "Embutidos y charcutería (patés, jamón loncheado)", "Salmón y otros pescados ahumados", "Alimentos listos para comer refrigerados", "Leche sin pasteurizar", "Brotes y germinados crudos"],
+      "risks": "En embarazadas: puede causar aborto espontáneo, muerte fetal o infección grave en el recién nacido. En mayores y personas con las defensas bajas: meningitis e infección generalizada, con una mortalidad del 20 al 30 %.",
+      "vulnerable": ["Embarazadas (riesgo unas 10 veces mayor)", "Recién nacidos", "Mayores de 65 años", "Personas con las defensas bajas (inmunodeprimidas)"],
+      "prevention": ["Para los grupos de riesgo: evitar quesos de leche cruda y quesos blandos", "Evitar embutidos y charcutería que no se hayan calentado", "Calentar los alimentos listos para comer hasta que humeen (74 °C o más)", "Limpiar la nevera con regularidad"],
+      "evidenceNote": "La listeria en embarazadas está muy bien documentada y las recomendaciones son consensuadas.",
+      "myths": [
+        { "text": "El frío de la nevera mata la listeria.", "verdict": "false", "explanation": "La Listeria monocytogenes puede crecer (más despacio) a temperaturas de nevera, incluso a 4 °C." }
+      ],
+      "faqs": [
+        { "q": "¿Pueden comer queso las embarazadas?", "a": "Se consideran seguros: los quesos duros (cheddar, gruyer, parmesano) y los quesos procesados. A evitar: quesos blandos con corteza (brie, camembert), quesos de leche cruda y quesos azules." }
+      ]
+    },
+    {
+      "slug": "campylobacter", "category": "biological", "icon": "Bug", "risk": 4, "evidence": 5,
+      "name": "Campylobacter",
+      "summary": "Una de las causas más frecuentes de gastroenteritis bacteriana, pero poco conocida. Se asocia sobre todo al pollo crudo.",
+      "keywords": ["pollo", "leche cruda", "agua contaminada", "campylobacter"],
+      "whatIs": "El Campylobacter es la causa bacteriana más común de gastroenteritis en muchos países europeos, y a menudo supera a la salmonela. Aun así, el público lo conoce poco. Bastan pocas bacterias (menos de 500) para causar infección.",
+      "whereFound": ["Pollo crudo y poco cocinado (la mayoría de los pollos crudos está contaminada)", "Leche sin pasteurizar", "Agua contaminada y sin tratar", "Carne cruda de vaca y de cerdo"],
+      "risks": "Causa diarrea (a menudo con sangre), dolor de tripa fuerte, fiebre y náuseas. En casos raros puede causar el síndrome de Guillain-Barré, una enfermedad neurológica grave.",
+      "vulnerable": ["Niños pequeños", "Mayores", "Personas con las defensas bajas (inmunodeprimidas)"],
+      "prevention": ["No lavar el pollo crudo (el agua extiende la bacteria por la cocina)", "Cocinar bien el pollo (74 °C o más en el interior)", "Lavarse las manos después de tocar pollo crudo", "Usar tablas distintas para el pollo y para los demás alimentos", "No beber leche sin pasteurizar"],
+      "evidenceNote": "El Campylobacter está muy vigilado por la EFSA. La relación con el pollo crudo está científicamente muy bien establecida.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "ecoli", "category": "biological", "icon": "Bug", "risk": 5, "evidence": 5,
+      "name": "E. coli (cepas peligrosas)",
+      "summary": "Ciertas cepas de E. coli producen toxinas peligrosas que pueden causar insuficiencia renal, sobre todo en niños.",
+      "keywords": ["carne picada", "hamburguesa", "leche cruda", "verduras contaminadas", "e. coli"],
+      "whatIs": "La Escherichia coli (E. coli) tiene cepas, sobre todo la E. coli O157:H7 (STEC), que producen toxinas Shiga muy peligrosas. Una dosis muy pequeña (menos de 100 bacterias) puede bastar para la infección.",
+      "whereFound": ["Carne picada poco cocinada (hamburguesas)", "Leche cruda y derivados", "Verduras crudas (lechuga, espinacas, brócoli)", "Zumos de fruta sin pasteurizar", "Agua contaminada", "Contacto con animales de granja"],
+      "risks": "En el 5 al 10 % de los casos, sobre todo en niños, puede evolucionar a síndrome hemolítico urémico (SHU): insuficiencia renal aguda potencialmente mortal.",
+      "vulnerable": ["Niños menores de 5 años (mayor riesgo de SHU)", "Mayores", "Personas con las defensas bajas (inmunodeprimidas)"],
+      "prevention": ["Cocinar bien las hamburguesas (71 °C o más, sin rosa en el interior)", "No beber leche cruda", "Lavar bien todas las verduras crudas", "Lavarse las manos después de tocar animales"],
+      "evidenceNote": "La relación entre la E. coli STEC y el SHU en niños está ampliamente documentada.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "staphylococcus", "category": "biological", "icon": "Bug", "risk": 4, "evidence": 5,
+      "name": "Staphylococcus aureus",
+      "summary": "Bacteria que produce toxinas resistentes al calor. Recalentar la comida no elimina las toxinas que ya se han formado.",
+      "keywords": ["comida a temperatura ambiente", "mayonesa", "bufé", "ensaladas", "staphylococcus"],
+      "whatIs": "El Staphylococcus aureus produce enterotoxinas cuando contamina los alimentos y se multiplica. Estas toxinas resisten el calor: no se destruyen ni a 100 °C durante 30 minutos.",
+      "whereFound": ["Alimentos dejados más de 2 horas entre 5 °C y 60 °C", "Comida manipulada con las manos sin lavar", "Ensaladas con mayonesa", "Bocadillos y pasteles con crema", "Alimentos de bufé a temperatura inadecuada"],
+      "risks": "Los síntomas aparecen deprisa, de 1 a 6 horas después de comer: náuseas intensas, vómitos fuertes, retortijones y diarrea. Suelen durar de 24 a 48 horas.",
+      "vulnerable": ["Mayores", "Bebés y niños", "Personas con las defensas bajas (inmunodeprimidas)"],
+      "prevention": ["No dejar comida cocinada más de 2 horas entre 5 °C y 60 °C", "Guardarla en la nevera enseguida después de cocinar", "Lavarse las manos antes de tocar la comida", "Cubrir los cortes y heridas de las manos al cocinar"],
+      "evidenceNote": "Es una causa frecuente de brotes ligados a bufés y fiestas.",
+      "myths": [
+        { "text": "Recalentar bien la comida elimina todos los peligros.", "verdict": "false", "explanation": "Las enterotoxinas del Staphylococcus aureus resisten el calor. Si las toxinas ya se han formado, recalentar no las elimina." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "botulismo", "category": "biological", "icon": "Skull", "risk": 5, "evidence": 5,
+      "name": "Clostridium botulinum (botulismo)",
+      "summary": "Raro, pero extremadamente peligroso. La toxina botulínica es una de las sustancias más tóxicas que se conocen. Aparece sobre todo en conservas caseras.",
+      "keywords": ["conservas", "latas", "botulismo", "conservas caseras", "aceite con ajo", "miel", "enlatados"],
+      "whatIs": "El Clostridium botulinum produce la toxina botulínica, una de las sustancias más tóxicas que se conocen. Crece donde no hay oxígeno, como en conservas mal cerradas. La enfermedad, el botulismo, afecta al sistema nervioso y puede causar parálisis.",
+      "whereFound": ["Conservas caseras de verduras", "Conservas caseras de pescado y carne", "Latas comerciales dañadas (tapas hinchadas o abolladas)", "Ajo conservado en aceite a temperatura ambiente", "Miel (para bebés menores de 1 año)", "Fermentaciones caseras mal hechas"],
+      "risks": "Causa visión doble, dificultad para tragar y hablar, debilidad muscular progresiva y parálisis de la respiración. Los síntomas aparecen de 12 a 72 horas después de comer. Sin cuidados intensivos suele ser mortal.",
+      "vulnerable": ["Cualquier persona: la toxina es igual de peligrosa para todos", "Bebés menores de 1 año (botulismo infantil, por ejemplo a través de la miel)"],
+      "prevention": ["No dar miel a bebés menores de 1 año", "Rechazar latas con la tapa hinchada, abollada u oxidada", "En las conservas caseras, usar olla a presión (121 °C)", "No conservar ajo crudo en aceite a temperatura ambiente", "Ante una sospecha, acudir a urgencias de inmediato"],
+      "evidenceNote": "El botulismo es de declaración obligatoria a las autoridades sanitarias. Los casos que hay están casi siempre ligados a conservas caseras mal preparadas.",
+      "myths": [
+        { "text": "Si la conserva no huele mal, está buena.", "verdict": "false", "explanation": "La toxina botulínica no tiene olor ni cambia el aspecto del alimento. Una conserva puede estar peligrosamente contaminada sin ninguna señal visible ni de olor." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "bacillus-cereus", "category": "biological", "icon": "Bug", "risk": 3, "evidence": 4,
+      "name": "Bacillus cereus",
+      "summary": "Causa común de intoxicación por arroz y pasta dejados fuera de la nevera. Produce dos toxinas distintas.",
+      "keywords": ["arroz cocido", "pasta cocida", "patata cocida", "cereales", "arroz recalentado", "arroz", "pasta"],
+      "whatIs": "El Bacillus cereus es una bacteria muy común en el ambiente que produce dos tipos de toxinas: una que causa vómitos y otra que causa diarrea. Se asocia a menudo con el “arroz del restaurante” que estuvo horas fuera de la nevera. Las esporas sobreviven a la cocción normal.",
+      "whereFound": ["Arroz cocido dejado a temperatura ambiente", "Pasta y otros cereales cocinados", "Patatas cocidas o asadas", "Sopas y guisos dejados a temperatura ambiente"],
+      "risks": "Forma de vómitos: náuseas y vómitos de 1 a 5 horas después de comer. Forma de diarrea: diarrea y retortijones de 8 a 16 horas después. Suele pasar sola.",
+      "vulnerable": ["Bebés y niños", "Mayores", "Personas con las defensas bajas (inmunodeprimidas)"],
+      "prevention": ["Guardar el arroz y la pasta en la nevera en el plazo de 1 hora después de cocinar", "No dejar arroz cocido a temperatura ambiente más de 2 horas", "Guardarlo en raciones pequeñas, que se enfrían más deprisa", "Comerlo en un plazo de 24 horas después de cocinar"],
+      "evidenceNote": "La relación con el arroz cocido está bien documentada. La toxina que causa vómitos resiste en parte el calor.",
+      "myths": [
+        { "text": "Recalentar el arroz mata todas las bacterias peligrosas.", "verdict": "false", "explanation": "La toxina del Bacillus cereus que causa vómitos resiste el calor. Si el arroz estuvo horas a temperatura ambiente y la toxina se formó, recalentar no la elimina." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "mercurio", "category": "chemical", "icon": "Fish", "risk": 3, "evidence": 5,
+      "name": "Mercurio en el pescado",
+      "summary": "El metilmercurio se acumula en los peces depredadores grandes. Es dañino para el sistema nervioso, sobre todo en embarazadas y niños.",
+      "keywords": ["pez espada", "tiburón", "atún", "caballa", "pescado", "sardina", "salmón", "mercurio", "emperador"],
+      "whatIs": "El mercurio es un metal pesado que se convierte en metilmercurio en el agua y se va concentrando a medida que sube por la cadena alimentaria (la biomagnificación). Los grandes peces depredadores acumulan los niveles más altos.",
+      "blocks": [
+        {
+          "kind": "table", "title": "¿Qué pescados tienen más mercurio?",
+          "rows": [
+            { "label": "Pez espada / emperador", "status": "very_high", "note": "Evitar por completo en embarazadas y niños." },
+            { "label": "Tiburón", "status": "very_high", "note": "Evitar por completo en embarazadas y niños." },
+            { "label": "Atún rojo (grande)", "status": "high", "note": "Poco frecuente en adultos; evitar en embarazadas." },
+            { "label": "Caballa real (king mackerel)", "status": "high", "note": "Evitar en embarazadas y niños." },
+            { "label": "Atún en lata (claro)", "status": "medium", "note": "Con moderación." },
+            { "label": "Salmón", "status": "low", "note": "Seguro; buena opción para comer con regularidad." },
+            { "label": "Sardina", "status": "low", "note": "Seguro; excelente opción." },
+            { "label": "Trucha", "status": "low", "note": "Seguro." },
+            { "label": "Dorada y lubina", "status": "low", "note": "Seguros para comer con regularidad." },
+            { "label": "Gamba y marisco pequeño", "status": "very_low", "note": "Muy seguros." }
+          ]
+        }
+      ],
+      "risks": "El metilmercurio es neurotóxico. En bebés y fetos, la exposición puede dañar de forma permanente el desarrollo del cerebro.",
+      "vulnerable": ["Embarazadas y mujeres que planean quedarse embarazadas", "Mujeres que dan el pecho", "Bebés y niños hasta los 10 años"],
+      "prevention": ["Embarazadas: evitar pez espada, tiburón y atún grande", "Niños: preferir peces pequeños (sardina, jurel, trucha)", "Adultos sanos: variar el tipo de pescado"],
+      "evidenceNote": "La neurotoxicidad del metilmercurio está entre las más estudiadas de la toxicología alimentaria.",
+      "myths": [
+        { "text": "El pescado en conserva no tiene mercurio.", "verdict": "false", "explanation": "El atún en conserva sigue teniendo mercurio, aunque por lo general menos que el atún fresco de gran tamaño." }
+      ],
+      "faqs": [
+        { "q": "¿Puedo dar atún en lata a mi hijo?", "a": "Con moderación y en raciones pequeñas. Alterna con pescados de bajo contenido en mercurio (sardina, trucha, salmón). El pediatra puede indicarte la frecuencia adecuada para su edad." },
+        { "q": "¿Pueden comer sushi las embarazadas?", "a": "Con restricciones. Evitar pez espada, atún grande y tiburón. El pescado del sushi debe haberse congelado antes, lo que elimina el Anisakis." }
+      ]
+    },
+    {
+      "slug": "microplasticos", "category": "chemical", "icon": "Droplets", "risk": 2, "evidence": 2,
+      "name": "Microplásticos",
+      "summary": "Partículas de plástico microscópicas que se encuentran en los alimentos y en el agua. Lo que ya se sabe y lo que aún se investiga.",
+      "keywords": ["agua embotellada", "marisco", "pescado", "envases de plástico", "plástico", "sal"],
+      "whatIs": "Los microplásticos son partículas de plástico de menos de 5 mm que proceden de la fragmentación de plásticos más grandes. Ya se han encontrado en sangre humana, placenta, pulmones y leche materna.",
+      "whereFound": ["Agua embotellada en plástico", "Sal marina", "Marisco (mejillones, ostras)", "Pescado", "Alimentos calentados en envases de plástico", "Té en bolsitas de plástico"],
+      "risks": "Lo que ya se sabe: los microplásticos llegan a nuestro cuerpo. Lo que aún se investiga: los efectos exactos en la salud humana. Las preocupaciones incluyen una posible alteración de las hormonas y la inflamación.",
+      "vulnerable": ["Niños pequeños", "Quien come marisco con frecuencia", "Quien bebe mucha agua embotellada"],
+      "prevention": ["Preferir agua del grifo o filtrada", "Usar vidrio o acero inoxidable en vez de plástico", "No calentar comida en recipientes de plástico", "No reutilizar botellas de plástico desechables", "Evitar las bolsitas de té de plástico"],
+      "evidenceNote": "La presencia de microplásticos en el cuerpo humano está bien documentada. Los efectos en la salud aún están en investigación activa.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "acrilamida", "category": "chemical", "icon": "Flame", "risk": 3, "evidence": 3,
+      "name": "Acrilamida",
+      "summary": "Se forma cuando los alimentos ricos en almidón se cocinan a temperaturas altas. El dorado es seguro; lo quemado conviene evitarlo.",
+      "keywords": ["patatas fritas", "chips", "tostadas", "galletas", "café", "frito", "fritos", "pan tostado"],
+      "whatIs": "La acrilamida se forma de manera natural en los alimentos ricos en almidón cuando se cocinan por encima de 120 °C (reacción de Maillard). El color dorado indica algo de acrilamida; el negro indica una formación elevada.",
+      "whereFound": ["Patatas fritas (fritura y horno)", "Patatas chips y snacks", "Tostadas y pan tostado", "Galletas y bizcochos", "Cereales tostados", "Café", "Bollos y pasteles"],
+      "blocks": [
+        {
+          "kind": "scale", "title": "El color dice mucho",
+          "items": [
+            { "label": "Dorado claro", "note": "Mejor", "color": "#F5C518" },
+            { "label": "Dorado tostado", "note": "Moderado", "color": "#C8860A" },
+            { "label": "Marrón oscuro", "note": "Reducir", "color": "#7B4F0A" },
+            { "label": "Negro / quemado", "note": "Evitar", "color": "#2C1A0A" }
+          ]
+        }
+      ],
+      "risks": "La acrilamida está clasificada por la IARC como “probablemente cancerígena para los humanos” (grupo 2A). Los estudios en animales con dosis altas muestran más tumores.",
+      "vulnerable": ["Niños (mayor exposición en relación con el peso)", "Fumadores", "Quien come muchos alimentos fritos o tostados"],
+      "prevention": ["Preferir la cocción dorada a la quemada", "No freír a temperaturas muy altas (por debajo de 175 °C)", "No tostar demasiado el pan", "Variar los métodos de cocción"],
+      "evidenceNote": "La formación de acrilamida en los alimentos está bien documentada. En humanos, las pruebas de daño aún son limitadas.",
+      "myths": [
+        { "text": "Tostar bien el pan mata las bacterias y lo hace más seguro.", "verdict": "depends", "explanation": "Es verdad que el calor mata bacterias, pero tostar en exceso crea acrilamida. Tostar ligeramente (dorado) es el equilibrio adecuado." }
+      ],
+      "faqs": [
+        { "q": "¿El café tiene acrilamida? ¿Debo dejar de tomarlo?", "a": "Sí, el café tostado tiene acrilamida. Pero los estudios no muestran una relación consistente entre tomar café y el cáncer; algunos incluso apuntan a efectos protectores." }
+      ]
+    },
+    {
+      "slug": "nitritos-nitratos", "category": "chemical", "icon": "Ham", "risk": 3, "evidence": 4,
+      "additives": ["E249", "E250", "E251", "E252"],
+      "name": "Nitritos y nitratos",
+      "summary": "Conservantes de las carnes procesadas. Ayudan a prevenir el botulismo, pero un consumo elevado se asocia a más riesgo de cáncer de intestino.",
+      "keywords": ["jamón cocido", "bacon", "salchichas", "chorizo", "salami", "embutidos", "jamón", "nitritos", "nitratos"],
+      "whatIs": "Los nitritos (E249, E250) y los nitratos (E251, E252) son conservantes que se usan en las carnes procesadas. Cumplen funciones importantes: frenan el Clostridium botulinum, mantienen el color rosado y aportan sabor.",
+      "whereFound": ["Jamón cocido y de york", "Bacon", "Salchichas y longanizas", "Chorizo y morcilla", "Salami y mortadela", "Patés"],
+      "risks": "Los nitritos pueden formar nitrosaminas, compuestos cancerígenos asociados sobre todo al cáncer de intestino. La IARC clasificó las carnes procesadas en el grupo 1 (cancerígenas para los humanos) en 2015. El riesgo aumenta con la cantidad.",
+      "vulnerable": ["Quien come carnes procesadas con frecuencia", "Niños con un consumo elevado"],
+      "prevention": ["Comer poca carne procesada (la OMS aconseja limitarla)", "Evitar el bacon muy frito (el calor favorece las nitrosaminas)", "Acompañar con verduras ricas en vitamina C (reduce la formación de nitrosaminas)"],
+      "evidenceNote": "La clasificación de las carnes procesadas en el grupo 1 de la IARC (2015) se basa en evidencia epidemiológica sólida.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "pfas", "category": "chemical", "icon": "TestTubes", "risk": 3, "evidence": 3,
+      "name": "PFAS («químicos eternos»)",
+      "summary": "Compuestos sintéticos persistentes que se acumulan en el ambiente y en el cuerpo. Se asocian a varios problemas de salud.",
+      "keywords": ["sartenes antiadherentes", "envases de comida rápida", "agua contaminada", "teflón", "pfas"],
+      "whatIs": "Los PFAS (sustancias per y polifluoroalquiladas) son más de 12 000 compuestos sintéticos llamados «químicos eternos», porque no se degradan en el ambiente ni en el cuerpo y se acumulan durante décadas.",
+      "whereFound": ["Envases de comida rápida (papel graso, cajas de pizza)", "Sartenes antiadherentes dañadas o muy viejas", "Envases para microondas", "Ropa impermeable", "Agua de zonas contaminadas por la industria"],
+      "risks": "La exposición repetida se asocia a colesterol LDL más alto, alteraciones hormonales, mayor riesgo de algunos cánceres (riñón, testículo), problemas de fertilidad y alteraciones de la tiroides.",
+      "vulnerable": ["Niños", "Embarazadas y mujeres que dan el pecho", "Quien vive cerca de zonas industriales contaminadas"],
+      "prevention": ["No usar sartenes antiadherentes dañadas (rayadas o desconchadas)", "Sustituir las sartenes antiadherentes muy viejas (fabricadas antes de 2015 aproximadamente)", "No calentar sartenes antiadherentes vacías a temperatura alta", "Preferir acero inoxidable, hierro fundido o cerámica"],
+      "evidenceNote": "La persistencia y la acumulación de los PFAS están bien documentadas. Las pruebas de daño para la salud humana son cada vez más numerosas.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "pesticidas", "category": "chemical", "icon": "Leaf", "risk": 2, "evidence": 3,
+      "name": "Pesticidas",
+      "summary": "Residuos de pesticidas en frutas y verduras. Lavar bien y pelar reduce mucho la exposición.",
+      "keywords": ["fruta", "frutas", "verduras", "fresas", "manzana", "melocotón", "uvas", "espinacas", "pesticidas"],
+      "whatIs": "Los pesticidas son sustancias que se usan en la agricultura para controlar las plagas. Pueden quedar pequeñas cantidades en los alimentos, como residuos. La UE vigila con regularidad y fija límites máximos de residuos (LMR).",
+      "blocks": [
+        {
+          "kind": "table", "title": "¿Dónde hay más residuos?",
+          "rows": [
+            { "label": "Fresas", "status": "high", "note": "Lavar muy bien; valorar producto ecológico." },
+            { "label": "Espinacas", "status": "high", "note": "Lavar bien; valorar producto ecológico." },
+            { "label": "Melocotones y nectarinas", "status": "high", "note": "Lavar bien; pelar." },
+            { "label": "Manzanas", "status": "high", "note": "Lavar bien; pelar si es posible." },
+            { "label": "Uvas", "status": "high", "note": "Lavar muy bien con agua corriente." },
+            { "label": "Aguacate", "status": "very_low", "note": "La cáscara gruesa protege: muy seguro." },
+            { "label": "Piña", "status": "very_low", "note": "Cáscara gruesa: seguro." },
+            { "label": "Mango", "status": "very_low", "note": "Pelarlo elimina casi todos los residuos." },
+            { "label": "Cebolla", "status": "very_low", "note": "Quitadas las capas exteriores, es segura." }
+          ]
+        }
+      ],
+      "risks": "Para el consumidor típico, la EFSA considera el riesgo bajo cuando los alimentos respetan los límites máximos. Los estudios evalúan sobre todo el riesgo de los agricultores expuestos en el trabajo.",
+      "vulnerable": ["Niños y bebés", "Embarazadas", "Quien come mucha fruta con residuos elevados"],
+      "prevention": ["Lavar siempre frutas y verduras con agua corriente", "Pelar cuando sea posible", "Valorar productos ecológicos en los alimentos de piel fina", "Variar las frutas y las verduras", "Quitar las hojas exteriores de lechugas y coles"],
+      "evidenceNote": "La vigilancia de residuos es extensa en la UE. Para quien sigue una dieta variada y lava los alimentos, el riesgo se considera bajo.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "metais-pesados", "category": "chemical", "icon": "Atom", "risk": 3, "evidence": 5,
+      "name": "Metales pesados",
+      "summary": "El plomo, el arsénico y el cadmio pueden contaminar los alimentos. Además del mercurio, otros metales pesados merecen atención.",
+      "keywords": ["plomo", "arsénico", "cadmio", "arroz", "cereales", "agua contaminada", "metales pesados"],
+      "whatIs": "Además del mercurio, otros metales pesados como el plomo, el arsénico y el cadmio pueden contaminar los alimentos. Se acumulan en los tejidos con el tiempo y son tóxicos incluso en pequeñas cantidades.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "Los tres principales",
+          "items": [
+            { "title": "Plomo (Pb)", "lines": [
+              { "label": "Dónde está", "text": "Agua de tuberías antiguas; pintura de casas antiguas; suelo contaminado cerca de industrias; caza abatida con munición de plomo." },
+              { "label": "Efectos", "text": "Neurotóxico. Afecta al desarrollo cognitivo de los niños. No se conoce ninguna dosis segura para niños." },
+              { "label": "Quién tiene más riesgo", "text": "Niños pequeños." }
+            ] },
+            { "title": "Arsénico (As)", "lines": [
+              { "label": "Dónde está", "text": "Arroz y productos de arroz; agua de pozo en ciertas regiones; mariscos; algas." },
+              { "label": "Efectos", "text": "Cancerígeno demostrado. Daños en los riñones y el hígado." },
+              { "label": "Quién tiene más riesgo", "text": "Niños que toman papillas de arroz; quien come arroz con mucha frecuencia." }
+            ] },
+            { "title": "Cadmio (Cd)", "lines": [
+              { "label": "Dónde está", "text": "Cereales y pan; hortalizas de raíz (zanahoria, patata); productos de cacao; tabaco (la vía más importante en los fumadores)." },
+              { "label": "Efectos", "text": "Se acumula en los riñones. Cancerígeno del grupo 1 (IARC)." },
+              { "label": "Quién tiene más riesgo", "text": "Fumadores; vegetarianos con un consumo elevado de cereales." }
+            ] }
+          ]
+        }
+      ],
+      "risks": "Los efectos dependen del metal (ver arriba). En general se acumulan en el cuerpo a lo largo de los años, por eso conviene reducir la exposición de forma continua.",
+      "vulnerable": ["Niños pequeños", "Embarazadas", "Fumadores (cadmio)"],
+      "prevention": ["Variar la alimentación reduce la exposición a cualquier metal en concreto", "Lavar el arroz antes de cocinarlo (reduce el arsénico)", "No fumar (cadmio del tabaco)", "Comprar alimentos en lugares regulados"],
+      "evidenceNote": "Los efectos de los metales pesados están ampliamente documentados. La EFSA fija dosis semanales tolerables.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "histamina", "category": "chemical", "icon": "Waves", "risk": 3, "evidence": 5,
+      "name": "Histamina en el pescado",
+      "summary": "El pescado mal conservado puede acumular histamina. Provoca una reacción parecida a una alergia, pero no es alergia: es una intoxicación.",
+      "keywords": ["atún", "sardina", "caballa", "pescado mal conservado", "histamina", "pescado"],
+      "whatIs": "La histamina se forma cuando las bacterias descomponen la histidina, un aminoácido presente en ciertos pescados. Si el pescado no se refrigera deprisa después de capturarlo, las bacterias producen histamina. La intoxicación (escombroidosis) imita una reacción alérgica, pero no es una verdadera alergia.",
+      "whereFound": ["Atún fresco o en conserva mal conservado", "Sardina fresca dejada a temperatura ambiente", "Caballa, bonito y anchoa", "Algunos quesos curados (gouda, gruyer)", "Vino y vinagre"],
+      "risks": "Síntomas: enrojecimiento de la cara y el cuello, urticaria, picor, dolor de cabeza, náuseas y diarrea. Suelen pasar en pocas horas. En casos graves, la tensión puede bajar. La histamina no se destruye con la cocción.",
+      "vulnerable": ["Personas con falta de la enzima DAO", "Personas que toman ciertos medicamentos (como la isoniazida)"],
+      "prevention": ["Comprar pescado fresco a proveedores de confianza", "El pescado debe estar siempre en hielo o refrigerado", "Un olor fuerte o a amoníaco indica deterioro: rechazarlo", "Guardar el pescado en la nevera nada más comprarlo", "La histamina no se destruye con la cocción"],
+      "evidenceNote": "La escombroidosis está bien caracterizada. La EFSA fija límites máximos de histamina en el pescado.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "parasitas", "category": "biological", "icon": "Worm", "risk": 4, "evidence": 5,
+      "name": "Parásitos",
+      "summary": "Anisakis en el pescado crudo, Toxoplasma en la carne poco cocinada, tenia: parásitos que se evitan con una cocción o una congelación adecuadas.",
+      "keywords": ["anisakis", "pescado crudo", "sushi", "sashimi", "toxoplasma", "tenia", "carne cruda", "parásitos"],
+      "whatIs": "Varios parásitos pueden contaminar alimentos crudos o poco cocinados. Los más importantes son el Anisakis (en el pescado), el Toxoplasma gondii (en la carne) y la tenia (en la carne de cerdo y de vaca).",
+      "blocks": [
+        {
+          "kind": "cards", "title": "Los más comunes",
+          "items": [
+            { "title": "Anisakis", "lines": [
+              { "label": "Dónde está", "text": "Merluza, salmón, sardina y bacalao crudos; sushi y sashimi; pescado marinado sin cocinar." },
+              { "label": "Efectos", "text": "Dolor de tripa intenso y náuseas. Puede perforar la pared del intestino. Reacciones alérgicas graves." },
+              { "label": "Cómo evitarlo", "text": "Congelar a -20 °C durante 24 horas o cocinar a 60 °C o más durante 1 minuto." },
+              { "label": "Quién tiene más riesgo", "text": "Cualquier persona; mayor riesgo en quien come pescado crudo." }
+            ] },
+            { "title": "Toxoplasma gondii", "lines": [
+              { "label": "Dónde está", "text": "Carne cruda o poco cocinada; leche de cabra sin pasteurizar; suelo y arena contaminados con heces de gato." },
+              { "label": "Efectos", "text": "En embarazadas: puede causar malformaciones graves, ceguera, problemas neurológicos o aborto. En personas con las defensas bajas: infección grave en el cerebro." },
+              { "label": "Cómo evitarlo", "text": "Cocinar bien la carne. Lavarse bien las manos. Embarazadas: evitar limpiar areneros de gatos." },
+              { "label": "Quién tiene más riesgo", "text": "Embarazadas (riesgo muy serio) y personas con las defensas bajas." }
+            ] },
+            { "title": "Tenia (Taenia spp.)", "lines": [
+              { "label": "Dónde está", "text": "Carne de vaca o de cerdo cruda o poco cocinada." },
+              { "label": "Efectos", "text": "Parásito del intestino que puede alcanzar varios metros de longitud. La T. solium puede causar cisticercosis (quistes en el cerebro)." },
+              { "label": "Cómo evitarlo", "text": "Cocinar bien la carne y el pescado. Congelar también es eficaz." },
+              { "label": "Quién tiene más riesgo", "text": "Cualquier persona." }
+            ] }
+          ]
+        }
+      ],
+      "risks": "Los riesgos dependen del parásito (ver arriba). En general se evitan con una cocción completa o con la congelación previa del pescado que se come crudo.",
+      "vulnerable": ["Embarazadas (Toxoplasma)", "Personas con las defensas bajas", "Quien come pescado o carne crudos"],
+      "prevention": ["Cocinar bien la carne y el pescado", "Congelar a -20 °C durante 24 horas el pescado que se vaya a comer crudo", "Lavarse bien las manos y lavar las verduras", "Embarazadas: evitar limpiar areneros de gatos"],
+      "evidenceNote": "Los parásitos alimentarios son bien conocidos. La normativa europea exige congelar antes el pescado que se sirve crudo.",
+      "myths": [],
+      "faqs": [
+        { "q": "¿Es seguro hacer sushi en casa?", "a": "El pescado debe congelarse a -20 °C durante al menos 24 horas antes de comerlo crudo, para eliminar larvas de Anisakis. Comprueba que el congelador de casa llega a esa temperatura." }
+      ]
+    },
+    {
+      "slug": "alimentos-estragados", "category": "guide", "icon": "Siren", "risk": 3, "evidence": 5,
+      "name": "Señales de alerta: alimentos en mal estado",
+      "summary": "Cómo reconocer que un alimento está en mal estado y cuándo no fiarse de los sentidos.",
+      "keywords": ["alimento en mal estado", "mal olor", "moho", "tapa hinchada", "textura", "color", "caducidad"],
+      "whatIs": "Reconocer las señales de deterioro es esencial, pero no basta. Un alimento peligroso no siempre tiene mal aspecto ni mal olor: algunas toxinas y bacterias no cambian las características del alimento.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "Señales a las que estar atento",
+          "items": [
+            { "title": "Mal olor", "lines": [{ "label": "", "text": "Olor agrio, a rancio, a amoníaco o a podrido. Fiable en muchos alimentos, pero no en todos." }] },
+            { "title": "Moho visible", "lines": [{ "label": "", "text": "Manchas verdes, blancas, negras o azuladas. Aunque no se vea moho, puede haber micotoxinas en el interior." }] },
+            { "title": "Tapa o envase hinchado", "lines": [{ "label": "", "text": "Señal de alarma seria: no consumir nunca. Posible crecimiento de C. botulinum." }] },
+            { "title": "Color alterado", "lines": [{ "label": "", "text": "Carne grisácea o verdosa, fruta oscurecida de forma anormal, líquidos turbios." }] },
+            { "title": "Textura viscosa o pegajosa", "lines": [{ "label": "", "text": "Carne, pollo o pescado con la superficie viscosa. Señal clara de deterioro por bacterias." }] },
+            { "title": "Envase dañado", "lines": [{ "label": "", "text": "Un envase roto, perforado o abollado aumenta el riesgo de contaminación." }] },
+            { "title": "Espuma o burbujas", "lines": [{ "label": "", "text": "En zumos, mermeladas o conservas: señal de fermentación no deseada." }] }
+          ]
+        },
+        { "kind": "callout", "text": "Atención: el Staphylococcus aureus, el C. botulinum y la salmonela a menudo no cambian el aspecto, el olor ni el sabor del alimento." },
+        {
+          "kind": "list", "title": "Reglas sencillas",
+          "items": ["Si tienes dudas, tíralo. Nunca merece la pena el riesgo.", "Envase hinchado: tirarlo siempre, sin excepción.", "Pasada la fecha de «consumir hasta», tirarlo, sea cual sea el aspecto."]
+        }
+      ],
+      "risks": "Fiarse solo de los sentidos es un error peligroso: muchos agentes de intoxicación son invisibles y no tienen olor.",
+      "vulnerable": [],
+      "prevention": [],
+      "evidenceNote": "Las señales de deterioro de los alimentos están ampliamente documentadas. Creer que no ver señales es sinónimo de seguridad es un mito peligroso.",
+      "myths": [
+        { "text": "Si un alimento no huele mal, está bueno para comer.", "verdict": "false", "explanation": "Muchas bacterias que causan enfermedad no cambian el olor, el sabor ni el aspecto del alimento. La salmonela, el Campylobacter, la E. coli, la listeria y la toxina botulínica no tienen un olor detectable." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "contaminacao-cruzada", "category": "biological", "icon": "Repeat", "risk": 4, "evidence": 5,
+      "name": "Contaminación cruzada",
+      "summary": "Cómo pasan las bacterias de un alimento a otro a través de las manos, las superficies y los utensilios.",
+      "keywords": ["tabla de cortar", "cuchillo", "manos", "pollo", "carne", "ensalada", "esponja", "encimera"],
+      "whatIs": "La contaminación cruzada ocurre cuando microorganismos peligrosos pasan de un alimento crudo a otro listo para comer a través de las manos, los utensilios, las superficies o los envases.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "Ejemplos del día a día",
+          "items": [
+            { "title": "Pollo crudo → ensalada", "lines": [{ "label": "Cómo", "text": "La misma tabla de cortar o el mismo cuchillo sin lavar." }, { "label": "Bacterias", "text": "Campylobacter, salmonela." }] },
+            { "title": "Carne picada cruda → pan de la hamburguesa", "lines": [{ "label": "Cómo", "text": "La misma superficie de preparación." }, { "label": "Bacterias", "text": "E. coli STEC, salmonela." }] },
+            { "title": "Esponja sucia → encimera", "lines": [{ "label": "Cómo", "text": "Limpiar la encimera con una esponja contaminada." }, { "label": "Bacterias", "text": "Varias." }] },
+            { "title": "Manos sin lavar → fruta cortada", "lines": [{ "label": "Cómo", "text": "Manos contaminadas después de tocar carne cruda." }, { "label": "Bacterias", "text": "Varias." }] },
+            { "title": "Bolsa de pollo crudo → nevera", "lines": [{ "label": "Cómo", "text": "El líquido del pollo gotea sobre otros alimentos." }, { "label": "Bacterias", "text": "Campylobacter, salmonela." }] }
+          ]
+        },
+        {
+          "kind": "scale", "title": "Código de colores de las tablas",
+          "items": [
+            { "label": "Carne, pollo y pescado crudos", "note": "Rojo", "color": "#C0392B" },
+            { "label": "Verduras sin lavar", "note": "Amarillo", "color": "#D4A017" },
+            { "label": "Verduras y frutas lavadas o listas para comer", "note": "Verde", "color": "#2E8B57" },
+            { "label": "Alimentos listos para comer (queso, jamón cocido, sobras)", "note": "Azul", "color": "#2F6DB5" }
+          ]
+        }
+      ],
+      "risks": "La contaminación cruzada es una de las causas mejor documentadas de brotes de intoxicación alimentaria, y la que más pasa desapercibida en casa.",
+      "vulnerable": [],
+      "prevention": ["Usar tablas de cortar distintas: una para carne, pescado y aves, y otra para verduras y alimentos listos para comer", "Lavarse las manos con jabón durante 20 segundos antes y después de tocar carne cruda", "Lavar cuchillos y utensilios con agua caliente y detergente entre usos distintos", "Guardar la carne cruda en la balda de abajo de la nevera", "Cambiar con regularidad las esponjas y los paños de cocina", "Limpiar las encimeras con un desinfectante después de preparar carne o pescado crudos"],
+      "evidenceNote": "La contaminación cruzada es una de las causas mejor documentadas de brotes de intoxicación alimentaria.",
+      "myths": [
+        { "text": "Lavar el pollo antes de cocinarlo es más higiénico.", "verdict": "false", "explanation": "Lavar el pollo extiende el Campylobacter por el fregadero, la encimera y las superficies cercanas, y aumenta el riesgo. Lo que elimina las bacterias es la cocción adecuada, no el lavado." }
+      ],
+      "faqs": [
+        { "q": "¿Puede mi esponja de cocina causar una intoxicación alimentaria?", "a": "Sí: las esponjas de cocina están entre los objetos más contaminados de la casa. Desinfecta la esponja húmeda en el microondas de 1 a 2 minutos, o cámbiala con regularidad (cada 1 o 2 semanas)." }
+      ]
+    },
+    {
+      "slug": "temperaturas", "category": "guide", "icon": "Thermometer", "risk": 4, "evidence": 5,
+      "name": "Temperaturas de seguridad",
+      "summary": "La temperatura es el principal factor de control del crecimiento de las bacterias. Guía de las temperaturas seguras en cada situación.",
+      "keywords": ["temperatura", "nevera", "congelador", "zona de peligro", "recalentar", "cocinar"],
+      "whatIs": "La temperatura es la herramienta más importante para controlar el crecimiento de las bacterias. Entre 5 °C y 60 °C está la «zona de peligro», donde las bacterias se multiplican deprisa y pueden duplicarse en solo 20 minutos.",
+      "blocks": [
+        {
+          "kind": "facts", "title": "Guía de temperaturas",
+          "items": [
+            { "label": "Congelador", "value": "-18 °C o menos", "note": "Frena por completo el crecimiento de las bacterias. Destruye parásitos al cabo de 24 h a -20 °C.", "tone": "freeze" },
+            { "label": "Nevera", "value": "0 a 5 °C", "note": "Retrasa (pero no detiene) el crecimiento de las bacterias. La listeria todavía puede crecer.", "tone": "cold" },
+            { "label": "Zona de peligro", "value": "5 a 60 °C", "note": "Las bacterias se multiplican deprisa. Como máximo 2 horas en esta zona.", "tone": "danger" },
+            { "label": "Mantener caliente (bufé)", "value": "60 °C o más", "note": "Frena el crecimiento de la mayoría de las bacterias.", "tone": "hot" },
+            { "label": "Cocción segura: aves", "value": "74 °C o más (en el interior)", "note": "Temperatura en el interior: medir con termómetro.", "tone": "cook" },
+            { "label": "Cocción segura: carne picada", "value": "71 °C o más (en el interior)", "note": "Sin rosa en el centro. El termómetro es esencial.", "tone": "cook" },
+            { "label": "Cocción segura: pescado", "value": "63 °C o más (en el interior)", "note": "La carne debe separarse fácilmente en lascas.", "tone": "cook" },
+            { "label": "Recalentado", "value": "74 °C o más", "note": "Calentar por completo, hasta que humee. Recalentar solo una vez.", "tone": "cook" },
+            { "label": "Eliminar el Anisakis", "value": "-20 °C/24 h o 60 °C/1 min", "note": "Para el pescado que se come crudo (sushi, sashimi, marinados).", "tone": "freeze" }
+          ]
+        },
+        {
+          "kind": "list", "title": "Reglas sencillas",
+          "items": ["Regla de las 2 horas: no dejar alimentos perecederos en la zona de peligro más de 2 horas.", "El frío retrasa las bacterias, pero no las elimina.", "El color no es un indicador fiable de la temperatura en el interior: usar termómetro.", "Recalentar solo una vez, nunca repetidamente.", "Descongelar siempre en la nevera, en agua fría o en el microondas (y cocinar enseguida)."]
+        }
+      ],
+      "risks": "Cuando no se respeta la temperatura, las bacterias se multiplican y pueden producir toxinas que el calor ya no elimina después.",
+      "vulnerable": [],
+      "prevention": [],
+      "evidenceNote": "Las temperaturas de seguridad se basan en un consenso científico global (OMS, EFSA, FDA y autoridades nacionales).",
+      "myths": [
+        { "text": "La nevera mata las bacterias de los alimentos.", "verdict": "false", "explanation": "El frío retrasa el crecimiento de las bacterias, pero no mata a la mayoría." },
+        { "text": "Congelar el pescado crudo elimina los parásitos y lo hace seguro para el sushi.", "verdict": "true", "explanation": "La congelación a -20 °C durante al menos 24 horas destruye con eficacia las larvas de Anisakis." }
+      ],
+      "faqs": [
+        { "q": "¿Puedo dejar enfriar la sopa fuera de la nevera antes de guardarla?", "a": "Lo ideal es dividirla en raciones pequeñas y meterla en la nevera en el plazo de 1 hora. Para que enfríe más deprisa: pon la olla en una pila con agua fría y hielo." }
+      ]
+    },
+    {
+      "slug": "validade", "category": "guide", "icon": "CalendarClock", "risk": 2, "evidence": 5,
+      "name": "Fechas de caducidad",
+      "summary": "La diferencia que importa entre «consumir hasta» (seguridad) y «consumir preferentemente antes de» (calidad).",
+      "keywords": ["caducidad", "consumir hasta", "fecha de caducidad", "desperdicio alimentario", "plazo"],
+      "whatIs": "Hay dos tipos de fechas en los productos alimentarios, con significados muy distintos. Confundirlas puede llevar a comer alimentos peligrosos o a tirar, sin necesidad, comida perfectamente segura.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "Los dos tipos de fecha",
+          "items": [
+            { "title": "Fecha de caducidad («consumir hasta»)", "lines": [
+              { "label": "Qué significa", "text": "Tiene que ver con la SEGURIDAD. No se debe consumir después de esta fecha, aunque tenga buen aspecto y buen olor." },
+              { "label": "Ejemplos", "text": "Carne y pescado frescos; lácteos frescos; platos preparados refrigerados; zumos frescos sin pasteurizar." },
+              { "label": "Regla", "text": "No consumir nunca después de esta fecha, aunque parezca bueno." }
+            ] },
+            { "title": "Consumir preferentemente antes de", "lines": [
+              { "label": "Qué significa", "text": "Tiene que ver con la CALIDAD (sabor, textura, vitaminas). Pasada la fecha, a menudo sigue siendo seguro si está bien conservado." },
+              { "label": "Ejemplos", "text": "Conservas y enlatados; pasta seca y arroz; harina y azúcar; cereales; miel; galletas." },
+              { "label": "Regla", "text": "Pasada la fecha, valorar el aspecto, el olor y el estado de conservación. Si está bien, probablemente es seguro." }
+            ] }
+          ]
+        },
+        {
+          "kind": "list", "title": "Consejos",
+          "items": ["Lo primero que entra, lo primero que sale: poner los productos nuevos detrás de los más antiguos, en la nevera y en la despensa.", "Una vez abierto, seguir siempre las indicaciones de «consumir en X días tras la apertura».", "Congelar puede alargar la vida de un «consumir hasta», pero congela antes de la fecha, no después.", "La miel prácticamente no caduca si está bien conservada."]
+        }
+      ],
+      "risks": "Confundir las dos fechas lleva a comer lo que no se debería o a desperdiciar lo que aún estaba bueno.",
+      "vulnerable": [],
+      "prevention": [],
+      "evidenceNote": "La distinción entre las dos fechas está fijada en un reglamento europeo (Reglamento UE 1169/2011).",
+      "myths": [
+        { "text": "Los alimentos pasada la fecha de caducidad son siempre peligrosos.", "verdict": "false", "explanation": "Depende del tipo de fecha. «Consumir preferentemente antes de» habla de calidad: muchos productos secos, enlatados o la miel siguen siendo seguros mucho después de esa fecha." }
+      ],
+      "faqs": [
+        { "q": "¿La miel tiene de verdad fecha de caducidad?", "a": "La miel bien conservada prácticamente no caduca. La fecha de la etiqueta es obligatoria por ley, pero la miel bien guardada es segura mucho más tiempo. Si cristaliza, basta calentarla un poco al baño maría." }
+      ]
+    }
+  ],
+  "profiles": {
+    "pregnant": {
+      "name": "Embarazadas",
+      "alerts": [
+        { "hazard": "listeria", "severity": "critical", "title": "Listeria: riesgo muy alto", "text": "Evitar quesos de leche cruda, charcutería que no se haya calentado, salmón ahumado y alimentos listos para comer refrigerados. La listeriosis puede causar aborto o una infección grave en el bebé." },
+        { "hazard": "parasitas", "severity": "critical", "title": "Toxoplasma: riesgo muy alto", "text": "Cocinar bien toda la carne y evitar la carne cruda o poco cocinada. Evitar limpiar areneros de gatos. Lavar bien las verduras." },
+        { "hazard": "mercurio", "severity": "high", "title": "Mercurio en el pescado: importante", "text": "Evitar pez espada, tiburón, atún rojo grande y caballa real. Los pescados con poco mercurio (sardina, salmón, trucha) son buenas opciones." },
+        { "hazard": "salmonela", "severity": "high", "title": "Huevos y pollo crudos: precaución", "text": "Evitar los huevos con la yema líquida y la mayonesa casera. Cocinar bien las aves y los huevos (74 °C o más en el interior)." },
+        { "hazard": "parasitas", "severity": "medium", "title": "Pescado crudo: precaución", "text": "Sushi y sashimi solo si el pescado se ha congelado antes a -20 °C. Ante la duda, evitarlo." }
+      ]
+    },
+    "children": {
+      "name": "Niños",
+      "alerts": [
+        { "hazard": "botulismo", "severity": "critical", "title": "Miel: no dar antes de 1 año", "text": "No dar miel a bebés menores de 1 año. Hay riesgo de botulismo infantil." },
+        { "hazard": "ecoli", "severity": "high", "title": "E. coli: riesgo elevado en niños", "text": "Cocinar bien las hamburguesas y la carne picada. Evitar la leche cruda. Hay riesgo de síndrome hemolítico urémico." },
+        { "hazard": "mercurio", "severity": "high", "title": "Mercurio en el pescado: moderar", "text": "Evitar pez espada y tiburón. Moderar el atún y preferir sardina, trucha y salmón. El pediatra puede indicar la frecuencia adecuada para la edad." },
+        { "hazard": "acrilamida", "severity": "medium", "title": "Acrilamida: mayor sensibilidad", "text": "Los niños tienen mayor exposición en relación con el peso. Evitar con frecuencia patatas fritas quemadas o pan muy tostado." }
+      ]
+    },
+    "elderly": {
+      "name": "Mayores",
+      "alerts": [
+        { "hazard": "listeria", "severity": "critical", "title": "Listeria: riesgo elevado", "text": "Las defensas del cuerpo son menos eficaces y el riesgo aumenta. Calentar bien los alimentos listos para comer refrigerados y tener cuidado con la charcutería." },
+        { "hazard": "salmonela", "severity": "high", "title": "Salmonela: riesgo de deshidratación grave", "text": "En los mayores la deshidratación puede ser más rápida y peligrosa. Cuidado especial con los huevos y el pollo." },
+        { "hazard": "botulismo", "severity": "high", "title": "Conservas: vigilancia especial", "text": "Rechazar siempre latas o conservas caseras con cualquier señal de daño. Ante una sospecha, acudir a urgencias." },
+        { "hazard": "temperaturas", "severity": "medium", "title": "Temperaturas: respetarlas con rigor", "text": "No dejar alimentos a temperatura ambiente. Guardarlos en la nevera en el plazo de 1 a 2 horas. Las defensas más débiles aumentan los riesgos." }
+      ]
+    },
+    "immunocompromised": {
+      "name": "Defensas bajas (inmunodeprimidos)",
+      "alerts": [
+        { "hazard": "listeria", "severity": "critical", "title": "Listeria: riesgo muy alto", "text": "Las defensas del cuerpo están comprometidas. Calentar todos los alimentos listos para comer. Evitar quesos de leche cruda y charcutería que no se haya calentado." },
+        { "hazard": "ecoli", "severity": "critical", "title": "E. coli STEC: riesgo grave", "text": "Cocinar muy bien toda la carne picada. No consumir leche cruda ni verduras sin lavar cuando las defensas están muy bajas." },
+        { "hazard": "parasitas", "severity": "high", "title": "Parásitos: riesgo aumentado", "text": "Evitar sushi, sashimi y pescado crudo. Cocinar bien toda la carne. El Toxoplasma puede causar una infección grave en el cerebro." },
+        { "hazard": "salmonela", "severity": "high", "title": "Huevos y pollo: control riguroso", "text": "Evitar por completo los huevos con la yema líquida y la mayonesa casera. Cocinar bien todas las aves." }
+      ]
+    }
+  },
+  "checklist": [
+    { "id": 1, "question": "¿El alimento ha estado más de 2 horas a temperatura ambiente (entre 5 °C y 60 °C)?", "risk": "high", "advice": "Las bacterias se multiplican deprisa en esta zona de peligro. Si ha estado más de 2 horas, plantéate tirarlo." },
+    { "id": 2, "question": "¿El envase está hinchado, abollado o con señales de daño?", "risk": "very_high", "advice": "Puede haber crecimiento de C. botulinum o de otras bacterias. Tirarlo, sin excepción." },
+    { "id": 3, "question": "¿Hay moho a la vista, aunque sea pequeño?", "risk": "high", "advice": "Depende del alimento. Pan, fruta blanda y mermeladas: tirar. Quesos duros: cortar con generosidad." },
+    { "id": 4, "question": "¿El alimento huele mal (agrio, podrido, a amoníaco)?", "risk": "high", "advice": "Es señal de deterioro. Ante la duda, tíralo. Pero ojo: que no huela no garantiza que sea seguro." },
+    { "id": 5, "question": "¿La textura está viscosa, pegajosa o muy distinta de lo normal?", "risk": "high", "advice": "Deterioro avanzado por bacterias. Tirarlo." },
+    { "id": 6, "question": "¿Ya ha pasado la fecha de «consumir hasta»?", "risk": "high", "advice": "No consumir, sea cual sea el aspecto o el olor. Esta fecha habla de seguridad." },
+    { "id": 7, "question": "¿El alimento se ha recalentado más de una vez?", "risk": "medium", "advice": "Aumenta el riesgo. Lo ideal es recalentar solo una vez y por completo (74 °C o más)." },
+    { "id": 8, "question": "¿El alimento se descongeló a temperatura ambiente (y no en la nevera)?", "risk": "medium", "advice": "La parte de fuera alcanza una temperatura peligrosa mientras el interior se descongela. Mejor descongelar en la nevera." }
+  ]
+}

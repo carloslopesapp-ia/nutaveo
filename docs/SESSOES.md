@@ -11,7 +11,7 @@ Esforço "high" por padrão; "max" só em problemas difíceis.
 | 4 | Módulo 1: Demo e pagamentos (Eupago, Moloni, créditos) ✓ | Opus 5.5 | high |
 | 5 | Módulo 3: Leitura de prato (foto, IA, nutrientes) ✓ | Opus 5.5 | high |
 | 6 | Módulo 4: Supermercado (código de barras, frescos, comparação) ✓ | Opus 5.5 | high |
-| 7 | Módulos 10 e 11: Perigos alimentares e aditivos | Sonnet 5.5 | high |
+| 7 | Módulos 10 e 11: Perigos alimentares e aditivos ✓ | Sonnet 5.5 | high |
 | 8 | Módulo 6: Dicionário de alimentos | Sonnet 5.5 | medium |
 | 9 | Módulo 5: Receitas (e conteúdos no admin) | Sonnet 5.5 | medium |
 | 10 | Módulo 8: Saber de diabetes | Opus 5.5 (texto sensível de saúde) | high |

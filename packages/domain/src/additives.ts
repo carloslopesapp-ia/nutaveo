@@ -7,18 +7,19 @@ import type { Nutrients } from "./plates";
 import {
   trafficKeys,
   trafficLights,
+  additiveGroups,
   type AdditiveFunction,
+  type AdditiveGroup,
   type ProductAdditive,
   type ProductAdvice,
   type ProductAdviceCode,
 } from "./supermarket";
 import additivesFile from "./data/additives.pt-PT.json";
+import { buildECodeIndex, normalizeECode } from "./ecodes";
 
 type RawAdditive = (typeof additivesFile)["aditivos"][number];
 
-/** Grupos de "quem deve ter cuidado", para cruzar com o perfil. */
-export const additiveGroups = ["children", "pregnancy", "babies", "asthma", "allergy", "kidney", "heart", "hypertension", "gut", "pku", "gout", "thyroid", "vegan", "vegetarian", "sulphites"] as const;
-export type AdditiveGroup = (typeof additiveGroups)[number];
+export { additiveGroups, type AdditiveGroup };
 
 export type Additive = {
   /** Código como está na base (ex.: "E150a-d", "E330"). */
@@ -92,32 +93,13 @@ export const additives: Additive[] = additivesFile.aditivos.map((a) => {
   };
 });
 
-/** Normaliza "E 330", "e-330", "E150(d)", "en:e150d" → "E330", "E150D". */
-export function normalizeECode(raw: string): string | null {
-  const m = raw.toUpperCase().replace(/^EN:/, "").replace(/[\s\-()]/g, "").match(/^E(\d{3,4})([A-Z]?)(I{1,3}|IV|V)?$/);
-  return m ? `E${m[1]}${m[2]}` : null;
-}
+export { normalizeECode };
 
 /** Índice: cada código individual (E150A, E306…) aponta para a linha da base (ex.: "E150a-d", "E306-309"). */
-const index = new Map<string, Additive>();
-for (const a of additives) {
-  const m = a.code.toUpperCase().match(/^E(\d{3,4})([A-Z]?)(?:-(\d{3,4}|[A-Z]))?$/);
-  if (!m) continue;
-  const [, num, letter, to] = m;
-  if (to && /^[A-Z]$/.test(to)) {
-    index.set(`E${num}`, a);
-    for (let c = letter!.charCodeAt(0); c <= to.charCodeAt(0); c++) index.set(`E${num}${String.fromCharCode(c)}`, a);
-  } else if (to) {
-    for (let n = Number(num); n <= Number(to); n++) if (!index.has(`E${n}`)) index.set(`E${n}`, a);
-  } else {
-    index.set(`E${num}${letter}`, a);
-  }
-}
+const lookup = buildECodeIndex(additives);
 
 export function findAdditive(code: string): Additive | null {
-  const c = normalizeECode(code);
-  if (!c) return null;
-  return index.get(c) ?? index.get(c.replace(/[A-Z]$/, "")) ?? null;
+  return lookup(code);
 }
 
 /** Códigos E escritos na lista de ingredientes (ex.: "conservante (E 211), corante E150d"). */

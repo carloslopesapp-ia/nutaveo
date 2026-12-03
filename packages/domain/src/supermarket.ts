@@ -132,6 +132,10 @@ export const additiveFunctions = [
 ] as const;
 export type AdditiveFunction = (typeof additiveFunctions)[number];
 
+/** Grupos de "quem deve ter cuidado" de um aditivo, para cruzar com o perfil. */
+export const additiveGroups = ["children", "pregnancy", "babies", "asthma", "allergy", "kidney", "heart", "hypertension", "gut", "pku", "gout", "thyroid", "vegan", "vegetarian", "sulphites"] as const;
+export type AdditiveGroup = (typeof additiveGroups)[number];
+
 // ---------- Conselhos para um produto (por 100 g) ----------
 
 export const productAdviceCodes = [
