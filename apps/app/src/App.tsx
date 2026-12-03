@@ -11,10 +11,12 @@ import { Account } from "./screens/Account";
 import { Checkout, CreditsSection, DemoBanner } from "./screens/Billing";
 import { Plate } from "./screens/Plate";
 import { Supermarket } from "./screens/Supermarket";
+import { Recipes } from "./screens/Recipes";
 import { Hazards } from "./screens/Hazards";
 import { Additives } from "./screens/Additives";
 import { Tips } from "./screens/Tips";
 import { TipOfTheDay } from "./tips/TipOfTheDay";
+import { Dictionary } from "./screens/Dictionary";
 import { NavContext } from "./nav";
 import { House, UserRound } from "lucide-react";
 
@@ -60,13 +62,15 @@ type View = "home" | "account" | "profile" | "checkout" | "module";
  * Ecrãs dos módulos. Ficam numa pilha: ao abrir uma ficha a partir de outro ecrã (ex.: um perigo a partir
  * de um prato), o ecrã de baixo fica escondido mas vivo, por isso a leitura não se perde ao voltar.
  */
-type ModuleEntry = { view: "plate" } | { view: "supermarket" } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null } | { view: "tips"; id: string | null };
+type ModuleEntry = { view: "plate" } | { view: "supermarket"; tab?: "shopping" } | { view: "recipes" } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null } | { view: "dictionary"; food: { source: string; code: string } | null } | { view: "tips"; id: string | null };
 const moduleStart: Record<string, ModuleEntry | undefined> = {
   plate: { view: "plate" },
   supermarket: { view: "supermarket" },
+  recipes: { view: "recipes" },
   hazards: { view: "hazards", slug: null },
   additives: { view: "additives", code: null },
   tips: { view: "tips", id: null },
+  dictionary: { view: "dictionary", food: null },
 };
 
 /** Ao voltar do cartão/Bizum, o endereço traz ?payment=<id>. */
@@ -119,7 +123,7 @@ export function App() {
 
   const push = (e: ModuleEntry) => setStack((st) => [...st, e]);
   const pop = () => setStack((st) => st.slice(0, -1));
-  const nav = { openHazard: (slug: string) => push({ view: "hazards", slug }), openAdditive: (code: string) => push({ view: "additives", code }) };
+  const nav = { openHazard: (slug: string) => push({ view: "hazards", slug }), openAdditive: (code: string) => push({ view: "additives", code }), openFood: (source: string, code: string) => push({ view: "dictionary", food: { source, code } }) };
 
   const openCheckout = (kind: PurchaseKind) => {
     setPurchase(kind);
@@ -206,13 +210,17 @@ export function App() {
         case "plate":
           return <Plate billing={billing} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
         case "supermarket":
-          return <Supermarket billing={billing} country={me.country} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
+          return <Supermarket billing={billing} country={me.country} initialTab={e.tab} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} onClose={top > 0 ? pop : null} />;
+        case "recipes":
+          return <Recipes country={me.country} onOpenShopping={() => push({ view: "supermarket", tab: "shopping" })} />;
         case "hazards":
           return <Hazards country={me.country} initialSlug={e.slug} onClose={top > 0 ? pop : null} />;
         case "additives":
           return <Additives initialCode={e.code} onClose={top > 0 ? pop : null} />;
         case "tips":
           return <Tips initialId={e.id} onClose={top > 0 ? pop : null} />;
+        case "dictionary":
+          return <Dictionary country={me.country} initialFood={e.food} onClose={top > 0 ? pop : null} />;
       }
     };
     content = (

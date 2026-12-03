@@ -33,6 +33,7 @@ import {
   Camera,
   CalendarClock,
   ChevronRight,
+  ArrowLeft,
   CircleCheck,
   FlaskConical,
   Heart,
@@ -48,11 +49,11 @@ import {
 import { ApiError, api, apiImage, apiUpload } from "../api";
 import { useLocale, useT } from "../i18n";
 import { ProductHazards } from "../hazards/RelatedHazards";
-import { useOpenAdditive } from "../nav";
+import { useOpenAdditive, useOpenFood } from "../nav";
 import { readCode, shrink } from "../photo";
 
 type Tab = "fresh" | "packaged" | "interests" | "shopping";
-type Props = { billing: BillingState | null; country: Country | null; onRead: () => void; onSubscribe: () => void };
+type Props = { billing: BillingState | null; country: Country | null; initialTab?: Tab; onRead: () => void; onSubscribe: () => void; onClose?: (() => void) | null };
 
 function errorKey(e: unknown): MessageKey {
   if (!(e instanceof ApiError)) return "shop.error.generic";
@@ -91,9 +92,9 @@ const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-export function Supermarket({ billing, country, onRead, onSubscribe }: Props) {
+export function Supermarket({ billing, country, initialTab, onRead, onSubscribe, onClose }: Props) {
   const t = useT();
-  const [tab, setTab] = useState<Tab>("fresh");
+  const [tab, setTab] = useState<Tab>(initialTab ?? "fresh");
   const [draft, setDraft] = useState<{ name: string; readingId: string } | null>(null);
   const demo = billing && !billing.subscription.active ? billing.demo.product : null;
   const blocked = billing ? !billing.canRead.product : false;
@@ -113,6 +114,11 @@ export function Supermarket({ billing, country, onRead, onSubscribe }: Props) {
 
   return (
     <section className="panel">
+      {onClose && (
+        <button className="link back" onClick={onClose}>
+          <ArrowLeft size={16} aria-hidden="true" /> {t("common.back")}
+        </button>
+      )}
       <h2>{t("module.supermarket")}</h2>
       <nav className="seg" aria-label={t("module.supermarket")}>
         {tabs.map((x) => (
@@ -557,6 +563,7 @@ function ProductResult({ reading, onChange, onSave, onDeleted, onAnother, extra 
   const locale = useLocale();
   const [photo, setPhoto] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
+  const openFood = useOpenFood();
   const n = (v: number, d = 1) => formatNumber(locale, v, d);
 
   useEffect(() => {
@@ -591,6 +598,11 @@ function ProductResult({ reading, onChange, onSave, onDeleted, onAnother, extra 
         {reading.detail && reading.kind === "packaged" && <> · {reading.detail}</>}
         {reading.barcode && <> · {reading.barcode}</>}
       </p>
+      {reading.foodCode && ["insa", "efsa", "taco", "cofid", "usda"].includes(reading.source) && (
+        <button type="button" className="link" onClick={() => openFood(reading.source, reading.foodCode!)}>
+          {t("dict.openFood")}
+        </button>
+      )}
       {reading.kind === "fresh" && (
         <button className="link" onClick={() => setChoosing(!choosing)}>
           {t("shop.notThis")}

@@ -16,13 +16,14 @@
  * GET    /me/shopping                     lista de compras
  * POST   /me/shopping           { text } ou { interestId }
  * PATCH  /me/shopping/:id       { done?, text? }
+ * POST   /me/shopping/batch     { texts: string[] }  junta vários (ex.: ingredientes de uma receita), sem repetir o que já está por comprar
  * DELETE /me/shopping/:id
  * DELETE /me/shopping?done=true           limpa o que já foi comprado (sem ?done apaga tudo)
  */
 import { Hono, type Context } from "hono";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { PRODUCT_LIMITS, markets, photoTypes, type InterestItem, type PhotoType, type ShoppingItem, type Supermarket } from "@nutaveo/domain";
+import { PRODUCT_LIMITS, RECIPE_LIMITS, markets, photoTypes, type InterestItem, type PhotoType, type ShoppingItem, type Supermarket } from "@nutaveo/domain";
 import type { AppEnv } from "../context";
 import type { Db } from "../db/client";
 import { schema } from "../db/client";
@@ -283,6 +284,27 @@ shopping.post("/", async (c) => {
   const id = newId("shp");
   await db.insert(shoppingItem).values({ id, userId, text, interestId });
   return c.json((await shoppingViews(c)).find((i) => i.id === id), 201);
+});
+
+const batchInput = z.object({ texts: z.array(z.string().transform(clean).pipe(z.string().min(1).max(120))).min(1).max(RECIPE_LIMITS.maxShoppingBatch) });
+
+/** Junta vários itens de uma vez. O que já está na lista por comprar (mesmo texto) não se repete. */
+shopping.post("/batch", async (c) => {
+  const { db, userId } = c.var;
+  const parsed = batchInput.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ error: "invalid" }, 400);
+  const open = await db.select({ text: shoppingItem.text }).from(shoppingItem).where(and(eq(shoppingItem.userId, userId), eq(shoppingItem.done, false)));
+  const seen = new Set(open.map((r) => nameKey(r.text)));
+  const fresh: string[] = [];
+  for (const text of parsed.data.texts) {
+    if (!seen.has(nameKey(text))) {
+      seen.add(nameKey(text));
+      fresh.push(text);
+    }
+  }
+  if ((await count(db, shoppingItem, userId)) + fresh.length > PRODUCT_LIMITS.maxListItems) return c.json({ error: "list_limit" }, 409);
+  if (fresh.length) await db.insert(shoppingItem).values(fresh.map((text) => ({ id: newId("shp"), userId, text })));
+  return c.json({ added: fresh.length, skipped: parsed.data.texts.length - fresh.length }, 201);
 });
 
 const shoppingPatch = z.object({ done: z.boolean().optional(), text: z.string().transform(clean).pipe(z.string().min(1).max(120)).optional() });

@@ -1,0 +1,279 @@
+{
+ "units": {
+  "un": {
+   "one": "pc",
+   "other": "pcs"
+  },
+  "tbsp": {
+   "one": "tbsp",
+   "other": "tbsp"
+  },
+  "tsp": {
+   "one": "tsp",
+   "other": "tsp"
+  },
+  "clove": {
+   "one": "clove",
+   "other": "cloves"
+  },
+  "slice": {
+   "one": "slice",
+   "other": "slices"
+  },
+  "handful": {
+   "one": "handful",
+   "other": "handfuls"
+  }
+ },
+ "ingredients": {
+  "water": "Water",
+  "salt": "Salt",
+  "olive_oil": "Olive oil",
+  "onion": "Onion",
+  "garlic": "Garlic",
+  "potato": "Potato",
+  "kale": "Kale",
+  "chorizo": "Chorizo",
+  "tomato": "Tomato",
+  "canned_tomato": "Canned chopped tomatoes",
+  "cucumber": "Cucumber",
+  "pepper": "Bell pepper",
+  "vinegar": "Vinegar",
+  "rice": "Rice",
+  "black_beans": "Black beans, cooked",
+  "white_beans": "White beans, cooked",
+  "chickpeas": "Chickpeas, cooked",
+  "beef_mince": "Ground beef",
+  "carrot": "Carrot",
+  "celery": "Celery",
+  "peas": "Frozen peas",
+  "milk": "Milk",
+  "butter": "Butter",
+  "yoghurt": "Plain yogurt",
+  "eggs": "Eggs",
+  "chicken_breast": "Chicken breast",
+  "salmon": "Salmon",
+  "tuna": "Tuna, canned in water",
+  "pasta": "Dried pasta",
+  "oats": "Rolled oats",
+  "tahini": "Tahini (sesame paste)",
+  "spinach": "Spinach",
+  "broccoli": "Broccoli",
+  "courgette": "Zucchini",
+  "pumpkin": "Pumpkin",
+  "sweet_potato": "Sweet potato",
+  "banana": "Banana",
+  "apple": "Apple",
+  "strawberries": "Strawberries",
+  "blueberries": "Blueberries",
+  "lemon_juice": "Lemon juice",
+  "lemon": "Lemon",
+  "ginger": "Ginger",
+  "mint": "Mint",
+  "tea": "Green tea (brewed)"
+ },
+ "recipes": {
+  "caldo-verde": {
+   "title": "Caldo verde",
+   "description": "Portugal's best-known soup: creamy potato, finely shredded kale and a slice of chorizo.",
+   "steps": [
+    "Peel the potatoes and cut them into chunks. Peel and finely chop the onion and garlic.",
+    "In a large pot, heat half the olive oil and soften the onion and garlic. Add the potatoes, water and salt and simmer for about 20 minutes.",
+    "Blend everything with a immersion blender until creamy.",
+    "Slice the kale into very thin ribbons, add it to the soup and simmer for 5 more minutes.",
+    "Serve with sliced chorizo and a drizzle of the remaining olive oil."
+   ]
+  },
+  "gazpacho": {
+   "title": "Gazpacho",
+   "description": "A cold tomato soup, perfect for hot days. No cooking needed.",
+   "steps": [
+    "Wash the vegetables. Chop the tomatoes, cucumber, bell pepper and garlic into chunks.",
+    "Put everything in a blender with the olive oil, vinegar and salt.",
+    "Blend until smooth, then taste and adjust the salt.",
+    "Chill in the fridge for at least 1 hour and serve cold."
+   ]
+  },
+  "arroz-feijao": {
+   "title": "Rice and black beans",
+   "description": "A staple of many meals in Brazil: fluffy rice and beans simmered with garlic and onion.",
+   "steps": [
+    "Finely chop the onion and garlic.",
+    "In a saucepan, heat half the olive oil and soften half the onion and garlic. Add the rice, stir for 1 minute, then add the water and a pinch of salt. Cover and simmer gently for about 15 minutes, until the water is absorbed.",
+    "In a second pan, soften the rest of the onion and garlic in the remaining oil. Add the cooked beans and a little of their liquid and simmer for 10 minutes.",
+    "Serve the rice and beans side by side."
+   ]
+  },
+  "shepherds-pie": {
+   "title": "Shepherd's pie",
+   "description": "A British classic: ground meat and vegetables topped with mashed potato and baked until golden.",
+   "steps": [
+    "Peel and chop the potatoes and boil them in salted water for about 20 minutes, until soft. Drain and mash with the milk and butter.",
+    "Meanwhile, soften the chopped onion and carrot in the olive oil. Add the ground beef and stir until it is no longer pink.",
+    "Add the tomatoes and peas and simmer for 10 minutes.",
+    "Preheat the oven to {c:200}. Spoon the filling into a baking dish, cover with the mash and rake the top with a fork.",
+    "Bake for about 20 minutes, until golden."
+   ]
+  },
+  "chicken-noodle-soup": {
+   "title": "Chicken noodle soup",
+   "description": "A comforting American soup: clear broth, shredded chicken, vegetables and noodles.",
+   "steps": [
+    "Finely chop the onion, celery and carrot and soften them in the olive oil in a large pot for 5 minutes.",
+    "Add the chicken breast, water and salt. Simmer gently for 20 minutes, until the chicken is cooked all the way through with no pink left.",
+    "Lift out the chicken, shred it and return it to the pot.",
+    "Add the pasta and cook for the time on the package. Serve hot."
+   ]
+  },
+  "omelete-espinafres": {
+   "title": "Spinach omelette",
+   "description": "Quick, light and rich in protein. Good for breakfast or a simple dinner.",
+   "steps": [
+    "Finely chop the onion. Beat the eggs with the salt.",
+    "Heat the olive oil in a skillet and soften the onion for 2 minutes.",
+    "Add the spinach and stir until it wilts.",
+    "Pour in the beaten eggs, let them set over a medium heat, fold in half and serve."
+   ]
+  },
+  "grao-espinafres": {
+   "title": "Chickpeas with spinach",
+   "description": "A traditional dish that is simple and cheap: chickpeas, spinach and tomato.",
+   "steps": [
+    "Finely chop the onion and garlic and soften them in the olive oil.",
+    "Add the tomatoes and simmer for 5 minutes.",
+    "Stir in the drained chickpeas and the spinach and season with salt.",
+    "Simmer gently for 10 minutes, until the spinach has wilted and the sauce has thickened."
+   ]
+  },
+  "hummus": {
+   "title": "Hummus",
+   "description": "A chickpea spread for dipping vegetables, spreading on bread or serving alongside meals.",
+   "steps": [
+    "Drain the chickpeas.",
+    "Put all the ingredients in a food processor or blender pitcher.",
+    "Blend until creamy, adding a little more water if it is too thick.",
+    "Taste, adjust the salt and serve with a drizzle of olive oil."
+   ]
+  },
+  "sopa-abobora": {
+   "title": "Pumpkin soup",
+   "description": "A smooth, creamy soup with few ingredients and lots of color.",
+   "steps": [
+    "Peel the pumpkin, carrots, onion and potato and cut everything into chunks.",
+    "Soften the onion in the olive oil for 3 minutes.",
+    "Add the rest of the vegetables, the water and the salt and simmer for about 25 minutes.",
+    "Blend until smooth."
+   ]
+  },
+  "salada-atum-feijao": {
+   "title": "Tuna and white bean salad",
+   "description": "A filling salad ready in 10 minutes, with no cooking.",
+   "steps": [
+    "Drain the tuna and the beans.",
+    "Dice the tomato and slice the onion into thin half-moons.",
+    "Mix everything in a bowl with the olive oil, lemon juice and salt.",
+    "Leave to rest for a few minutes before serving."
+   ]
+  },
+  "panquecas-banana-aveia": {
+   "title": "Banana and oat pancakes",
+   "description": "No flour and no added sugar: the sweetness comes from the banana.",
+   "steps": [
+    "Mash the bananas in a shallow bowl.",
+    "Add the eggs and oats and mix well.",
+    "Lightly grease a non-stick skillet with a little olive oil.",
+    "Drop in small spoonfuls of batter and cook for 2 to 3 minutes on each side.",
+    "Serve warm with fresh fruit."
+   ]
+  },
+  "sumo-verde": {
+   "title": "Green cucumber and apple juice",
+   "description": "A fresh, light juice. Best drunk soon after it is made.",
+   "steps": [
+    "Wash all the ingredients well. Chop the cucumber, apple and celery and peel the ginger.",
+    "Blend everything with the water and lemon juice.",
+    "Strain if you prefer. Serve over ice."
+   ]
+  },
+  "batido-frutos-vermelhos": {
+   "title": "Berry smoothie",
+   "description": "Creamy, colorful and with no added sugar.",
+   "steps": [
+    "Wash the strawberries and remove the stalks.",
+    "Put all the ingredients in a blender.",
+    "Blend until smooth and serve straight away."
+   ]
+  },
+  "cha-gengibre-limao": {
+   "title": "Ginger and lemon tea",
+   "description": "A hot, fragrant drink with no sugar.",
+   "steps": [
+    "Peel the ginger and slice it thinly.",
+    "Boil the water, add the ginger and leave to infuse, covered, for 10 minutes.",
+    "Strain, add the lemon juice and serve hot."
+   ]
+  },
+  "cha-gelado-hortela": {
+   "title": "Mint and lemon iced tea",
+   "description": "Refreshing and sugar-free, easy to make in a batch and keep in the fridge.",
+   "steps": [
+    "Brew 500 ml of green tea with one tea bag and let it cool a little.",
+    "Add the mint and leave to infuse until completely cool.",
+    "Strain, then add the rest of the cold water and the lemon juice.",
+    "Chill for at least 2 hours and serve over ice."
+   ]
+  },
+  "salmao-legumes": {
+   "title": "Baked salmon with vegetables",
+   "description": "A complete meal on one tray, with healthy fats and plenty of fiber.",
+   "steps": [
+    "Preheat the oven to {c:200}.",
+    "Cut the broccoli into florets and the zucchini into half-moons. Spread them on a baking sheet with half the olive oil, the chopped garlic and the salt.",
+    "Place the salmon on top and drizzle with the remaining oil and the lemon juice.",
+    "Bake for 15 to 20 minutes, until the salmon is cooked through and flakes easily."
+   ]
+  },
+  "molho-tomate": {
+   "title": "Homemade tomato sauce",
+   "description": "A base for pasta, rice and pizza, with no added sugar or preservatives.",
+   "steps": [
+    "Finely chop the onion and garlic.",
+    "Soften them in the olive oil over a low heat until translucent.",
+    "Add the tomatoes and salt.",
+    "Simmer gently for 25 minutes, stirring now and then.",
+    "Blend if you prefer a smooth sauce."
+   ]
+  },
+  "batata-doce-air-fryer": {
+   "title": "Air fryer sweet potato wedges",
+   "description": "Golden outside and soft inside, with very little oil.",
+   "steps": [
+    "Wash the sweet potatoes and cut them into wedges.",
+    "Toss with the olive oil and salt.",
+    "Preheat the air fryer to {c:200}.",
+    "Cook the wedges for 18 to 20 minutes, shaking the basket halfway through."
+   ]
+  },
+  "frango-air-fryer": {
+   "title": "Air fryer chicken and broccoli",
+   "description": "Juicy chicken breast and crisp broccoli, ready in 20 minutes.",
+   "steps": [
+    "Cut the chicken into strips. Toss with the olive oil, lemon juice, chopped garlic and salt.",
+    "Preheat the air fryer to {c:190}.",
+    "Cook the chicken for 10 minutes.",
+    "Add the broccoli and cook for 8 to 10 more minutes. The chicken must be cooked through with no pink left ({c:75} in the center).",
+    "Wash your hands, the board and the knife after handling raw chicken."
+   ]
+  },
+  "agua-pepino-hortela": {
+   "title": "Cucumber and mint infused water",
+   "description": "A way to drink more water, with flavor and no sugar.",
+   "steps": [
+    "Wash the cucumber and slice it thinly.",
+    "Put the cucumber, mint and lemon in a pitcher.",
+    "Add the water, cover and chill in the fridge for at least 2 hours.",
+    "Serve over ice. Drink within a day."
+   ]
+  }
+ }
+}

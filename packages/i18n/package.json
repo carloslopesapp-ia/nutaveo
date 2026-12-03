@@ -5,7 +5,7 @@
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
-  "exports": { ".": "./src/index.ts", "./hazards": "./src/hazards.ts", "./tips": "./src/tips.ts", "./additives": "./src/additives.ts" },
+  "exports": { ".": "./src/index.ts", "./hazards": "./src/hazards.ts", "./tips": "./src/tips.ts", "./additives": "./src/additives.ts", "./foods": "./src/foods.ts", "./recipes": "./src/recipes.ts" },
   "scripts": { "typecheck": "tsc -p ." },
   "devDependencies": { "typescript": "^5.9.0" }
 }
