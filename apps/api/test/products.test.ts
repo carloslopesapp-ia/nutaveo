@@ -10,6 +10,8 @@ import {
   compareNutrients,
   expiryStatus,
   foodTablesFor,
+  fillNutrientGaps,
+  emptyNutrients,
   trafficLights,
   type BillingState,
   type InterestItem,
@@ -61,18 +63,40 @@ async function signedIn(opts: { productVision?: ProductVision | null; country?: 
   });
   const me = (await (await b.req("GET", "/me")).json()) as { user: { id: string } };
   const db = ctx.db as unknown as Db;
+  // Os testes usam só estas linhas (não as tabelas reais que a migração 0004 carrega).
+  await db.delete(schema.foodComposition);
   await db.insert(schema.foodComposition).values([
     { source: "cofid", code: "16-123", name: "Sardines, raw", per100g: JSON.stringify(sardineCofid) },
     { source: "cofid", code: "16-124", name: "Sardines, canned in oil, drained", per100g: JSON.stringify(n({ energyKcal: 220 })) },
     { source: "usda", code: "15051", name: "Fish, mackerel, jack, raw", per100g: JSON.stringify(mackerelUsda) },
-    { source: "insa", code: "IS001", name: "Sardinha crua", per100g: JSON.stringify(n({ energyKcal: 1 })) },
+    { source: "insa", code: "885", name: "Sardinha meio gorda crua", per100g: JSON.stringify(n({ energyKcal: 158, proteinG: 18.9, fatG: 9.1 })) },
+    { source: "bedca", code: "B001", name: "Sardina cruda", per100g: JSON.stringify(n({ energyKcal: 1 })) },
+    { source: "taco", code: "182", name: "Banana, prata, crua", per100g: JSON.stringify({ ...n({ energyKcal: 98, carbsG: 26 }), sugarsG: null }) },
   ]);
   return { ...ctx, b, userId: me.user.id, db };
 }
 
 describe("frescos", () => {
-  it("lê a sardinha e usa a tabela oficial autorizada (CoFID), não a crua enlatada nem a do INSA (sem autorização)", async () => {
+  it("em Portugal usa a tabela do INSA (com a fonte)", async () => {
     const ctx = await signedIn();
+    const v = (await (await ctx.b.upload("/me/products/fresh")).json()) as ProductReadingView;
+    expect(v).toMatchObject({ source: "insa", foodCode: "885", detail: "Sardinha meio gorda crua" });
+    expect(v.per100.energyKcal).toBe(158);
+  });
+
+  it("no Brasil usa a TACO e completa os açúcares (que a TACO não tem) com a estimativa da IA", async () => {
+    const vision = fakeProductVision({
+      fresh: () => ({ ...sampleSardine, name: "Banana", searchTerms: ["banana, raw", "banana crua"], allergens: [], estimatePer100g: { ...sampleSardine.estimatePer100g, sugarsG: 12 } }),
+    });
+    const ctx = await signedIn({ productVision: vision, country: "BR" });
+    const v = (await (await ctx.b.upload("/me/products/fresh")).json()) as ProductReadingView;
+    expect(v).toMatchObject({ source: "taco", foodCode: "182" });
+    expect(v.per100.energyKcal).toBe(98);
+    expect(v.per100.sugarsG).toBe(12);
+  });
+
+  it("lê a sardinha e usa a tabela oficial (CoFID no Reino Unido), não a enlatada", async () => {
+    const ctx = await signedIn({ country: "GB" });
     const res = await ctx.b.upload("/me/products/fresh");
     expect(res.status).toBe(201);
     const v = (await res.json()) as ProductReadingView;
@@ -93,7 +117,7 @@ describe("frescos", () => {
 
   it("compara sardinha e carapau lado a lado e deixa trocar o alimento ('Não é isto?')", async () => {
     const vision = fakeProductVision();
-    const ctx = await signedIn({ productVision: vision });
+    const ctx = await signedIn({ productVision: vision, country: "GB" });
     const a = (await (await ctx.b.upload("/me/products/fresh")).json()) as ProductReadingView;
     const foods = (await (await ctx.b.req("GET", "/me/products/foods?q=mackerel")).json()) as { source: string; code: string }[];
     expect(foods[0]).toMatchObject({ source: "usda", code: "15051" });
@@ -103,8 +127,8 @@ describe("frescos", () => {
     const rows = compareNutrients(a.per100, changed.per100);
     expect(rows.find((r) => r.key === "fatG")!.more).toBe("a");
     expect(rows.find((r) => r.key === "proteinG")!.more).toBe("a");
-    // Tabela sem autorização no país (INSA) não pode ser escolhida.
-    expect((await ctx.b.req("PATCH", `/me/products/${b.id}`, { food: { source: "insa", code: "IS001" } })).status).toBe(400);
+    // Tabela sem autorização (BEDCA) não pode ser escolhida.
+    expect((await ctx.b.req("PATCH", `/me/products/${b.id}`, { food: { source: "bedca", code: "B001" } })).status).toBe(400);
   });
 
   it("foto que não é comida não gasta leitura; sem chave da IA responde indisponível", async () => {
@@ -263,9 +287,13 @@ describe("regras do supermercado", () => {
     expect(barcodeFromQr("(01)05601234567892")).toBe("5601234567892");
     expect(isValidBarcode("5601234567892")).toBe(true);
     expect(isValidBarcode("5601234567891")).toBe(false);
-    expect(foodTablesFor("PT")).toEqual(["cofid", "usda"]);
+    expect(foodTablesFor("PT")).toEqual(["insa", "cofid", "usda"]);
+    expect(foodTablesFor("ES")).toEqual(["efsa", "cofid", "usda"]);
+    expect(foodTablesFor("BR")).toEqual(["taco", "cofid", "usda"]);
+    expect(fillNutrientGaps({ ...emptyNutrients(), sugarsG: null }, { ...emptyNutrients(), sugarsG: 12 }).sugarsG).toBe(12);
     expect(foodTablesFor("PT", ["insa", "cofid", "usda"])).toEqual(["insa", "cofid", "usda"]);
     expect(foodTablesFor("US")).toEqual(["usda", "cofid"]);
+    expect(foodTablesFor("PT", ["cofid", "usda"])).toEqual(["cofid", "usda"]);
   });
 
   it("converte o Open Food Facts (minerais em gramas → mg, alergénios, Nutri-Score)", () => {

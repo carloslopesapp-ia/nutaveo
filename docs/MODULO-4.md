@@ -21,34 +21,43 @@ Analogia: o supermercado tem duas portas. Nos **frescos** não há rótulo, por 
 
 ## De onde vêm os números (licenças verificadas em 2026-12-02)
 
-| País | Tabela oficial | Uso numa app paga | Estado |
-| --- | --- | --- | --- |
-| UK | CoFID (McCance and Widdowson) | Sim, Open Government Licence v3 (citar a fonte) | Pronto a carregar |
-| US | USDA FoodData Central | Sim, domínio público (CC0) | Pronto a carregar |
-| PT | INSA, Tabela da Composição de Alimentos | Licença não diz | Pedir autorização |
-| ES | BEDCA (AESAN) | Exige autorização expressa | Pedir autorização |
-| BR | TACO (NEPA/UNICAMP) | Licença não diz | Pedir autorização |
-| Todos | Open Food Facts (embalados) | Sim, ODbL (citar; não montar base própria com os dados) | Ativo |
+| País | Tabela | Alimentos | Uso numa app paga | Estado |
+| --- | --- | --- | --- | --- |
+| UK | CoFID 2021 (McCance and Widdowson) | 2886 | Sim, Open Government Licence v3 (citar a fonte) | Carregada |
+| US | USDA FoodData Central (Foundation + SR Legacy, out. 2026) | 8223 | Sim, domínio público (CC0) | Carregada |
+| PT | INSA, Base de Dados da Composição de Alimentos v7.1 (2026) | 1376 | O ficheiro pede a fonte visível; uso comercial por confirmar | Carregada (decisão do Carlos, 2026-12-03) |
+| ES | Painel europeu da EFSA, dados de Espanha (em vez da BEDCA) | 578 | EFSA autoriza reutilizar citando a EFSA; os dados vêm de várias fontes | Carregada (decisão do Carlos, 2026-12-03) |
+| ES | BEDCA (AESAN) | – | Exige autorização expressa | Fora |
+| BR | TACO 4.ª edição (NEPA/UNICAMP) | 591 | Descarga livre, sem termos escritos | Carregada (decisão do Carlos, 2026-12-03) |
+| Todos | Open Food Facts (embalados) | – | Sim, ODbL (citar; não montar base própria com os dados) | Ativo |
 
-Enquanto não chega a autorização, PT/ES/BR usam CoFID e USDA (e a app mostra a fonte). Quando chegar, basta carregar a tabela e acrescentar a fonte a `LICENSED_FOOD_TABLES` em `packages/domain/src/supermarket.ts`.
+Ordem de procura: a tabela do país primeiro, depois CoFID e USDA. A app mostra sempre a fonte (o INSA com a frase exata que pede).
+
+**Valores que faltam:** a TACO não tem açúcares e o painel da EFSA só tem açúcares em ~30% dos alimentos. Na base ficam `null` e a API completa-os com a estimativa da IA (ou, ao trocar de alimento, com o valor que a leitura já tinha). A app avisa com `shop.gapNote`. Assim nunca aparece "0 g de açúcar" numa fruta só porque a tabela não mediu.
+
+**Qualidade do painel da EFSA:** junta várias fontes e tem erros (ex.: sardinha com 18 mg de potássio). Quando a AESAN autorizar a BEDCA, trocar.
+
+## Atualizar as tabelas
+
+Ficheiros em `Nutaveo/tabelas` no Mac do Carlos. O USDA completo tem 1,8 GB; filtrar primeiro para Foundation + SR Legacy (pasta `_usda_filtrado_nutaveo`). Depois:
+
+```
+python3 apps/api/scripts/import_foods.py \
+  --cofid "McCance_Widdowsons_..._2021..xlsx" --insa insa_tca.xlsx --taco Taco-4a-Edicao.xlsx \
+  --efsa-es "Espanha-European Food Composition Dashboard.csv" --usda _usda_filtrado_nutaveo \
+  --out apps/api/migrations/000N_tabelas_alimentos.sql
+```
 
 ## O que o Carlos tem de fazer
 
-### 1. Descarregar as duas tabelas livres (5 minutos)
-O meu computador na nuvem não chega a esses sites, por isso preciso que as descarregues para a pasta `Nutaveo/dados-alimentos`:
-1. **CoFID**: gov.uk → "Composition of foods integrated dataset (CoFID)" → descarregar o Excel principal (cerca de 4,4 MB).
-2. **USDA**: fdc.nal.usda.gov → Download Datasets → "Foundation Foods" e "SR Legacy", formato **CSV** (dois ficheiros zip; podes descompactar).
-
-Depois eu corro `apps/api/scripts/import_foods.py`, que gera a migração `0004_tabelas_alimentos.sql`; entra sozinha no deploy seguinte. Até lá os frescos funcionam com a estimativa da IA.
-
-### 2. Enviar os 3 pedidos de autorização
+### 1. Confirmar por escrito o uso comercial
 Os textos estão em `modulo-4/pedidos-autorizacao.md` (pasta do projeto): INSA, AESAN/BEDCA e NEPA/UNICAMP.
 
-### 3. Política de Privacidade
+### 2. Política de Privacidade
 Acrescentar Open Food Facts (recebe só o código de barras, sem dados pessoais) e o prazo de 30 dias das fotos de produtos.
 
-### 4. Nada novo na Cloudflare
-Usa o mesmo bucket e a mesma chave da Anthropic. A migração `0003_modulo4_supermercado.sql` corre sozinha no deploy.
+### 3. Nada novo na Cloudflare
+Usa o mesmo bucket e a mesma chave da Anthropic. As migrações `0003` e `0004` (tabelas, ~3,5 MB) correm sozinhas no deploy.
 
 ## Correr no computador
 
@@ -79,5 +88,5 @@ Fresco ou rótulo ~0,02 € (Sonnet 5.5); data ~0,005 € (Haiku 5.5); código d
 
 ## Fica para depois
 - Traduzir os textos dos 133 aditivos para ES e EN (sessão dos aditivos, com Haiku 5.5).
-- Tabelas INSA, BEDCA e TACO quando chegarem as autorizações.
+- BEDCA quando a AESAN autorizar (substitui o painel da EFSA em Espanha).
 - Leitura contínua do código pela câmara (hoje é por foto).

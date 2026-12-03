@@ -650,6 +650,7 @@ function ProductResult({ reading, onChange, onSave, onDeleted, onAnother, extra 
 
       <p className="info">{t(reading.source === "estimate" ? "shop.estimateNote" : reading.source === "label" ? "shop.labelNote" : reading.source === "off" ? "shop.offNote" : "shop.tableNote")}</p>
       {reading.source === "off" && <p className="small">{t("shop.offCredit")}</p>}
+      {(reading.source === "taco" || reading.source === "efsa") && <p className="small">{t("shop.gapNote")}</p>}
 
       {extra}
       <button className="btn secondary" onClick={() => onSave(reading)}>
@@ -735,7 +736,7 @@ function FoodChooser({ reading, onChosen }: { reading: ProductReadingView; onCho
             >
               <span className="label">{f.name}</span>
               <span className="small">
-                {t(`shop.source.${f.source}`)} · {Math.round(f.per100g.energyKcal)} kcal
+                {t(`shop.source.${f.source}`)} · {Math.round(f.per100g.energyKcal ?? 0)} kcal
               </span>
             </button>
           </li>

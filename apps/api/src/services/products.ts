@@ -12,6 +12,7 @@ import {
   type FoodTableSource,
   type Nutrients,
   type NutritionSource,
+  type PartialNutrients,
   type ProductKind,
   type ProductReadingSummary,
   type ProductReadingView,
@@ -115,19 +116,20 @@ export async function searchFoods(db: Db, sources: FoodTableSource[], terms: str
     }
     if (preferRaw.test(r.name)) best += 0.15;
     if (avoid.test(r.name)) best -= 0.2;
-    best -= sources.indexOf(r.source as FoodTableSource) * 0.05;
+    // Tabela do país primeiro: nomes locais costumam ser mais longos ("Sardinha meio gorda crua").
+    best -= sources.indexOf(r.source as FoodTableSource) * 0.15;
     return { r, score: best };
   });
   return scored
     .filter((s) => s.score > 0.3)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
-    .map(({ r }) => ({ source: r.source as FoodTableSource, code: r.code, name: r.name, per100g: JSON.parse(r.per100g) as Nutrients }));
+    .map(({ r }) => ({ source: r.source as FoodTableSource, code: r.code, name: r.name, per100g: JSON.parse(r.per100g) as PartialNutrients }));
 }
 
 export async function getFood(db: Db, source: string, code: string): Promise<FoodCompositionEntry | null> {
   const [r] = await db.select().from(foodComposition).where(and(eq(foodComposition.source, source), eq(foodComposition.code, code)));
-  return r ? { source: r.source as FoodTableSource, code: r.code, name: r.name, per100g: JSON.parse(r.per100g) as Nutrients } : null;
+  return r ? { source: r.source as FoodTableSource, code: r.code, name: r.name, per100g: JSON.parse(r.per100g) as PartialNutrients } : null;
 }
 
 /** Tarefa diária: apaga as fotos das leituras de produtos com mais de 30 dias (as dos interesses ficam). */
