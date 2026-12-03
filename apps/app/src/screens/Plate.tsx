@@ -19,6 +19,7 @@ import { ApiError, api, apiImage, apiUpload } from "../api";
 import { useLocale, useT } from "../i18n";
 import { PlateHazards } from "../hazards/RelatedHazards";
 import { shrink } from "../photo";
+import { DiabetesWarning } from "../diabetes/DiabetesWarning";
 
 function errorKey(e: unknown): MessageKey {
   if (!(e instanceof ApiError)) return "plate.error.vision";
@@ -313,6 +314,7 @@ function PlateResult({ reading, localPhoto, onChange, onDeleted, onAnother }: Re
         </>
       )}
       {!reading.usedHealthData && <p className="small">{t("plate.healthHint")}</p>}
+      <DiabetesWarning readingId={reading.id} kind="plate" advice={reading.advice} />
       <PlateHazards foods={reading.foods} />
 
       <h3>{t("plate.totals")}</h3>

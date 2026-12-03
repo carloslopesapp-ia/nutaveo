@@ -1,0 +1,376 @@
+{
+  "sections": {
+    "basics": "Entender o diabetes",
+    "food": "Comer com diabetes",
+    "life": "Dia a dia"
+  },
+  "lessons": [
+    {
+      "id": "what-is",
+      "section": "basics",
+      "title": "O que é o diabetes",
+      "summary": "O açúcar fica no sangue em vez de entrar nas células.",
+      "body": [
+        "Quando comemos, os carboidratos se transformam em glicose, o combustível do corpo. A glicose viaja no sangue e precisa de uma chave para entrar nas células: a insulina, um hormônio produzido pelo pâncreas.",
+        "No diabetes, essa chave falta ou não funciona bem. A glicose se acumula no sangue e, com os anos, pode danificar vasos sanguíneos, olhos, rins, nervos e coração. Por isso o acompanhamento regular é tão importante.",
+        "Há vários tipos de diabetes. Os mais comuns são o tipo 1, o tipo 2 e o diabetes gestacional. O pré-diabetes é um aviso: o açúcar já está acima do normal, mas ainda não é diabetes."
+      ],
+      "keyPoints": [
+        "A insulina é a chave que deixa a glicose entrar nas células.",
+        "Sede, urinar muitas vezes, cansaço e visão turva podem ser sinais: fale com o médico.",
+        "Só o médico, com exames de sangue, pode dizer se há diabetes."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "type-1",
+      "section": "basics",
+      "title": "Diabetes tipo 1",
+      "summary": "O pâncreas deixa de produzir insulina e é preciso recebê-la todos os dias.",
+      "body": [
+        "No diabetes tipo 1, o sistema de defesa do corpo ataca por engano as células do pâncreas que fazem insulina. Aparece muitas vezes na infância ou na juventude, mas pode surgir em qualquer idade. Não é causado por comer açúcar nem por algo que a pessoa tenha feito.",
+        "Quem tem diabetes tipo 1 precisa de insulina todos os dias. A quantidade e o horário são decididos com a equipe de saúde e mudam com a comida, o exercício e a doença. A Nutaveo não calcula nem sugere doses.",
+        "Saber quantos carboidratos tem cada refeição ajuda muito no dia a dia. As leituras de prato e de supermercado da Nutaveo mostram esse valor, sempre como informação."
+      ],
+      "keyPoints": [
+        "Não é culpa de ninguém e não é contagioso.",
+        "A insulina é indispensável; as doses são sempre combinadas com a equipe de saúde.",
+        "Conhecer os carboidratos de cada prato ajuda a conversar com o médico ou o nutricionista."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "type-2",
+      "section": "basics",
+      "title": "Diabetes tipo 2",
+      "summary": "A forma mais comum: o corpo responde mal à insulina.",
+      "body": [
+        "No diabetes tipo 2, o pâncreas ainda produz insulina, mas o corpo responde mal a ela e, com o tempo, pode passar a fazer menos. É a forma mais comum: segundo a OMS, mais de 95 % das pessoas com diabetes têm o tipo 2.",
+        "Pesa a família (genética), a idade, o excesso de peso na barriga, a falta de atividade física e uma alimentação com muitos açúcares e produtos ultraprocessados. Pode levar anos para dar sinais.",
+        "O tratamento é decidido pelo médico e pode incluir alimentação, atividade física e medicação. Comer bem e mexer o corpo ajudam sempre, mas não substituem os medicamentos receitados."
+      ],
+      "keyPoints": [
+        "Pode não dar sintomas durante anos: os exames de rotina contam.",
+        "Alimentação e movimento fazem parte do tratamento.",
+        "Nunca deixe a medicação sem falar com o médico."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "gestational",
+      "section": "basics",
+      "title": "Diabetes gestacional",
+      "summary": "Açúcar alto que aparece na gravidez e pede vigilância.",
+      "body": [
+        "O diabetes gestacional é detectado pela primeira vez durante a gravidez, nos exames do pré-natal. Os hormônios da gravidez dificultam a ação da insulina.",
+        "Com acompanhamento, a maioria das gestações corre bem. A equipe de saúde ajusta a alimentação e, se for preciso, a medicação. Depois do parto o açúcar costuma voltar ao normal, mas fica um risco maior de diabetes tipo 2 mais tarde, para a mãe e para a criança.",
+        "Por isso vale a pena fazer os exames que o médico pedir depois do parto e manter hábitos saudáveis."
+      ],
+      "keyPoints": [
+        "Siga sempre o plano da equipe da gravidez.",
+        "Faça os exames de controle depois do parto.",
+        "Fica um risco maior de tipo 2: hábitos saudáveis ajudam a preveni-lo."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "prediabetes",
+      "section": "basics",
+      "title": "Pré-diabetes",
+      "summary": "Um sinal amarelo: ainda dá tempo de mudar o caminho.",
+      "body": [
+        "No pré-diabetes, o açúcar no sangue está acima do normal, mas ainda abaixo do valor de diabetes. Quase nunca dá sintomas e costuma ser descoberto em exames de rotina.",
+        "É como um semáforo amarelo: sem mudanças, muitas pessoas chegam ao diabetes tipo 2; com mudanças, muitas voltam a valores normais ou atrasam a doença durante anos.",
+        "As mudanças que mais ajudam são simples e somam: mais verduras e legumes, leguminosas e cereais integrais, menos bebidas açucaradas, mexer o corpo todos os dias e, se o médico o aconselhar, perder algum peso."
+      ],
+      "keyPoints": [
+        "Não é diabetes, mas é um aviso a levar a sério.",
+        "Pequenas mudanças mantidas no tempo fazem diferença.",
+        "Repita os exames quando o médico indicar."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "follow-up",
+      "section": "basics",
+      "title": "Diagnóstico e acompanhamento",
+      "summary": "Os exames e as consultas que ajudam a evitar complicações.",
+      "body": [
+        "O diabetes é diagnosticado com exames de sangue pedidos pelo médico, por exemplo a glicemia em jejum, a hemoglobina glicada (HbA1c) ou o teste de tolerância à glicose. Um valor isolado medido em casa ou na farmácia não chega para um diagnóstico.",
+        "A HbA1c mostra a média do açúcar nos últimos dois a três meses. O valor a atingir é diferente de pessoa para pessoa e é definido com o médico.",
+        "Além dos exames, o acompanhamento inclui medir a pressão arterial e o colesterol, observar os olhos e os pés e avaliar os rins, normalmente uma vez por ano ou como o médico indicar."
+      ],
+      "keyPoints": [
+        "O diagnóstico é sempre do médico.",
+        "A HbA1c é a média de cerca de 3 meses; o objetivo é pessoal.",
+        "Olhos, pés, rins, pressão e colesterol fazem parte da revisão."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "carbs",
+      "section": "food",
+      "title": "Os carboidratos",
+      "summary": "São eles que mais sobem o açúcar no sangue. Saber onde estão ajuda.",
+      "body": [
+        "Os carboidratos são os nutrientes que mais fazem subir a glicose depois de comer. Estão no pão, arroz, macarrão, batata, cereais, leguminosas, fruta, leite e iogurte, e em tudo o que tem açúcar.",
+        "Não é preciso cortá-los: dão energia, e muitos trazem fibra, vitaminas e minerais. O que conta é a quantidade em cada refeição, o tipo (integral ou refinado) e com o que se juntam.",
+        "Na Nutaveo, a leitura de prato e a ficha de cada produto mostram os carboidratos em gramas. Use esse número para aprender e para falar com sua equipe de saúde, não para decidir doses."
+      ],
+      "keyPoints": [
+        "Carboidratos não são proibidos; a quantidade e o tipo é que contam.",
+        "Prefira as versões integrais e a fruta inteira.",
+        "Distribua os carboidratos ao longo do dia, em vez de concentrá-los em uma só refeição."
+      ],
+      "sources": ["cdc", "who"]
+    },
+    {
+      "id": "fibre-gi",
+      "section": "food",
+      "title": "Fibra e índice glicêmico",
+      "summary": "Alimentos que sobem o açúcar devagar, como um freio suave.",
+      "body": [
+        "O índice glicêmico diz a rapidez com que um alimento faz subir o açúcar no sangue. O pão branco e os cereais açucarados sobem depressa; as leguminosas, a aveia e a maioria das verduras e legumes sobem devagar.",
+        "A fibra funciona como um freio: desacelera a passagem do açúcar para o sangue e ajuda a sentir saciedade. Está nas verduras e legumes, leguminosas, frutas com casca, castanhas e nozes e cereais integrais.",
+        "O índice não é tudo: a mesma batata sobe mais em purê do que cozida inteira e fria, e juntar proteína, gordura saudável ou salada à refeição também desacelera a subida."
+      ],
+      "keyPoints": [
+        "Mais fibra, subida mais lenta.",
+        "Junte verduras e legumes e proteína aos carboidratos.",
+        "Cozinhar menos tempo (macarrão al dente) também ajuda."
+      ],
+      "sources": ["cdc", "idf"]
+    },
+    {
+      "id": "plate",
+      "section": "food",
+      "title": "O método do prato",
+      "summary": "Um jeito visual de montar a refeição, sem balança.",
+      "body": [
+        "O método do prato é usado por organizações de saúde para ajudar quem tem diabetes a equilibrar as refeições sem contar tudo. Use um prato de tamanho normal.",
+        "Encha metade com verduras e legumes sem amido (alface, tomate, brócolis, cenoura, abobrinha, couve). Um quarto vai para proteína magra (peixe, ovos, frango, leguminosas, tofu). O outro quarto é para os alimentos com mais carboidratos (arroz, macarrão, batata, pão, de preferência integrais). Para beber, água.",
+        "É um ponto de partida para aprender proporções. Sua equipe de saúde pode adaptar o prato ao seu caso."
+      ],
+      "keyPoints": [
+        "Metade verduras e legumes, um quarto proteína, um quarto carboidratos.",
+        "Água para beber.",
+        "A leitura de prato da Nutaveo mostra se o seu prato se aproxima disto."
+      ],
+      "sources": ["cdc", "ada"]
+    },
+    {
+      "id": "labels",
+      "section": "food",
+      "title": "Açúcares escondidos e rótulos",
+      "summary": "O açúcar tem muitos nomes. O rótulo diz quanto há.",
+      "body": [
+        "Na tabela nutricional, procure \"carboidratos\" e, logo abaixo, \"açúcares totais\", sempre por 100 g para poder comparar produtos. Na lista de ingredientes, o que vem primeiro existe em maior quantidade.",
+        "O açúcar aparece com muitos nomes: xarope de glicose, xarope de glicose-frutose, dextrose, maltodextrina, sacarose, mel, açúcar mascavo, concentrado de suco de fruta. Todos sobem o açúcar no sangue.",
+        "Produtos \"sem açúcar\" ou \"para diabéticos\" podem ter muitos carboidratos de farinha ou muita gordura. Compare sempre a tabela. O leitor de supermercado da Nutaveo faz essa comparação para você."
+      ],
+      "keyPoints": [
+        "Compare sempre por 100 g.",
+        "Mel e açúcar mascavo também são açúcar.",
+        "\"Sem açúcar\" não quer dizer \"sem carboidratos\"."
+      ],
+      "sources": ["cdc", "who"]
+    },
+    {
+      "id": "drinks",
+      "section": "food",
+      "title": "Bebidas: o açúcar que não se vê",
+      "summary": "Sucos e refrigerantes sobem o açúcar muito depressa.",
+      "body": [
+        "As bebidas açucaradas são das maneiras mais rápidas de subir a glicose, porque o açúcar já vem dissolvido e não tem fibra. Isto inclui refrigerantes, néctares, chás gelados e também sucos de fruta, mesmo naturais.",
+        "A melhor bebida do dia a dia é a água. Água com gás, chás sem açúcar e água com rodelas de limão ou hortelã são boas alternativas.",
+        "O álcool merece cuidado: em quem usa insulina ou certos comprimidos, pode baixar demais o açúcar horas depois de beber, até durante a noite. Fale com o médico sobre o que é seguro no seu caso."
+      ],
+      "keyPoints": [
+        "Água primeiro.",
+        "Fruta inteira em vez de suco.",
+        "Álcool pode causar hipoglicemias tardias: pergunte ao médico."
+      ],
+      "sources": ["cdc", "nhs"]
+    },
+    {
+      "id": "routine",
+      "section": "food",
+      "title": "Horários e regularidade",
+      "summary": "Comer em horários parecidos ajuda o açúcar a ficar mais estável.",
+      "body": [
+        "Pular refeições e depois comer muito de uma vez faz o açúcar subir e descer como numa montanha-russa. Refeições em horários parecidos, todos os dias, ajudam a manter valores mais estáveis.",
+        "Quem usa insulina ou alguns comprimidos precisa ter ainda mais atenção: ficar muitas horas sem comer pode causar hipoglicemia. O plano das refeições deve ser combinado com a equipe de saúde.",
+        "Planejar a semana ajuda a não improvisar. As receitas marcadas para diabéticos na Nutaveo são um bom ponto de partida."
+      ],
+      "keyPoints": [
+        "Evite pular refeições.",
+        "Horários parecidos todos os dias.",
+        "Com insulina ou comprimidos, siga o plano combinado."
+      ],
+      "sources": ["cdc", "idf"]
+    },
+    {
+      "id": "move",
+      "section": "life",
+      "title": "Mexer o corpo",
+      "summary": "O músculo em movimento gasta açúcar. Cada passo conta.",
+      "body": [
+        "Quando os músculos trabalham, usam glicose e a insulina funciona melhor. Por isso a atividade física é uma das melhores ajudas no diabetes tipo 2 e no pré-diabetes.",
+        "Não precisa de academia: caminhar depois das refeições, subir escadas, dançar ou fazer exercícios em casa já ajuda. O importante é ser regular e ir aumentando aos poucos.",
+        "Quem usa insulina ou certos comprimidos pode ter hipoglicemia durante ou depois do exercício. Antes de começar algo novo, fale com o médico e tenha sempre consigo açúcar de absorção rápida."
+      ],
+      "keyPoints": [
+        "Uma caminhada depois de comer ajuda.",
+        "Regularidade vale mais do que intensidade.",
+        "Com insulina, combine o exercício com a equipe de saúde."
+      ],
+      "sources": ["who", "cdc"]
+    },
+    {
+      "id": "feet-eyes",
+      "section": "life",
+      "title": "Pés, olhos e consultas",
+      "summary": "Cuidar cedo evita complicações que não doem até ser tarde.",
+      "body": [
+        "Com os anos, o açúcar alto pode tirar sensibilidade aos pés. Uma pequena ferida pode passar despercebida e infeccionar. Olhe os pés todos os dias, seque bem entre os dedos, use calçado confortável e não ande descalço.",
+        "Os olhos também podem ser afetados (retinopatia) sem dar sinais no início. O exame de rastreamento dos olhos, normalmente anual, detecta alterações a tempo de tratar.",
+        "Leve suas dúvidas e suas medições às consultas. Aprender sobre a doença é uma das coisas que mais ajuda a viver bem com ela."
+      ],
+      "keyPoints": [
+        "Veja os pés todos os dias.",
+        "Uma ferida que não cicatriza é motivo para ir ao médico.",
+        "Faça o exame de rastreamento dos olhos quando for chamado."
+      ],
+      "sources": ["who", "nhs"]
+    },
+    {
+      "id": "sick-days",
+      "section": "life",
+      "title": "Dias de doença",
+      "summary": "Uma gripe ou uma gastroenterite podem desregular o açúcar.",
+      "body": [
+        "Infecções, febre, vômitos ou diarreia podem fazer subir (ou descer) muito o açúcar, mesmo comendo pouco. É importante beber líquidos com frequência para não desidratar.",
+        "Não pare a insulina nem outros medicamentos por conta própria: fale com a equipe de saúde, que vai dizer o que fazer. Vale a pena pedir um plano para dias de doença antes de precisar dele.",
+        "Procure ajuda médica se tiver vômitos que não param, não conseguir beber, tiver sinais de açúcar muito alto ou se sentir cada vez pior. Veja os sinais de alerta na página vermelha deste módulo."
+      ],
+      "keyPoints": [
+        "Beba líquidos com frequência.",
+        "Não pare medicamentos sem falar com o médico.",
+        "Peça um plano para dias de doença à sua equipe."
+      ],
+      "sources": ["nhs", "idf"]
+    }
+  ],
+  "alerts": {
+    "hypo": {
+      "title": "Açúcar baixo (hipoglicemia)",
+      "intro": "Acontece principalmente com quem usa insulina ou certos comprimidos. Em geral, fala-se em hipoglicemia abaixo de 70 mg/dL, mas os sinais podem surgir antes. Na dúvida, meça.",
+      "signs": [
+        "Tremores, suores, palidez",
+        "Fome súbita, tonturas",
+        "Coração acelerado, ansiedade ou irritação",
+        "Formigamento nos lábios, visão turva",
+        "Confusão, sonolência, falar arrastado"
+      ],
+      "actions": [
+        "Tome logo açúcar de absorção rápida, como indicado no plano da sua equipe de saúde (por exemplo, um copo pequeno de suco ou refrigerante comum, ou sachês de açúcar). Muitas equipes usam a \"regra dos 15\": 15 g de açúcar rápido e voltar a medir 15 minutos depois.",
+        "Se continuar baixo, repita e volte a medir.",
+        "Quando melhorar, coma um pequeno lanche com carboidratos e proteína, se a próxima refeição ainda estiver longe.",
+        "Ande sempre com açúcar de absorção rápida e diga às pessoas próximas o que fazer."
+      ],
+      "urgent": [
+        "Se a pessoa estiver inconsciente, tendo uma convulsão ou não conseguir engolir: não dê nada pela boca, vire-a de lado (posição lateral de segurança) e ligue para o {emergency}.",
+        "Se houver glucagon e alguém souber usá-lo, pode ser dado enquanto chega ajuda.",
+        "Se não melhorar depois de tomar açúcar, ligue para o {emergency}."
+      ],
+      "sources": ["ada", "cdcHypo", "nhsHypo"]
+    },
+    "hyper": {
+      "title": "Açúcar alto (hiperglicemia)",
+      "intro": "Pode acontecer quando se esquece o remédio, em dias de doença, com estresse ou com refeições muito ricas em carboidratos. Se continuar, pode se tornar perigoso.",
+      "signs": [
+        "Muita sede e boca seca",
+        "Urinar muitas vezes",
+        "Cansaço e visão turva",
+        "Dor de cabeça",
+        "Perda de peso sem explicação"
+      ],
+      "actions": [
+        "Meça o açúcar, se tiver como.",
+        "Beba água e evite bebidas açucaradas.",
+        "Siga o plano que combinou com sua equipe de saúde e entre em contato com ela se os valores continuarem altos.",
+        "Não altere doses de insulina ou de medicamentos por conta própria."
+      ],
+      "urgent": [
+        "Vômitos que não param, dor de barriga ou não conseguir beber: procure o pronto-socorro.",
+        "Hálito com cheiro de fruta, respiração rápida e profunda, muita sonolência ou confusão: ligue para o {emergency}.",
+        "Quem tem diabetes tipo 1 e tem cetonas altas deve procurar ajuda médica de imediato."
+      ],
+      "sources": ["nhs", "ada"]
+    }
+  },
+  "plate": {
+    "veg": "Metade: verduras e legumes",
+    "protein": "Um quarto: proteína",
+    "carbs": "Um quarto: carboidratos",
+    "water": "Água"
+  },
+  "myths": [
+    {
+      "text": "Quem tem diabetes não pode comer fruta.",
+      "verdict": "false",
+      "explanation": "A fruta inteira traz fibra, vitaminas e água. Conta como carboidratos, por isso vale distribuí-la ao longo do dia e preferi-la ao suco."
+    },
+    {
+      "text": "Comer muitos doces causa diabetes tipo 1.",
+      "verdict": "false",
+      "explanation": "O tipo 1 é uma doença autoimune: o corpo destrói as células que fazem insulina. Não é causado pela alimentação."
+    },
+    {
+      "text": "O diabetes tipo 2 só aparece em pessoas com excesso de peso.",
+      "verdict": "false",
+      "explanation": "O excesso de peso aumenta o risco, mas a família, a idade e outros fatores também contam. Há pessoas com peso normal que têm tipo 2."
+    },
+    {
+      "text": "Mel e açúcar mascavo são melhores do que o açúcar branco.",
+      "verdict": "false",
+      "explanation": "Sobem o açúcar no sangue de forma parecida. Para quem tem diabetes, contam da mesma maneira."
+    },
+    {
+      "text": "Os produtos \"para diabéticos\" são sempre a melhor escolha.",
+      "verdict": "false",
+      "explanation": "Muitos têm farinha refinada ou gordura em quantidade e são caros. Compare a tabela nutricional por 100 g."
+    },
+    {
+      "text": "No pré-diabetes ainda é possível voltar a valores normais.",
+      "verdict": "true",
+      "explanation": "Com alimentação equilibrada, atividade física e, quando indicado, perda de peso, muitas pessoas melhoram os valores ou atrasam o diabetes."
+    },
+    {
+      "text": "Se me sinto bem, o diabetes está controlado.",
+      "verdict": "false",
+      "explanation": "O açúcar alto pode não dar sinais durante muito tempo. Só as medições e os exames mostram como está o controle."
+    },
+    {
+      "text": "O pão integral não sobe o açúcar.",
+      "verdict": "depends",
+      "explanation": "Sobe, mas costuma subir mais devagar do que o branco por ter mais fibra. A quantidade continua a contar."
+    },
+    {
+      "text": "O diabetes gestacional desaparece sempre depois do parto.",
+      "verdict": "depends",
+      "explanation": "Na maioria dos casos o açúcar normaliza, mas fica um risco maior de diabetes tipo 2. Os exames depois do parto são importantes."
+    }
+  ],
+  "glossary": [
+    { "term": "Glicemia", "text": "A quantidade de glicose (açúcar) no sangue naquele momento." },
+    { "term": "Insulina", "text": "Hormônio produzido pelo pâncreas que deixa a glicose entrar nas células." },
+    { "term": "HbA1c (hemoglobina glicada)", "text": "Exame que mostra a média do açúcar no sangue nos últimos 2 a 3 meses." },
+    { "term": "Carboidratos", "text": "Nutrientes do pão, arroz, macarrão, batata, fruta, leite e açúcar, que se transformam em glicose." },
+    { "term": "Índice glicêmico", "text": "Rapidez com que um alimento faz subir o açúcar no sangue, comparada com a glicose pura." },
+    { "term": "Hipoglicemia", "text": "Açúcar no sangue baixo demais. Pede ação rápida." },
+    { "term": "Hiperglicemia", "text": "Açúcar no sangue acima do desejado." },
+    { "term": "Cetonas", "text": "Substâncias que o corpo produz quando falta insulina e queima gordura. Em excesso, são perigosas (cetoacidose)." },
+    { "term": "Glucagon", "text": "Medicamento de emergência para hipoglicemias graves, usado por quem foi treinado." }
+  ]
+}

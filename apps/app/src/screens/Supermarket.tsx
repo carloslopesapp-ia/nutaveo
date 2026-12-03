@@ -51,6 +51,7 @@ import { useLocale, useT } from "../i18n";
 import { ProductHazards } from "../hazards/RelatedHazards";
 import { useOpenAdditive, useOpenFood } from "../nav";
 import { readCode, shrink } from "../photo";
+import { DiabetesWarning } from "../diabetes/DiabetesWarning";
 
 type Tab = "fresh" | "packaged" | "interests" | "shopping";
 type Props = { billing: BillingState | null; country: Country | null; initialTab?: Tab; onRead: () => void; onSubscribe: () => void; onClose?: (() => void) | null };
@@ -629,6 +630,7 @@ function ProductResult({ reading, onChange, onSave, onDeleted, onAnother, extra 
         </>
       )}
       {!reading.usedHealthData && <p className="small">{t("plate.healthHint")}</p>}
+      <DiabetesWarning readingId={reading.id} kind="product" advice={reading.advice} />
 
       <h3>{t(reading.isDrink ? "shop.per100ml" : "shop.per100")}</h3>
       <ul className="lights" aria-label={t("shop.lightsTitle")}>

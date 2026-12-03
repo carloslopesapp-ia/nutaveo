@@ -14,7 +14,7 @@ Esforço "high" por padrão; "max" só em problemas difíceis.
 | 7 | Módulos 10 e 11: Perigos alimentares e aditivos ✓ | Sonnet 5.5 | high |
 | 8 | Módulo 6: Dicionário de alimentos ✓ | Sonnet 5.5 | medium |
 | 9 | Módulo 5: Receitas (e conteúdos no admin) ✓ | Sonnet 5.5 | medium |
-| 10 | Módulo 8: Saber de diabetes | Opus 5.5 (texto sensível de saúde) | high |
+| 10 | Módulo 8: Saber de diabetes ✓ | Opus 5.5 (texto sensível de saúde) | high |
 | 11 | Módulo 9: Exercício físico + planeamento | Sonnet 5.5 | medium |
 | 12 | Módulos 7 e 12: Desperdício e dicas (dicas ✓) | Sonnet 5.5 | medium |
 | 13 | Site nutaveo.com (páginas SEO, QR, 5 idiomas) | Sonnet 5.5 + Haiku 5.5 para textos | medium |
