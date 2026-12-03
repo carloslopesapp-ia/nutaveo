@@ -1,0 +1,400 @@
+{
+ "exercises": {
+  "wall-push-ups": {
+   "title": "Flexões na parede",
+   "summary": "Uma flexão suave, em pé, com as mãos na parede. Boa para começar.",
+   "steps": [
+    "Põe-te de pé, de frente para a parede, a um passo de distância.",
+    "Apoia as palmas das mãos na parede, à altura dos ombros e um pouco mais afastadas do que eles.",
+    "Dobra os cotovelos e aproxima o peito da parede, com o corpo em linha reta.",
+    "Empurra a parede para voltar ao início."
+   ],
+   "care": "Mantém o corpo em linha reta, sem deixar a barriga cair."
+  },
+  "push-ups-knees": {
+   "title": "Flexões com os joelhos no chão",
+   "summary": "Versão mais leve da flexão, com os joelhos apoiados no chão.",
+   "steps": [
+    "Fica de gatas, com as mãos no chão um pouco mais afastadas do que os ombros.",
+    "Leva os pés para trás e cruza-os no ar, ficando só com os joelhos apoiados: o corpo forma uma linha dos joelhos à cabeça.",
+    "Dobra os cotovelos e desce o peito em direção ao chão.",
+    "Empurra o chão e volta a esticar os braços."
+   ],
+   "care": "Mantém o pescoço alinhado com as costas, a olhar para o chão."
+  },
+  "push-ups": {
+   "title": "Flexões",
+   "summary": "O clássico para braços, peito e ombros, só com o peso do corpo.",
+   "steps": [
+    "Apoia as mãos no chão, um pouco mais afastadas do que os ombros, com as pernas esticadas e os pés juntos.",
+    "Aperta a barriga e os glúteos para o corpo ficar numa linha reta, da cabeça aos pés.",
+    "Dobra os cotovelos e desce o peito até quase tocares no chão.",
+    "Empurra o chão até esticares os braços."
+   ],
+   "care": "Se as costas começarem a curvar, passa para as flexões com os joelhos no chão."
+  },
+  "chair-dips": {
+   "title": "Mergulhos na cadeira",
+   "summary": "Trabalha a parte de trás dos braços (tríceps) com a ajuda de uma cadeira firme.",
+   "steps": [
+    "Encosta uma cadeira firme a uma parede, para não deslizar, e senta-te na beira dela.",
+    "Apoia as mãos na beira do assento, ao lado das ancas, e desliza o corpo para a frente, com os joelhos dobrados.",
+    "Dobra os cotovelos para trás e desce o corpo até os cotovelos formarem um ângulo reto.",
+    "Empurra com os braços para voltar ao início."
+   ],
+   "care": "Usa uma cadeira que não se mexa e mantém as costas perto dela. Se sentires dor nos ombros, pára."
+  },
+  "band-row": {
+   "title": "Remada com fita elástica",
+   "summary": "Puxa a fita para trás e fortalece as costas e a postura.",
+   "steps": [
+    "Senta-te no chão com as pernas esticadas e passa a fita pelos pés.",
+    "Pega nas pontas da fita, com os braços esticados à frente e as costas direitas.",
+    "Puxa os cotovelos para trás, juntando as omoplatas, até as mãos chegarem perto das costelas.",
+    "Volta devagar ao início, sem deixar a fita puxar-te."
+   ],
+   "care": "Não encolhas os ombros em direção às orelhas."
+  },
+  "band-lateral-raise": {
+   "title": "Elevação lateral com fita",
+   "summary": "Levanta os braços para os lados e trabalha os ombros.",
+   "steps": [
+    "Fica de pé e pisa o meio da fita com os dois pés; pega numa ponta em cada mão.",
+    "Mantém os braços ao lado do corpo, com os cotovelos ligeiramente dobrados.",
+    "Levanta os braços para os lados até à altura dos ombros.",
+    "Desce devagar até ao início."
+   ],
+   "care": "Não balances o corpo para ajudar: se precisares, usa uma fita mais fraca."
+  },
+  "band-curl": {
+   "title": "Dobrar os braços com fita",
+   "summary": "Dobra os cotovelos contra a resistência da fita para trabalhar a frente dos braços (bíceps).",
+   "steps": [
+    "Fica de pé com os pés no meio da fita e pega nas pontas, com os braços ao lado do corpo e as palmas das mãos para a frente.",
+    "Mantém os cotovelos junto ao corpo.",
+    "Dobra os cotovelos e leva as mãos em direção aos ombros.",
+    "Desce devagar até esticares os braços."
+   ],
+   "care": "Não balances as costas para ajudar a subir."
+  },
+  "broomstick-press": {
+   "title": "Elevação do cabo de vassoura",
+   "summary": "Empurra o cabo de vassoura para cima para mexer os ombros e os braços, sem peso.",
+   "steps": [
+    "Fica de pé, com os pés à largura dos ombros, e segura o cabo de vassoura à altura do peito, com as mãos mais afastadas do que os ombros.",
+    "Aperta a barriga para as costas não arquearem.",
+    "Empurra o cabo para cima, até esticares os braços sobre a cabeça.",
+    "Desce devagar até ao peito."
+   ],
+   "care": "Se sentires dor nos ombros, sobe só até onde for confortável."
+  },
+  "chair-squat": {
+   "title": "Sentar e levantar da cadeira",
+   "summary": "Sobe e desce de uma cadeira: o movimento do dia a dia que mantém as pernas fortes.",
+   "steps": [
+    "Senta-te na beira de uma cadeira firme, com os pés à largura das ancas e os braços cruzados sobre o peito.",
+    "Inclina o tronco ligeiramente para a frente.",
+    "Levanta-te devagar, empurrando o chão com os pés.",
+    "Volta a sentar-te devagar, sem te deixares cair na cadeira."
+   ],
+   "care": "Põe a cadeira contra uma parede para não se mexer. Se precisares, apoia as mãos nos braços da cadeira."
+  },
+  "squat": {
+   "title": "Agachamento",
+   "summary": "Fortalece pernas e glúteos só com o peso do corpo.",
+   "steps": [
+    "Fica de pé, com os pés à largura dos ombros e as pontas dos pés ligeiramente para fora.",
+    "Leva as ancas para trás e para baixo, como se fosses sentar-te, com o peito aberto.",
+    "Desce até as coxas ficarem quase paralelas ao chão, com os joelhos na direção dos pés.",
+    "Empurra o chão com os pés e volta a levantar-te."
+   ],
+   "care": "Mantém os calcanhares no chão e os joelhos alinhados com os pés."
+  },
+  "lunges": {
+   "title": "Afundos",
+   "summary": "Um passo em frente e baixar o corpo, para trabalhar pernas e glúteos.",
+   "steps": [
+    "Fica de pé, com os pés juntos e as mãos nas ancas.",
+    "Dá um passo grande em frente com uma perna.",
+    "Dobra os dois joelhos e desce o corpo na vertical, sem bater com o joelho de trás no chão.",
+    "Empurra com a perna da frente para voltar ao início e repete com a outra perna."
+   ],
+   "care": "Se perderes o equilíbrio, faz o exercício ao lado de uma parede ou de uma cadeira."
+  },
+  "glute-bridge": {
+   "title": "Ponte de glúteos",
+   "summary": "Levanta as ancas deitado de costas para fortalecer glúteos e costas.",
+   "steps": [
+    "Deita-te de costas, com os joelhos dobrados e os pés no chão, à largura das ancas.",
+    "Deixa os braços ao longo do corpo, com as palmas no chão.",
+    "Aperta os glúteos e levanta as ancas até o corpo formar uma linha dos ombros aos joelhos.",
+    "Desce devagar até ao chão."
+   ],
+   "care": "Não arqueies as costas: o movimento vem dos glúteos."
+  },
+  "calf-raises": {
+   "title": "Elevação dos calcanhares",
+   "summary": "Sobe para as pontas dos pés para fortalecer as barrigas das pernas e melhorar o equilíbrio.",
+   "steps": [
+    "Fica de pé atrás de uma cadeira firme, com as mãos no encosto para te ajudares a equilibrar.",
+    "Põe os pés à largura das ancas.",
+    "Sobe para as pontas dos pés, o mais alto que conseguires.",
+    "Desce devagar até os calcanhares tocarem o chão."
+   ],
+   "care": "Usa o encosto só para te equilibrares, sem te puxares para cima."
+  },
+  "band-side-steps": {
+   "title": "Passos laterais com fita",
+   "summary": "Anda de lado com a fita nas pernas para trabalhar ancas e glúteos.",
+   "steps": [
+    "Passa a fita pelas pernas, um pouco acima dos joelhos, e fica de pé com os pés à largura das ancas.",
+    "Dobra ligeiramente os joelhos e mantém o peito direito.",
+    "Dá um passo para o lado e junta o outro pé, sem deixar a fita relaxar.",
+    "Repete na mesma direção e depois no sentido contrário."
+   ],
+   "care": "Mantém sempre a fita esticada e os joelhos alinhados com os pés."
+  },
+  "ball-wall-squat": {
+   "title": "Agachamento na parede com bola",
+   "summary": "Agachamento com a bola de pilates entre as costas e a parede.",
+   "steps": [
+    "Põe a bola de pilates entre as costas e a parede e encosta-te, com os pés um passo à frente, à largura dos ombros.",
+    "Desce devagar, a rolar a bola nas costas, até os joelhos ficarem dobrados mais ou menos num ângulo reto.",
+    "Mantém a posição durante o tempo indicado.",
+    "Sobe devagar, a rolar a bola, até ficares de pé."
+   ],
+   "care": "Os joelhos não devem passar à frente das pontas dos pés."
+  },
+  "crunches": {
+   "title": "Abdominais",
+   "summary": "O movimento clássico para fortalecer a barriga.",
+   "steps": [
+    "Deita-te de costas, com os joelhos dobrados e os pés no chão.",
+    "Coloca as mãos de leve atrás da cabeça ou cruzadas sobre o peito.",
+    "Aperta a barriga e levanta os ombros do chão, sem puxar o pescoço.",
+    "Desce devagar, sem pousar a cabeça de vez."
+   ],
+   "care": "Se puxares a cabeça com as mãos, o pescoço cansa: o movimento deve vir da barriga."
+  },
+  "plank": {
+   "title": "Prancha",
+   "summary": "Mantém o corpo reto e firme para fortalecer a barriga e as costas.",
+   "steps": [
+    "Apoia os antebraços no chão, com os cotovelos debaixo dos ombros, e estica as pernas para trás, apoiado nas pontas dos pés.",
+    "Aperta a barriga e os glúteos para o corpo ficar numa linha reta, da cabeça aos calcanhares.",
+    "Olha para o chão e respira normalmente.",
+    "Mantém a posição durante o tempo indicado e desce com cuidado."
+   ],
+   "care": "Se as costas cederem, apoia os joelhos no chão (prancha com os joelhos no chão)."
+  },
+  "knee-plank": {
+   "title": "Prancha com os joelhos no chão",
+   "summary": "Versão mais leve da prancha, com os joelhos apoiados.",
+   "steps": [
+    "Apoia os antebraços e os joelhos no chão, com os cotovelos debaixo dos ombros.",
+    "Aperta a barriga para o corpo ficar numa linha reta, dos joelhos à cabeça.",
+    "Olha para o chão e respira normalmente.",
+    "Mantém a posição durante o tempo indicado."
+   ],
+   "care": "Se sentires dor nos joelhos, põe uma toalha dobrada por baixo deles."
+  },
+  "dead-bug": {
+   "title": "Inseto morto",
+   "summary": "Deitado de costas, mexe um braço e a perna contrária para treinar a barriga e a estabilidade do tronco.",
+   "steps": [
+    "Deita-te de costas, com os braços esticados para o teto e os joelhos dobrados a 90 graus, no ar.",
+    "Aperta a barriga e cola a zona lombar ao chão.",
+    "Estica devagar um braço para trás e a perna contrária para a frente, sem tocar no chão.",
+    "Volta ao início e repete com o outro braço e a outra perna."
+   ],
+   "care": "Se a zona lombar sair do chão, faz o movimento mais pequeno."
+  },
+  "bird-dog": {
+   "title": "Cão-pássaro",
+   "summary": "De gatas, estica um braço e a perna contrária para trabalhar o equilíbrio e as costas.",
+   "steps": [
+    "Fica de gatas, com as mãos debaixo dos ombros e os joelhos debaixo das ancas.",
+    "Aperta a barriga e mantém as costas direitas.",
+    "Estica um braço em frente e a perna contrária para trás, até ficarem à altura das costas.",
+    "Volta ao início devagar e repete com o outro lado."
+   ],
+   "care": "Não deixes as ancas rodar nem as costas cair."
+  },
+  "ball-crunch": {
+   "title": "Abdominal na bola",
+   "summary": "Abdominal feito sobre a bola de pilates, com um movimento um pouco maior.",
+   "steps": [
+    "Senta-te na bola de pilates e desce até as costas ficarem apoiadas nela, com os pés bem assentes no chão.",
+    "Coloca as mãos de leve atrás da cabeça ou cruzadas sobre o peito.",
+    "Aperta a barriga e levanta os ombros, a rolar sobre a bola.",
+    "Volta devagar à posição inicial."
+   ],
+   "care": "Afasta bem os pés para a bola ficar estável. Se te sentires inseguro na bola, faz os abdominais no chão."
+  },
+  "seated-knee-raise": {
+   "title": "Elevação de joelho sentado",
+   "summary": "Levanta os joelhos sentado numa cadeira: um exercício suave para a barriga e as ancas.",
+   "steps": [
+    "Senta-te na beira de uma cadeira firme, com as costas direitas e as mãos a segurar o assento.",
+    "Aperta a barriga.",
+    "Levanta um joelho em direção ao peito, sem te inclinares para trás.",
+    "Desce o pé devagar e repete com a outra perna."
+   ],
+   "care": "Se for demasiado, levanta só o calcanhar uns centímetros."
+  },
+  "broomstick-twist": {
+   "title": "Rotações com cabo de vassoura",
+   "summary": "Roda o tronco com um cabo de vassoura para mexer a cintura e as laterais da barriga.",
+   "steps": [
+    "Fica de pé, com os pés à largura dos ombros, e apoia o cabo de vassoura nos ombros, atrás do pescoço, com as mãos nas pontas.",
+    "Dobra ligeiramente os joelhos e aperta a barriga.",
+    "Roda o tronco para um lado, sem mexer as ancas.",
+    "Volta ao centro e roda para o outro lado."
+   ],
+   "care": "Roda devagar e só até onde as costas estiverem confortáveis."
+  },
+  "march-in-place": {
+   "title": "Marcha no lugar",
+   "summary": "Caminhar sem sair do sítio: um bom aquecimento e um cardio suave.",
+   "steps": [
+    "Fica de pé, com as costas direitas e os braços dobrados ao lado do corpo.",
+    "Levanta um joelho e depois o outro, como se estivesses a marchar.",
+    "Balança os braços ao ritmo das pernas.",
+    "Mantém um ritmo com que consigas falar."
+   ],
+   "care": "Se precisares, faz o exercício junto a uma cadeira ou a uma parede."
+  },
+  "shadow-boxing": {
+   "title": "Boxe no ar",
+   "summary": "Dá socos no ar, sem saco nem luvas, para mexer o corpo todo.",
+   "steps": [
+    "Fica de pé, com os pés à largura dos ombros e os joelhos ligeiramente dobrados.",
+    "Fecha as mãos e levanta-as à frente do rosto.",
+    "Dá socos no ar, um braço de cada vez, com movimentos controlados.",
+    "Mexe os pés de leve e mantém um ritmo constante."
+   ],
+   "care": "Não estiques os cotovelos de repente até ao fim, para não os forçar."
+  },
+  "jumping-jacks": {
+   "title": "Polichinelos",
+   "summary": "Saltos com braços e pernas a abrir e fechar: cardio simples para aquecer o corpo.",
+   "steps": [
+    "Fica de pé, com os pés juntos e os braços ao lado do corpo.",
+    "Salta, afastando os pés e levantando os braços acima da cabeça.",
+    "Salta de novo, juntando os pés e baixando os braços.",
+    "Repete a um ritmo constante, com aterragens suaves."
+   ],
+   "care": "Aterra sempre com os joelhos ligeiramente dobrados. Se tens dores nos joelhos ou nas costas, faz a versão sem salto, com um passo de cada vez."
+  },
+  "high-knees": {
+   "title": "Joelhos altos",
+   "summary": "Corrida no sítio com os joelhos bem levantados: cardio mais intenso.",
+   "steps": [
+    "Fica de pé, com as costas direitas.",
+    "Corre no sítio, levantando os joelhos o mais alto que conseguires, até à altura das ancas.",
+    "Balança os braços ao ritmo das pernas.",
+    "Aterra de forma suave, sobre a parte da frente dos pés."
+   ],
+   "care": "Se for demasiado intenso, passa para a marcha no lugar."
+  },
+  "single-leg-stand": {
+   "title": "Equilíbrio numa perna",
+   "summary": "Fica apoiado num pé só para treinar o equilíbrio e prevenir quedas.",
+   "steps": [
+    "Fica de pé ao lado de uma cadeira e apoia uma mão no encosto.",
+    "Levanta um pé do chão, dobrando um pouco o joelho.",
+    "Mantém o equilíbrio durante o tempo indicado, a olhar para a frente.",
+    "Pousa o pé e repete com a outra perna."
+   ],
+   "care": "Quando te sentires seguro, apoia só um dedo no encosto."
+  },
+  "heel-to-toe-walk": {
+   "title": "Caminhar pé ante pé",
+   "summary": "Anda em linha reta com o calcanhar a tocar na ponta do outro pé.",
+   "steps": [
+    "Fica de pé, junto a uma parede para te apoiares se precisares.",
+    "Põe um pé à frente do outro, com o calcanhar a tocar na ponta do pé de trás, como se andasses numa linha.",
+    "Dá cada passo devagar, olhando em frente.",
+    "Estica os braços para os lados para ajudar a manter o equilíbrio."
+   ],
+   "care": "Faz este exercício num sítio livre de obstáculos e perto de algo onde te possas agarrar."
+  },
+  "arm-circles": {
+   "title": "Círculos com os braços",
+   "summary": "Mexe os ombros com círculos suaves: um bom aquecimento e mobilidade.",
+   "steps": [
+    "Fica de pé, com os pés à largura dos ombros, e levanta os braços para os lados, à altura dos ombros.",
+    "Faz círculos pequenos com os braços esticados.",
+    "Aumenta aos poucos o tamanho dos círculos.",
+    "Muda de sentido a meio."
+   ],
+   "care": "Se sentires dor nos ombros, faz círculos mais pequenos."
+  },
+  "cat-cow": {
+   "title": "Gato e vaca",
+   "summary": "Arredonda e afunda as costas de gatas para soltar a coluna.",
+   "steps": [
+    "Fica de gatas, com as mãos debaixo dos ombros e os joelhos debaixo das ancas.",
+    "Expira, arredondando as costas e baixando a cabeça (o gato).",
+    "Inspira, afundando as costas e levantando o peito e o olhar (a vaca).",
+    "Passa de uma posição para a outra devagar, ao ritmo da respiração."
+   ],
+   "care": "Faz movimentos suaves e só até onde as costas estiverem confortáveis."
+  },
+  "hamstring-stretch-chair": {
+   "title": "Alongamento da parte de trás da coxa",
+   "summary": "Alonga a parte de trás da coxa sentado numa cadeira.",
+   "steps": [
+    "Senta-te na beira de uma cadeira e estica uma perna à frente, com o calcanhar no chão e os dedos do pé a apontar para cima.",
+    "Mantém as costas direitas.",
+    "Inclina o tronco ligeiramente para a frente, até sentires a parte de trás da coxa esticar, sem dor.",
+    "Mantém a posição e respira normalmente; depois troca de perna."
+   ],
+   "care": "Deve sentir-se um esticar suave, nunca uma dor."
+  },
+  "broomstick-shoulder-stretch": {
+   "title": "Alongamento de ombros com cabo de vassoura",
+   "summary": "Passa o cabo de vassoura acima da cabeça para soltar os ombros e o peito.",
+   "steps": [
+    "Fica de pé e segura o cabo de vassoura à frente das coxas, com as mãos bem afastadas.",
+    "Com os braços esticados, levanta o cabo acima da cabeça.",
+    "Se conseguires, leva-o devagar para trás da cabeça, sem dobrar os cotovelos.",
+    "Volta ao início pelo mesmo caminho."
+   ],
+   "care": "Afasta mais as mãos se sentires os ombros presos. Nunca forces."
+  },
+  "child-pose": {
+   "title": "Postura da criança",
+   "summary": "Um alongamento de descanso para as costas, as ancas e os ombros.",
+   "steps": [
+    "Ajoelha-te no chão e senta-te sobre os calcanhares, com os joelhos ligeiramente afastados.",
+    "Inclina o tronco para a frente e estica os braços à frente, com as mãos no chão.",
+    "Apoia a testa no chão, ou numa almofada, e deixa as costas relaxar.",
+    "Respira devagar durante o tempo indicado."
+   ],
+   "care": "Se sentires dor nos joelhos, põe uma almofada entre as coxas e as barrigas das pernas."
+  },
+  "brisk-walk": {
+   "title": "Caminhada a passo rápido",
+   "summary": "Caminha ao ar livre a um passo em que ainda consegues falar, mas já não cantar.",
+   "steps": [
+    "Escolhe um percurso seguro e plano, com calçado confortável.",
+    "Começa com cinco minutos a passo tranquilo para aquecer.",
+    "Aumenta para um passo rápido, com as costas direitas e os braços a balançar.",
+    "Termina com alguns minutos a passo lento e respira fundo."
+   ],
+   "care": "Leva água e veste-te para o tempo que faz. Ao fim do dia, escolhe sítios iluminados."
+  },
+  "easy-run": {
+   "title": "Corrida leve",
+   "summary": "Alterna corrida suave e caminhada, ao teu ritmo, ao ar livre.",
+   "steps": [
+    "Escolhe um percurso seguro e calçado próprio para correr.",
+    "Aquece com cinco minutos de caminhada.",
+    "Corre devagar um ou dois minutos e depois caminha até recuperares o fôlego; repete.",
+    "Termina com alguns minutos de caminhada e uns alongamentos."
+   ],
+   "care": "Se não estás habituado a correr, começa só pela caminhada. Pára se sentires dor, tonturas ou falta de ar."
+  }
+ }
+}

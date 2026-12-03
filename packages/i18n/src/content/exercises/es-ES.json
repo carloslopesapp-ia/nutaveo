@@ -1,0 +1,400 @@
+{
+ "exercises": {
+  "wall-push-ups": {
+   "title": "Flexiones en la pared",
+   "summary": "Una flexión suave, de pie, con las manos en la pared. Buena para empezar.",
+   "steps": [
+    "Ponte de pie frente a la pared, a un paso de distancia.",
+    "Apoya las palmas de las manos en la pared, a la altura de los hombros y algo más separadas que ellos.",
+    "Dobla los codos y acerca el pecho a la pared, con el cuerpo en línea recta.",
+    "Empuja la pared para volver al inicio."
+   ],
+   "care": "Mantén el cuerpo en línea recta, sin dejar caer la tripa."
+  },
+  "push-ups-knees": {
+   "title": "Flexiones con las rodillas en el suelo",
+   "summary": "Versión más ligera de la flexión, con las rodillas apoyadas en el suelo.",
+   "steps": [
+    "Ponte a cuatro patas, con las manos en el suelo algo más separadas que los hombros.",
+    "Lleva los pies hacia atrás y cruzalos en el aire, de modo que solo queden apoyadas las rodillas: el cuerpo forma una línea de las rodillas a la cabeza.",
+    "Dobla los codos y baja el pecho hacia el suelo.",
+    "Empuja el suelo y vuelve a estirar los brazos."
+   ],
+   "care": "Mantén el cuello alineado con la espalda, mirando al suelo."
+  },
+  "push-ups": {
+   "title": "Flexiones",
+   "summary": "El clásico para brazos, pecho y hombros, solo con el peso del cuerpo.",
+   "steps": [
+    "Apoya las manos en el suelo, algo más separadas que los hombros, con las piernas estiradas y los pies juntos.",
+    "Aprieta la tripa y los glúteos para que el cuerpo forme una línea recta, de la cabeza a los pies.",
+    "Dobla los codos y baja el pecho hasta casi tocar el suelo.",
+    "Empuja el suelo hasta estirar los brazos."
+   ],
+   "care": "Si la espalda empieza a curvarse, pasa a las flexiones con las rodillas en el suelo."
+  },
+  "chair-dips": {
+   "title": "Fondos en la silla",
+   "summary": "Trabaja la parte de atrás de los brazos (tríceps) con ayuda de una silla firme.",
+   "steps": [
+    "Apoya una silla firme contra una pared, para que no se deslice, y siéntate en el borde.",
+    "Apoya las manos en el borde del asiento, junto a las caderas, y desliza el cuerpo hacia delante, con las rodillas dobladas.",
+    "Dobla los codos hacia atrás y baja el cuerpo hasta que los codos formen un ángulo recto.",
+    "Empuja con los brazos para volver al inicio."
+   ],
+   "care": "Usa una silla que no se mueva y mantén la espalda cerca de ella. Si notas dolor en los hombros, para."
+  },
+  "band-row": {
+   "title": "Remo con banda elástica",
+   "summary": "Tira de la banda hacia atrás y fortalece la espalda y la postura.",
+   "steps": [
+    "Siéntate en el suelo con las piernas estiradas y pasa la banda por los pies.",
+    "Coge los extremos de la banda, con los brazos estirados al frente y la espalda recta.",
+    "Tira de los codos hacia atrás, juntando los omóplatos, hasta que las manos lleguen cerca de las costillas.",
+    "Vuelve despacio al inicio, sin dejar que la banda te arrastre."
+   ],
+   "care": "No encojas los hombros hacia las orejas."
+  },
+  "band-lateral-raise": {
+   "title": "Elevación lateral con banda",
+   "summary": "Levanta los brazos hacia los lados y trabaja los hombros.",
+   "steps": [
+    "Ponte de pie y pisa el centro de la banda con los dos pies; coge un extremo con cada mano.",
+    "Mantén los brazos junto al cuerpo, con los codos ligeramente doblados.",
+    "Levanta los brazos hacia los lados hasta la altura de los hombros.",
+    "Baja despacio hasta el inicio."
+   ],
+   "care": "No balancees el cuerpo para ayudarte: si lo necesitas, usa una banda más suave."
+  },
+  "band-curl": {
+   "title": "Curl de brazos con banda",
+   "summary": "Dobla los codos contra la resistencia de la banda para trabajar la parte delantera de los brazos (bíceps).",
+   "steps": [
+    "Ponte de pie con los pies sobre el centro de la banda y coge los extremos, con los brazos junto al cuerpo y las palmas hacia delante.",
+    "Mantén los codos pegados al cuerpo.",
+    "Dobla los codos y lleva las manos hacia los hombros.",
+    "Baja despacio hasta estirar los brazos."
+   ],
+   "care": "No balancees la espalda para ayudarte a subir."
+  },
+  "broomstick-press": {
+   "title": "Press con palo de escoba",
+   "summary": "Empuja el palo de escoba hacia arriba para mover los hombros y los brazos, sin peso.",
+   "steps": [
+    "Ponte de pie, con los pies a la anchura de los hombros, y sujeta el palo de escoba a la altura del pecho, con las manos más separadas que los hombros.",
+    "Aprieta la tripa para que la espalda no se arquee.",
+    "Empuja el palo hacia arriba, hasta estirar los brazos por encima de la cabeza.",
+    "Baja despacio hasta el pecho."
+   ],
+   "care": "Si notas dolor en los hombros, sube solo hasta donde te resulte cómodo."
+  },
+  "chair-squat": {
+   "title": "Sentarse y levantarse de la silla",
+   "summary": "Sube y baja de una silla: el movimiento del día a día que mantiene las piernas fuertes.",
+   "steps": [
+    "Siéntate en el borde de una silla firme, con los pies a la anchura de las caderas y los brazos cruzados sobre el pecho.",
+    "Inclina el tronco ligeramente hacia delante.",
+    "Levántate despacio, empujando el suelo con los pies.",
+    "Vuelve a sentarte despacio, sin dejarte caer en la silla."
+   ],
+   "care": "Apoya la silla contra una pared para que no se mueva. Si lo necesitas, apoya las manos en los reposabrazos."
+  },
+  "squat": {
+   "title": "Sentadilla",
+   "summary": "Fortalece piernas y glúteos solo con el peso del cuerpo.",
+   "steps": [
+    "Ponte de pie, con los pies a la anchura de los hombros y las puntas ligeramente hacia fuera.",
+    "Lleva las caderas hacia atrás y hacia abajo, como si fueras a sentarte, con el pecho abierto.",
+    "Baja hasta que los muslos queden casi paralelos al suelo, con las rodillas en la dirección de los pies.",
+    "Empuja el suelo con los pies y vuelve a levantarte."
+   ],
+   "care": "Mantén los talones en el suelo y las rodillas alineadas con los pies."
+  },
+  "lunges": {
+   "title": "Zancadas",
+   "summary": "Un paso al frente y bajar el cuerpo, para trabajar piernas y glúteos.",
+   "steps": [
+    "Ponte de pie, con los pies juntos y las manos en las caderas.",
+    "Da un paso largo hacia delante con una pierna.",
+    "Dobla las dos rodillas y baja el cuerpo en vertical, sin golpear el suelo con la rodilla de atrás.",
+    "Empuja con la pierna de delante para volver al inicio y repite con la otra pierna."
+   ],
+   "care": "Si pierdes el equilibrio, haz el ejercicio junto a una pared o una silla."
+  },
+  "glute-bridge": {
+   "title": "Puente de glúteos",
+   "summary": "Levanta las caderas tumbado boca arriba para fortalecer glúteos y espalda.",
+   "steps": [
+    "Túmbate boca arriba, con las rodillas dobladas y los pies en el suelo, a la anchura de las caderas.",
+    "Deja los brazos a lo largo del cuerpo, con las palmas en el suelo.",
+    "Aprieta los glúteos y levanta las caderas hasta que el cuerpo forme una línea de los hombros a las rodillas.",
+    "Baja despacio hasta el suelo."
+   ],
+   "care": "No arquees la espalda: el movimiento sale de los glúteos."
+  },
+  "calf-raises": {
+   "title": "Elevación de talones",
+   "summary": "Sube a las puntas de los pies para fortalecer los gemelos y mejorar el equilibrio.",
+   "steps": [
+    "Ponte de pie detrás de una silla firme, con las manos en el respaldo para ayudarte a mantener el equilibrio.",
+    "Coloca los pies a la anchura de las caderas.",
+    "Sube a las puntas de los pies, lo más alto que puedas.",
+    "Baja despacio hasta que los talones toquen el suelo."
+   ],
+   "care": "Usa el respaldo solo para mantener el equilibrio, sin tirar de él para subir."
+  },
+  "band-side-steps": {
+   "title": "Pasos laterales con banda",
+   "summary": "Camina de lado con la banda en las piernas para trabajar caderas y glúteos.",
+   "steps": [
+    "Pasa la banda por las piernas, un poco por encima de las rodillas, y ponte de pie con los pies a la anchura de las caderas.",
+    "Dobla ligeramente las rodillas y mantén el pecho recto.",
+    "Da un paso hacia el lado y junta el otro pie, sin dejar que la banda se afloje.",
+    "Repite en la misma dirección y luego en sentido contrario."
+   ],
+   "care": "Mantén siempre la banda tensa y las rodillas alineadas con los pies."
+  },
+  "ball-wall-squat": {
+   "title": "Sentadilla en la pared con pelota",
+   "summary": "Sentadilla con la pelota de pilates entre la espalda y la pared.",
+   "steps": [
+    "Coloca la pelota de pilates entre la espalda y la pared y apóyate, con los pies un paso por delante, a la anchura de los hombros.",
+    "Baja despacio, rodando la pelota por la espalda, hasta que las rodillas queden dobladas más o menos en ángulo recto.",
+    "Mantén la posición durante el tiempo indicado.",
+    "Sube despacio, rodando la pelota, hasta quedar de pie."
+   ],
+   "care": "Las rodillas no deben pasar por delante de las puntas de los pies."
+  },
+  "crunches": {
+   "title": "Abdominales",
+   "summary": "El movimiento clásico para fortalecer la tripa.",
+   "steps": [
+    "Túmbate boca arriba, con las rodillas dobladas y los pies en el suelo.",
+    "Coloca las manos suavemente detrás de la cabeza o cruzadas sobre el pecho.",
+    "Aprieta la tripa y levanta los hombros del suelo, sin tirar del cuello.",
+    "Baja despacio, sin apoyar la cabeza del todo."
+   ],
+   "care": "Si tiras de la cabeza con las manos, el cuello se cansa: el movimiento debe salir de la tripa."
+  },
+  "plank": {
+   "title": "Plancha",
+   "summary": "Mantén el cuerpo recto y firme para fortalecer la tripa y la espalda.",
+   "steps": [
+    "Apoya los antebrazos en el suelo, con los codos debajo de los hombros, y estira las piernas hacia atrás, apoyado en las puntas de los pies.",
+    "Aprieta la tripa y los glúteos para que el cuerpo forme una línea recta, de la cabeza a los talones.",
+    "Mira al suelo y respira con normalidad.",
+    "Mantén la posición durante el tiempo indicado y baja con cuidado."
+   ],
+   "care": "Si la espalda cede, apoya las rodillas en el suelo (plancha con las rodillas en el suelo)."
+  },
+  "knee-plank": {
+   "title": "Plancha con las rodillas en el suelo",
+   "summary": "Versión más ligera de la plancha, con las rodillas apoyadas.",
+   "steps": [
+    "Apoya los antebrazos y las rodillas en el suelo, con los codos debajo de los hombros.",
+    "Aprieta la tripa para que el cuerpo forme una línea recta, de las rodillas a la cabeza.",
+    "Mira al suelo y respira con normalidad.",
+    "Mantén la posición durante el tiempo indicado."
+   ],
+   "care": "Si notas dolor en las rodillas, pon una toalla doblada debajo de ellas."
+  },
+  "dead-bug": {
+   "title": "Bicho muerto",
+   "summary": "Tumbado boca arriba, mueve un brazo y la pierna contraria para trabajar la tripa y la estabilidad del tronco.",
+   "steps": [
+    "Túmbate boca arriba, con los brazos estirados hacia el techo y las rodillas dobladas a 90 grados, en el aire.",
+    "Aprieta la tripa y pega la zona lumbar al suelo.",
+    "Estira despacio un brazo hacia atrás y la pierna contraria hacia delante, sin tocar el suelo.",
+    "Vuelve al inicio y repite con el otro brazo y la otra pierna."
+   ],
+   "care": "Si la zona lumbar se despega del suelo, haz el movimiento más pequeño."
+  },
+  "bird-dog": {
+   "title": "Perro-pájaro",
+   "summary": "A cuatro patas, estira un brazo y la pierna contraria para trabajar el equilibrio y la espalda.",
+   "steps": [
+    "Ponte a cuatro patas, con las manos debajo de los hombros y las rodillas debajo de las caderas.",
+    "Aprieta la tripa y mantén la espalda recta.",
+    "Estira un brazo hacia delante y la pierna contraria hacia atrás, hasta quedar a la altura de la espalda.",
+    "Vuelve al inicio despacio y repite con el otro lado."
+   ],
+   "care": "No dejes que las caderas giren ni que la espalda se hunda."
+  },
+  "ball-crunch": {
+   "title": "Abdominal en la pelota",
+   "summary": "Abdominal hecho sobre la pelota de pilates, con un movimiento algo mayor.",
+   "steps": [
+    "Siéntate en la pelota de pilates y baja hasta apoyar la espalda en ella, con los pies bien firmes en el suelo.",
+    "Coloca las manos suavemente detrás de la cabeza o cruzadas sobre el pecho.",
+    "Aprieta la tripa y levanta los hombros, rodando sobre la pelota.",
+    "Vuelve despacio a la posición inicial."
+   ],
+   "care": "Separa bien los pies para que la pelota esté estable. Si no te sientes seguro en la pelota, haz los abdominales en el suelo."
+  },
+  "seated-knee-raise": {
+   "title": "Elevación de rodilla sentado",
+   "summary": "Levanta las rodillas sentado en una silla: un ejercicio suave para la tripa y las caderas.",
+   "steps": [
+    "Siéntate en el borde de una silla firme, con la espalda recta y las manos sujetando el asiento.",
+    "Aprieta la tripa.",
+    "Levanta una rodilla hacia el pecho, sin inclinarte hacia atrás.",
+    "Baja el pie despacio y repite con la otra pierna."
+   ],
+   "care": "Si te resulta demasiado, levanta solo el talón unos centímetros."
+  },
+  "broomstick-twist": {
+   "title": "Rotaciones con palo de escoba",
+   "summary": "Gira el tronco con un palo de escoba para trabajar la cintura y los laterales de la tripa.",
+   "steps": [
+    "Ponte de pie, con los pies a la anchura de los hombros, y apoya el palo de escoba en los hombros, detrás del cuello, con las manos en los extremos.",
+    "Dobla ligeramente las rodillas y aprieta la tripa.",
+    "Gira el tronco hacia un lado, sin mover las caderas.",
+    "Vuelve al centro y gira hacia el otro lado."
+   ],
+   "care": "Gira despacio y solo hasta donde la espalda esté cómoda."
+  },
+  "march-in-place": {
+   "title": "Marcha en el sitio",
+   "summary": "Caminar sin moverse del sitio: un buen calentamiento y un cardio suave.",
+   "steps": [
+    "Ponte de pie, con la espalda recta y los brazos doblados junto al cuerpo.",
+    "Levanta una rodilla y luego la otra, como si marcharas.",
+    "Balancea los brazos al ritmo de las piernas.",
+    "Mantén un ritmo con el que puedas hablar."
+   ],
+   "care": "Si lo necesitas, haz el ejercicio junto a una silla o una pared."
+  },
+  "shadow-boxing": {
+   "title": "Boxeo al aire",
+   "summary": "Lanza puñetazos al aire, sin saco ni guantes, para mover todo el cuerpo.",
+   "steps": [
+    "Ponte de pie, con los pies a la anchura de los hombros y las rodillas ligeramente dobladas.",
+    "Cierra las manos y levántalas delante de la cara.",
+    "Lanza puñetazos al aire, un brazo cada vez, con movimientos controlados.",
+    "Mueve los pies con suavidad y mantén un ritmo constante."
+   ],
+   "care": "No estires los codos de golpe hasta el final, para no forzarlos."
+  },
+  "jumping-jacks": {
+   "title": "Saltos de tijera",
+   "summary": "Saltos abriendo y cerrando brazos y piernas: cardio sencillo para calentar el cuerpo.",
+   "steps": [
+    "Ponte de pie, con los pies juntos y los brazos junto al cuerpo.",
+    "Salta separando los pies y levantando los brazos por encima de la cabeza.",
+    "Salta de nuevo juntando los pies y bajando los brazos.",
+    "Repite a un ritmo constante, con aterrizajes suaves."
+   ],
+   "care": "Aterriza siempre con las rodillas ligeramente dobladas. Si tienes dolor en las rodillas o la espalda, haz la versión sin salto, con un paso cada vez."
+  },
+  "high-knees": {
+   "title": "Rodillas altas",
+   "summary": "Carrera en el sitio con las rodillas bien levantadas: cardio más intenso.",
+   "steps": [
+    "Ponte de pie, con la espalda recta.",
+    "Corre en el sitio, levantando las rodillas lo más alto que puedas, hasta la altura de las caderas.",
+    "Balancea los brazos al ritmo de las piernas.",
+    "Aterriza con suavidad, sobre la parte delantera de los pies."
+   ],
+   "care": "Si te resulta demasiado intenso, pasa a la marcha en el sitio."
+  },
+  "single-leg-stand": {
+   "title": "Equilibrio sobre una pierna",
+   "summary": "Mantente apoyado en un solo pie para entrenar el equilibrio y prevenir caídas.",
+   "steps": [
+    "Ponte de pie junto a una silla y apoya una mano en el respaldo.",
+    "Levanta un pie del suelo, doblando un poco la rodilla.",
+    "Mantén el equilibrio durante el tiempo indicado, mirando al frente.",
+    "Apoya el pie y repite con la otra pierna."
+   ],
+   "care": "Cuando te sientas seguro, apoya solo un dedo en el respaldo."
+  },
+  "heel-to-toe-walk": {
+   "title": "Caminar talón con punta",
+   "summary": "Camina en línea recta con el talón tocando la punta del otro pie.",
+   "steps": [
+    "Ponte de pie, cerca de una pared para apoyarte si lo necesitas.",
+    "Pon un pie delante del otro, con el talón tocando la punta del pie de atrás, como si anduvieras por una línea.",
+    "Da cada paso despacio, mirando al frente.",
+    "Estira los brazos hacia los lados para ayudarte a mantener el equilibrio."
+   ],
+   "care": "Haz este ejercicio en un sitio sin obstáculos y cerca de algo a lo que puedas agarrarte."
+  },
+  "arm-circles": {
+   "title": "Círculos con los brazos",
+   "summary": "Mueve los hombros con círculos suaves: un buen calentamiento y movilidad.",
+   "steps": [
+    "Ponte de pie, con los pies a la anchura de los hombros, y levanta los brazos hacia los lados, a la altura de los hombros.",
+    "Haz círculos pequeños con los brazos estirados.",
+    "Aumenta poco a poco el tamaño de los círculos.",
+    "Cambia de sentido a mitad."
+   ],
+   "care": "Si notas dolor en los hombros, haz círculos más pequeños."
+  },
+  "cat-cow": {
+   "title": "Gato y vaca",
+   "summary": "Redondea y hunde la espalda a cuatro patas para soltar la columna.",
+   "steps": [
+    "Ponte a cuatro patas, con las manos debajo de los hombros y las rodillas debajo de las caderas.",
+    "Espira, redondeando la espalda y bajando la cabeza (el gato).",
+    "Inspira, hundiendo la espalda y levantando el pecho y la mirada (la vaca).",
+    "Pasa de una posición a la otra despacio, al ritmo de la respiración."
+   ],
+   "care": "Haz movimientos suaves y solo hasta donde la espalda esté cómoda."
+  },
+  "hamstring-stretch-chair": {
+   "title": "Estiramiento de la parte posterior del muslo",
+   "summary": "Estira la parte de atrás del muslo sentado en una silla.",
+   "steps": [
+    "Siéntate en el borde de una silla y estira una pierna hacia delante, con el talón en el suelo y los dedos del pie apuntando hacia arriba.",
+    "Mantén la espalda recta.",
+    "Inclina el tronco ligeramente hacia delante, hasta notar que se estira la parte de atrás del muslo, sin dolor.",
+    "Mantén la posición y respira con normalidad; después cambia de pierna."
+   ],
+   "care": "Debe notarse un estiramiento suave, nunca dolor."
+  },
+  "broomstick-shoulder-stretch": {
+   "title": "Estiramiento de hombros con palo de escoba",
+   "summary": "Pasa el palo de escoba por encima de la cabeza para soltar los hombros y el pecho.",
+   "steps": [
+    "Ponte de pie y sujeta el palo de escoba delante de los muslos, con las manos bien separadas.",
+    "Con los brazos estirados, levanta el palo por encima de la cabeza.",
+    "Si puedes, llévalo despacio hacia atrás de la cabeza, sin doblar los codos.",
+    "Vuelve al inicio por el mismo camino."
+   ],
+   "care": "Separa más las manos si notas los hombros tensos. Nunca fuerces."
+  },
+  "child-pose": {
+   "title": "Postura del niño",
+   "summary": "Un estiramiento de descanso para la espalda, las caderas y los hombros.",
+   "steps": [
+    "Arrodíllate en el suelo y siéntate sobre los talones, con las rodillas ligeramente separadas.",
+    "Inclina el tronco hacia delante y estira los brazos al frente, con las manos en el suelo.",
+    "Apoya la frente en el suelo, o en un cojín, y deja que la espalda se relaje.",
+    "Respira despacio durante el tiempo indicado."
+   ],
+   "care": "Si notas dolor en las rodillas, pon un cojín entre los muslos y las pantorrillas."
+  },
+  "brisk-walk": {
+   "title": "Caminata a paso rápido",
+   "summary": "Camina al aire libre a un ritmo en el que aún puedes hablar, pero ya no cantar.",
+   "steps": [
+    "Elige un recorrido seguro y llano, con calzado cómodo.",
+    "Empieza con cinco minutos a paso tranquilo para calentar.",
+    "Aumenta a un paso rápido, con la espalda recta y los brazos balanceándose.",
+    "Termina con unos minutos a paso lento y respira hondo."
+   ],
+   "care": "Lleva agua y vístete según el tiempo que haga. Al final del día, elige sitios iluminados."
+  },
+  "easy-run": {
+   "title": "Carrera suave",
+   "summary": "Alterna carrera suave y caminata, a tu ritmo, al aire libre.",
+   "steps": [
+    "Elige un recorrido seguro y calzado adecuado para correr.",
+    "Calienta con cinco minutos de caminata.",
+    "Corre despacio uno o dos minutos y después camina hasta recuperar el aliento; repite.",
+    "Termina con unos minutos de caminata y unos estiramientos."
+   ],
+   "care": "Si no estás acostumbrado a correr, empieza solo con caminatas. Para si notas dolor, mareo o falta de aire."
+  }
+ }
+}

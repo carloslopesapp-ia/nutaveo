@@ -94,3 +94,4 @@ export * from "./recipes";
 export * from "./foodGroups";
 export * from "./dictionary";
 export * from "./diabetes";
+export * from "./exercises";
