@@ -33,7 +33,7 @@ Só informativa. Nas receitas para diabéticos e dietas especiais aparece "Não 
 1. **Imagens:** carregar para o R2 ficheiros `recipes/<slug>.webp` (ex.: `recipes/caldo-verde.webp`). Sem imagem, a app mostra o ícone. (Decidido: sem gastar créditos Magnific por agora.)
 2. **Revisão por profissional de saúde** das etiquetas "diabéticos", "sem açúcar" e "baixa caloria".
 3. **Confirmar os preços indicativos** e o fator por país.
-4. **Migração:** o ficheiro `0005_modulo5_receitas.sql` tem o mesmo número do Módulo 6 (PR 9). Depois de o PR 9 fundir, renumerar para `0006` e regenerar (`drizzle-kit generate`).
+4. **Migração:** `0006_modulo5_receitas.sql` (já renumerada depois de o PR 9 fundir). Corre com o deploy habitual.
 
 ## Fica para depois (backlog)
 Mais receitas (alvo: 100+ por categoria equilibrada), receitas da época, rankings por nutriente, ligação ao dicionário de alimentos (Módulo 6), receitas no admin, script de carregamento de imagens.

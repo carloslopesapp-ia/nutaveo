@@ -21,7 +21,7 @@ import { schema } from "../db/client";
 import { decryptJson, encryptJson } from "../crypto";
 import { consentInput, healthInput, profileInput } from "../validation";
 
-const { profile, healthProfile, consent, auditLog, user, session, account, plateReading, productReading, supermarket, interestItem, shoppingItem, recipeState } = schema;
+const { profile, healthProfile, consent, auditLog, user, session, account, plateReading, productReading, supermarket, interestItem, shoppingItem, recipeState, foodFavorite } = schema;
 
 export const me = new Hono<AppEnv>();
 
@@ -209,6 +209,12 @@ me.get("/export", async (c) => {
     .from(recipeState)
     .where(eq(recipeState.userId, userId))
     .orderBy(asc(recipeState.updatedAt));
+  // Módulo 6: favoritos do dicionário.
+  const favoriteRows = await db
+    .select({ source: foodFavorite.source, code: foodFavorite.code, createdAt: foodFavorite.createdAt })
+    .from(foodFavorite)
+    .where(eq(foodFavorite.userId, userId))
+    .orderBy(asc(foodFavorite.createdAt));
   await audit(c, userId, "account.export");
   const data = {
     exportedAt: new Date().toISOString(),
@@ -256,6 +262,7 @@ me.get("/export", async (c) => {
     })),
     shoppingList: shoppingRows,
     recipeMarks: recipeRows,
+    foodFavorites: favoriteRows,
   };
   c.header("Content-Disposition", `attachment; filename="nutaveo-dados-${new Date().toISOString().slice(0, 10)}.json"`);
   c.header("Cache-Control", "no-store");

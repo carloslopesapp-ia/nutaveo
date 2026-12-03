@@ -367,3 +367,22 @@ button.chip { cursor: pointer; font: inherit; }
 .ing-list .grow { flex: 1; font-weight: 600; }
 .ing-list p { margin: 8px 0 0; }
 .seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Módulo 6: dicionário de alimentos */
+.searchbar { display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--nt-line); border-radius: var(--nt-radius-ctl); background: var(--nt-surface); color: var(--nt-text-2); }
+.searchbar input { flex: 1; min-width: 0; border: 0; background: transparent; height: 44px; font: inherit; color: var(--nt-text); outline: none; }
+.block { display: block; }
+.shelf-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.shelf { width: 100%; display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--nt-line); border-radius: 16px; background: var(--nt-surface); overflow: hidden; cursor: pointer; font: inherit; color: inherit; }
+.shelf:focus-visible { outline: 3px solid var(--nt-primary-100); }
+.shelf .food-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.shelf-name { font-family: var(--nt-font-head); font-weight: 800; padding: 8px 12px 0; }
+.shelf-count { font-size: 12px; color: var(--nt-text-2); padding: 0 12px 10px; }
+.food-photo.hero { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; display: block; }
+.food-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.food-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 1px solid var(--nt-line); border-radius: 14px; background: var(--nt-surface); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.food-row .grow { display: flex; flex-direction: column; gap: 2px; }
+.food-thumb { flex: none; width: 56px; height: 42px; object-fit: cover; border-radius: 8px; }
+.food-head { display: flex; align-items: flex-start; gap: 12px; }
+.food-head h2 { margin: 4px 0 0; }
+.heart { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--nt-line); background: var(--nt-surface); color: var(--nt-text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.heart.on { color: #b3261e; border-color: #b3261e; }
