@@ -1,0 +1,405 @@
+{
+  "categories": {
+    "hydration": "Hidratação",
+    "fibre": "Fibra",
+    "protein": "Proteína",
+    "iron": "Ferro",
+    "calcium": "Cálcio",
+    "potassium": "Potássio",
+    "storage": "Conservação",
+    "cooking": "Preparação",
+    "shopping": "Compras",
+    "habits": "Hábitos"
+  },
+  "tips": [
+    {
+      "id": "hyd-1",
+      "category": "hydration",
+      "title": "As frutas com mais água",
+      "summary": "Melancia e morango andam à volta de 90 % de água.",
+      "body": "A melancia, o morango e o melão têm cerca de 90 % de água, e a laranja ronda os 87 %. Por isso a fruta também conta para a hidratação do dia, sobretudo no verão. Os valores variam com a variedade e o grau de maturação.",
+      "tags": [
+        "melancia",
+        "morango",
+        "melão",
+        "verão"
+      ],
+      "figure": {
+        "value": 90,
+        "unit": "%",
+        "label": "de água na melancia e no morango"
+      }
+    },
+    {
+      "id": "hyd-2",
+      "category": "hydration",
+      "title": "Os hortícolas batem a fruta na água",
+      "summary": "Pepino e alface chegam a cerca de 95 %.",
+      "body": "O pepino e a alface têm cerca de 95 % de água, mais do que qualquer fruta comum. Uma salada fresca ajuda a hidratar e quase não tem calorias. A cozedura faz perder parte dessa água.",
+      "tags": [
+        "pepino",
+        "alface",
+        "salada"
+      ],
+      "figure": {
+        "value": 95,
+        "unit": "%",
+        "label": "de água no pepino e na alface"
+      }
+    },
+    {
+      "id": "hyd-3",
+      "category": "hydration",
+      "title": "Parte da água vem da comida",
+      "summary": "Não é só o que se bebe: o prato também hidrata.",
+      "body": "Uma parte da água que o corpo recebe todos os dias vem dos alimentos, sobretudo da fruta, dos hortícolas, da sopa e do leite. Em dias de calor ou de doença, sopas e fruta ajudam a compensar. Quem tem doença cardíaca ou renal deve seguir as indicações do médico sobre líquidos.",
+      "tags": [
+        "sopa",
+        "fruta",
+        "hortícolas"
+      ]
+    },
+    {
+      "id": "fib-1",
+      "category": "fibre",
+      "title": "A fruta inteira tem mais fibra do que o sumo",
+      "summary": "Ao espremer, a maior parte da fibra fica pelo caminho.",
+      "body": "Na fruta inteira, a fibra está na polpa e na casca. Ao fazer sumo, a maior parte fica no bagaço, e os açúcares ficam mais fáceis de beber depressa. Comer a fruta inteira sacia mais e é a opção que mais fibra mantém. Lavar bem permite aproveitar a casca de muitas frutas.",
+      "tags": [
+        "fruta",
+        "sumo",
+        "casca"
+      ]
+    },
+    {
+      "id": "fib-2",
+      "category": "fibre",
+      "title": "As leguminosas são campeãs de fibra",
+      "summary": "Lentilhas e grão-de-bico dão fibra e proteína no mesmo prato.",
+      "body": "As lentilhas cozidas têm cerca de 8 g de fibra por 100 g, e o grão-de-bico e o feijão também são boas fontes. Além de fibra, trazem proteína vegetal e ferro. Aumentar aos poucos ajuda o intestino a habituar-se.",
+      "tags": [
+        "lentilhas",
+        "grão-de-bico",
+        "feijão"
+      ],
+      "figure": {
+        "value": 8,
+        "unit": "g",
+        "label": "de fibra em 100 g de lentilhas cozidas"
+      }
+    },
+    {
+      "id": "fib-3",
+      "category": "fibre",
+      "title": "Integral não é só a cor",
+      "summary": "O ideal é procurar \"integral\" como primeiro ingrediente.",
+      "body": "O pão ou a massa podem ser escuros por levarem corante ou caramelo. Os produtos verdadeiramente integrais têm farinha integral logo no início da lista de ingredientes, e mantêm o farelo, onde está grande parte da fibra.",
+      "tags": [
+        "integral",
+        "pão",
+        "cereais"
+      ]
+    },
+    {
+      "id": "pro-1",
+      "category": "protein",
+      "title": "Proteína não é só carne",
+      "summary": "Ovos, peixe, leguminosas, lacticínios e frutos secos contam.",
+      "body": "A proteína vem de muitas fontes: carne, peixe, ovos, leite e derivados, leguminosas, tofu, frutos secos e cereais. Variar as fontes traz também outros nutrientes, como o ómega-3 do peixe gordo ou a fibra das leguminosas.",
+      "tags": [
+        "ovos",
+        "peixe",
+        "leguminosas",
+        "tofu"
+      ]
+    },
+    {
+      "id": "pro-2",
+      "category": "protein",
+      "title": "O ovo, um clássico da proteína",
+      "summary": "Cerca de 13 g de proteína em 100 g de ovo.",
+      "body": "O ovo tem proteína de boa qualidade, e ainda vitaminas e minerais. Cozinhar bem a gema e a clara reduz o risco de bactérias como a salmonela. Pessoas com alergia ao ovo devem evitá-lo.",
+      "tags": [
+        "ovo",
+        "clara",
+        "gema"
+      ],
+      "figure": {
+        "value": 13,
+        "unit": "g",
+        "label": "de proteína em 100 g de ovo"
+      }
+    },
+    {
+      "id": "pro-3",
+      "category": "protein",
+      "title": "Arroz e feijão, uma boa dupla",
+      "summary": "Cereais e leguminosas completam-se.",
+      "body": "Os cereais e as leguminosas têm aminoácidos diferentes e, ao longo do dia, completam-se. Não é preciso estarem no mesmo prato. Um bom exemplo é o arroz com feijão ou a sopa de feijão com pão.",
+      "tags": [
+        "arroz",
+        "feijão",
+        "combinar"
+      ]
+    },
+    {
+      "id": "iro-1",
+      "category": "iron",
+      "title": "Dois tipos de ferro",
+      "summary": "O ferro da carne e do peixe é absorvido mais facilmente.",
+      "body": "Há ferro de origem animal (heme), que o corpo absorve com mais facilidade, e ferro de origem vegetal (não-heme), presente em leguminosas, espinafres e frutos secos. Quem não come carne pode apoiar-se nos vegetais, com os truques de absorção certos. Quem suspeita de falta de ferro deve falar com o médico, em vez de tomar suplementos por conta própria.",
+      "tags": [
+        "ferro",
+        "carne",
+        "leguminosas"
+      ]
+    },
+    {
+      "id": "iro-2",
+      "category": "iron",
+      "title": "Vitamina C ajuda a absorver o ferro vegetal",
+      "summary": "Um fio de limão no feijão ou nos espinafres faz diferença.",
+      "body": "A vitamina C, presente no limão, na laranja, no kiwi ou nos pimentos, ajuda o corpo a aproveitar o ferro dos vegetais. Juntar uma fruta rica em vitamina C à refeição é uma maneira simples de o fazer.",
+      "tags": [
+        "vitamina C",
+        "limão",
+        "espinafres"
+      ]
+    },
+    {
+      "id": "iro-3",
+      "category": "iron",
+      "title": "Chá e café à refeição",
+      "summary": "Tomados junto da refeição, atrapalham a absorção do ferro.",
+      "body": "Os taninos do chá e do café reduzem a absorção do ferro dos vegetais quando bebidos durante a refeição. Deixá-los para mais tarde, longe do prato principal, é uma forma simples de aproveitar melhor o ferro.",
+      "tags": [
+        "chá",
+        "café",
+        "absorção"
+      ]
+    },
+    {
+      "id": "cal-1",
+      "category": "calcium",
+      "title": "O cálcio não vem só do leite",
+      "summary": "Sardinhas com espinha, couve, amêndoas e tofu também têm.",
+      "body": "O leite e os derivados são boas fontes de cálcio, mas não as únicas. Sardinhas e anchovas com espinha, couve, brócolos, amêndoas, figos e tofu preparado com cálcio também contribuem. Variar ajuda a chegar às necessidades diárias.",
+      "tags": [
+        "cálcio",
+        "sardinhas",
+        "couve",
+        "tofu"
+      ]
+    },
+    {
+      "id": "cal-2",
+      "category": "calcium",
+      "title": "A vitamina D ajuda o cálcio a chegar aos ossos",
+      "summary": "Peixe gordo, ovos e sol moderado são aliados.",
+      "body": "A vitamina D ajuda o corpo a absorver o cálcio. Encontra-se em peixes gordos como o salmão e a cavala e na gema do ovo, e o corpo também a produz com a exposição ao sol. Cuidado com o excesso de sol: a proteção da pele continua a ser importante.",
+      "tags": [
+        "vitamina D",
+        "ossos",
+        "sol"
+      ]
+    },
+    {
+      "id": "cal-3",
+      "category": "calcium",
+      "title": "Iogurtes e queijos: ler o rótulo",
+      "summary": "O cálcio fica, mas o açúcar e o sal variam muito.",
+      "body": "Dois iogurtes podem ter o mesmo cálcio e muito açúcar diferente. Nos queijos, o sal varia bastante de um para outro. O semáforo da Nutaveo ajuda a comparar rapidamente o açúcar, o sal e a gordura de cada produto.",
+      "tags": [
+        "iogurte",
+        "queijo",
+        "rótulo"
+      ]
+    },
+    {
+      "id": "pot-1",
+      "category": "potassium",
+      "title": "A banana não é a única com potássio",
+      "summary": "Batata, feijão, espinafres e abacate também são ricos.",
+      "body": "A banana tem cerca de 360 mg de potássio por 100 g, mas a batata, o feijão, os espinafres, o abacate e o tomate também são boas fontes. O potássio contribui para o funcionamento dos músculos e para o equilíbrio dos líquidos do corpo.",
+      "tags": [
+        "banana",
+        "batata",
+        "feijão",
+        "abacate"
+      ],
+      "figure": {
+        "value": 360,
+        "unit": "mg",
+        "label": "de potássio em 100 g de banana"
+      }
+    },
+    {
+      "id": "pot-2",
+      "category": "potassium",
+      "title": "Cozer em muita água leva potássio",
+      "summary": "Parte do potássio passa para a água de cozedura.",
+      "body": "Os hortícolas cozidos em muita água perdem parte do potássio e de outras vitaminas para a água. Cozer a vapor ou aproveitar a água em sopas reduz a perda. Quem tem doença renal ou toma medicamentos que alteram o potássio deve seguir sempre a indicação do médico.",
+      "tags": [
+        "cozedura",
+        "vapor",
+        "sopa"
+      ]
+    },
+    {
+      "id": "pot-3",
+      "category": "potassium",
+      "title": "Sal \"light\" tem potássio",
+      "summary": "Os substitutos do sal nem sempre são para toda a gente.",
+      "body": "Alguns sais com menos sódio trocam parte do sódio por cloreto de potássio. Para muitas pessoas isto não é problema, mas quem tem doença renal ou toma certos medicamentos (por exemplo para a tensão) deve perguntar ao médico antes de os usar. Temperar com ervas, limão e especiarias é uma alternativa.",
+      "tags": [
+        "sal",
+        "tensão",
+        "ervas"
+      ]
+    },
+    {
+      "id": "sto-1",
+      "category": "storage",
+      "title": "Separar quem liberta etileno de quem lhe é sensível",
+      "summary": "Maçãs, bananas e tomates aceleram o amadurecimento do que está por perto.",
+      "body": "A maçã, a banana e o tomate maduros libertam etileno, um gás que acelera o amadurecimento dos vizinhos e faz estragar mais depressa a alface, os brócolos ou as cenouras. Guardá-los em sítios separados reduz o desperdício.",
+      "tags": [
+        "etileno",
+        "fruta",
+        "desperdício"
+      ]
+    },
+    {
+      "id": "sto-2",
+      "category": "storage",
+      "title": "Sobras: arrefecer depressa",
+      "summary": "Porções pequenas e frigorífico o quanto antes.",
+      "body": "As bactérias multiplicam-se depressa à temperatura ambiente. As sobras devem ser arrefecidas o quanto antes, divididas em recipientes pequenos e guardadas no frigorífico. O arroz cozinhado merece atenção especial: deve ser guardado frio e bem aquecido ao reutilizar.",
+      "tags": [
+        "sobras",
+        "frigorífico",
+        "arroz"
+      ]
+    },
+    {
+      "id": "sto-3",
+      "category": "storage",
+      "title": "Congelar trava, mas não mata",
+      "summary": "O frio pára o crescimento de micróbios, não os elimina.",
+      "body": "A congelação mantém os alimentos seguros durante muito tempo, mas não elimina os micróbios: eles voltam a crescer quando o alimento descongela. O melhor é descongelar no frigorífico e não voltar a congelar o que já descongelou cru.",
+      "tags": [
+        "congelar",
+        "descongelar",
+        "segurança"
+      ]
+    },
+    {
+      "id": "coo-1",
+      "category": "cooking",
+      "title": "Cozinhar pouco preserva mais vitaminas",
+      "summary": "Vapor ou pouca água ajuda os hortícolas a manter cor e nutrientes.",
+      "body": "A vitamina C e as vitaminas do complexo B dissolvem-se na água e degradam-se com o calor. Cozinhar a vapor, com pouca água ou durante pouco tempo ajuda os hortícolas a manter a cor, a textura e os nutrientes.",
+      "tags": [
+        "vapor",
+        "vitaminas",
+        "hortícolas"
+      ]
+    },
+    {
+      "id": "coo-2",
+      "category": "cooking",
+      "title": "O tomate cozinhado, com um fio de azeite",
+      "summary": "A gordura ajuda a absorver o licopeno.",
+      "body": "O licopeno, o pigmento que dá a cor vermelha ao tomate, é mais bem absorvido quando o tomate é cozinhado e acompanhado de um pouco de gordura, como o azeite. É um bom motivo para molhos caseiros.",
+      "tags": [
+        "tomate",
+        "licopeno",
+        "azeite"
+      ]
+    },
+    {
+      "id": "coo-3",
+      "category": "cooking",
+      "title": "Lavar a fruta e os hortícolas, mesmo que se descasquem",
+      "summary": "A faca leva consigo o que está na casca.",
+      "body": "Ao descascar ou cortar, a faca pode levar para dentro do alimento terra e micróbios que estavam na casca. Lavar sempre em água corrente, mesmo o que se vai descascar, reduz esse risco. Não é preciso usar detergente.",
+      "tags": [
+        "lavar",
+        "casca",
+        "higiene"
+      ]
+    },
+    {
+      "id": "sho-1",
+      "category": "shopping",
+      "title": "Os ingredientes vêm por ordem de quantidade",
+      "summary": "O que aparece primeiro é o que há mais.",
+      "body": "Na lista de ingredientes, o primeiro é o que o produto tem em maior quantidade. Se o açúcar, a gordura ou o sal aparecem logo no início, o produto tem muito disso. Quanto mais curta a lista, normalmente menos processado é o produto.",
+      "tags": [
+        "rótulo",
+        "ingredientes",
+        "açúcar"
+      ]
+    },
+    {
+      "id": "sho-2",
+      "category": "shopping",
+      "title": "\"Light\" e \"natural\" não querem dizer saudável",
+      "summary": "A tabela nutricional diz mais do que a frente da embalagem.",
+      "body": "As palavras \"light\", \"natural\" ou \"sem açúcares adicionados\" são alegações de marketing e não garantem que o produto seja a melhor escolha. Comparar a tabela nutricional por 100 g é a forma mais justa de escolher entre dois produtos.",
+      "tags": [
+        "rótulo",
+        "marketing",
+        "100 g"
+      ]
+    },
+    {
+      "id": "sho-3",
+      "category": "shopping",
+      "title": "Fruta e hortícolas da época",
+      "summary": "Costumam ser mais saborosos e mais baratos.",
+      "body": "Os produtos da época são colhidos mais perto da maturação e, em geral, têm mais sabor e preço mais baixo. Variar com as estações também varia os nutrientes que chegam ao prato ao longo do ano.",
+      "tags": [
+        "época",
+        "fruta",
+        "sazonal"
+      ]
+    },
+    {
+      "id": "hab-1",
+      "category": "habits",
+      "title": "Comer devagar",
+      "summary": "Mastigar bem ajuda a digestão e a perceber quando já chega.",
+      "body": "O cérebro demora algum tempo a registar que já se comeu o suficiente. Comer devagar, mastigar bem e fazer pausas ajuda a digestão e a reconhecer a saciedade, sem pressas nem ecrãs à frente.",
+      "tags": [
+        "devagar",
+        "saciedade",
+        "digestão"
+      ]
+    },
+    {
+      "id": "hab-2",
+      "category": "habits",
+      "title": "Um prato com muitas cores",
+      "summary": "Cada cor traz nutrientes diferentes.",
+      "body": "As cores dos vegetais e das frutas vêm de pigmentos e nutrientes diferentes: os verdes, os laranjas, os vermelhos, os roxos. Juntar várias cores ao prato é uma maneira simples de variar, sem contar nada.",
+      "tags": [
+        "cores",
+        "variedade",
+        "prato"
+      ]
+    },
+    {
+      "id": "hab-3",
+      "category": "habits",
+      "title": "Cozinhar em casa dá controlo",
+      "summary": "Sal, açúcar e gordura ficam nas mãos de quem cozinha.",
+      "body": "Quando se cozinha em casa, decide-se quanto sal, açúcar e gordura vai no prato, e sabe-se exatamente o que lá está. Pratos simples, feitos com poucos ingredientes, já são um bom começo.",
+      "tags": [
+        "cozinhar",
+        "sal",
+        "açúcar"
+      ]
+    }
+  ]
+}

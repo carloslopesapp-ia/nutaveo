@@ -1,0 +1,405 @@
+{
+  "categories": {
+    "hydration": "Hydration",
+    "fibre": "Fibre",
+    "protein": "Protein",
+    "iron": "Iron",
+    "calcium": "Calcium",
+    "potassium": "Potassium",
+    "storage": "Storage",
+    "cooking": "Preparation",
+    "shopping": "Shopping",
+    "habits": "Habits"
+  },
+  "tips": [
+    {
+      "id": "hyd-1",
+      "category": "hydration",
+      "title": "The fruits with the most water",
+      "summary": "Watermelon and strawberries are around 90% water.",
+      "body": "Watermelon, strawberries and melon are about 90% water, and oranges are around 87%. That is why fruit also counts towards your daily hydration, especially in summer. Values vary with the variety and how ripe the fruit is.",
+      "tags": [
+        "watermelon",
+        "strawberry",
+        "melon",
+        "summer"
+      ],
+      "figure": {
+        "value": 90,
+        "unit": "%",
+        "label": "water in watermelon and strawberries"
+      }
+    },
+    {
+      "id": "hyd-2",
+      "category": "hydration",
+      "title": "Vegetables beat fruit on water",
+      "summary": "Cucumber and lettuce reach about 95%.",
+      "body": "Cucumber and lettuce are about 95% water, more than any common fruit. A fresh salad helps you stay hydrated and has very few calories. Cooking drives off part of that water.",
+      "tags": [
+        "cucumber",
+        "lettuce",
+        "salad"
+      ],
+      "figure": {
+        "value": 95,
+        "unit": "%",
+        "label": "water in cucumber and lettuce"
+      }
+    },
+    {
+      "id": "hyd-3",
+      "category": "hydration",
+      "title": "Part of your water comes from food",
+      "summary": "It is not only what you drink: the plate hydrates too.",
+      "body": "Part of the water your body gets every day comes from food, especially fruit, vegetables, soup and milk. On hot days or when unwell, soups and fruit help to make up the difference. People with heart or kidney disease should follow their doctor's advice on fluids.",
+      "tags": [
+        "soup",
+        "fruit",
+        "vegetables"
+      ]
+    },
+    {
+      "id": "fib-1",
+      "category": "fibre",
+      "title": "Whole fruit has more fibre than juice",
+      "summary": "Squeezing leaves most of the fibre behind.",
+      "body": "In whole fruit the fibre is in the flesh and the skin. When you make juice, most of it stays in the pulp, and the sugars become easy to drink quickly. Eating the whole fruit is more filling and keeps the most fibre. Washing well lets you enjoy the skin of many fruits.",
+      "tags": [
+        "fruit",
+        "juice",
+        "skin"
+      ]
+    },
+    {
+      "id": "fib-2",
+      "category": "fibre",
+      "title": "Pulses are fibre champions",
+      "summary": "Lentils and chickpeas give fibre and protein in one dish.",
+      "body": "Cooked lentils have about 8 g of fibre per 100 g, and chickpeas and beans are good sources too. As well as fibre, they bring plant protein and iron. Increasing them gradually helps the gut to adjust.",
+      "tags": [
+        "lentils",
+        "chickpeas",
+        "beans"
+      ],
+      "figure": {
+        "value": 8,
+        "unit": "g",
+        "label": "of fibre in 100 g of cooked lentils"
+      }
+    },
+    {
+      "id": "fib-3",
+      "category": "fibre",
+      "title": "Wholegrain is not just a colour",
+      "summary": "Look for \"wholegrain\" as the first ingredient.",
+      "body": "Bread or pasta can be dark because of colouring or caramel. Truly wholegrain products list wholegrain flour near the start of the ingredients, and keep the bran, where much of the fibre is.",
+      "tags": [
+        "wholegrain",
+        "bread",
+        "cereals"
+      ]
+    },
+    {
+      "id": "pro-1",
+      "category": "protein",
+      "title": "Protein is not only meat",
+      "summary": "Eggs, fish, pulses, dairy and nuts all count.",
+      "body": "Protein comes from many sources: meat, fish, eggs, milk and dairy, pulses, tofu, nuts and grains. Varying the sources also brings other nutrients, such as the omega-3 in oily fish or the fibre in pulses.",
+      "tags": [
+        "eggs",
+        "fish",
+        "pulses",
+        "tofu"
+      ]
+    },
+    {
+      "id": "pro-2",
+      "category": "protein",
+      "title": "The egg, a protein classic",
+      "summary": "About 13 g of protein in 100 g of egg.",
+      "body": "Egg has good-quality protein, plus vitamins and minerals. Cooking the yolk and white well lowers the risk of bacteria such as salmonella. People with an egg allergy should avoid it.",
+      "tags": [
+        "egg",
+        "white",
+        "yolk"
+      ],
+      "figure": {
+        "value": 13,
+        "unit": "g",
+        "label": "of protein in 100 g of egg"
+      }
+    },
+    {
+      "id": "pro-3",
+      "category": "protein",
+      "title": "Rice and beans, a good pair",
+      "summary": "Grains and pulses complement each other.",
+      "body": "Grains and pulses have different amino acids and, over the day, they complete each other. They do not need to be on the same plate. Good examples are rice with beans or bean soup with bread.",
+      "tags": [
+        "rice",
+        "beans",
+        "combine"
+      ]
+    },
+    {
+      "id": "iro-1",
+      "category": "iron",
+      "title": "Two kinds of iron",
+      "summary": "Iron from meat and fish is absorbed more easily.",
+      "body": "There is iron from animal sources (haem), which the body absorbs more easily, and iron from plant sources (non-haem), found in pulses, spinach and nuts. People who do not eat meat can rely on plants, using the right absorption tricks. Anyone who suspects low iron should talk to a doctor rather than self-medicate with supplements.",
+      "tags": [
+        "iron",
+        "meat",
+        "pulses"
+      ]
+    },
+    {
+      "id": "iro-2",
+      "category": "iron",
+      "title": "Vitamin C helps you absorb plant iron",
+      "summary": "A squeeze of lemon on beans or spinach makes a difference.",
+      "body": "Vitamin C, found in lemon, orange, kiwi and peppers, helps the body make use of iron from plants. Adding a vitamin C-rich fruit to the meal is a simple way to do it.",
+      "tags": [
+        "vitamin C",
+        "lemon",
+        "spinach"
+      ]
+    },
+    {
+      "id": "iro-3",
+      "category": "iron",
+      "title": "Tea and coffee with meals",
+      "summary": "Drunk with food, they get in the way of iron absorption.",
+      "body": "The tannins in tea and coffee reduce the absorption of plant iron when drunk with a meal. Leaving them for later, away from the main dish, is a simple way to make better use of the iron.",
+      "tags": [
+        "tea",
+        "coffee",
+        "absorption"
+      ]
+    },
+    {
+      "id": "cal-1",
+      "category": "calcium",
+      "title": "Calcium does not only come from milk",
+      "summary": "Sardines with bones, kale, almonds and tofu have it too.",
+      "body": "Milk and dairy are good sources of calcium, but not the only ones. Sardines and anchovies with bones, kale, broccoli, almonds, figs and calcium-set tofu also contribute. Variety helps meet daily needs.",
+      "tags": [
+        "calcium",
+        "sardines",
+        "kale",
+        "tofu"
+      ]
+    },
+    {
+      "id": "cal-2",
+      "category": "calcium",
+      "title": "Vitamin D helps calcium reach the bones",
+      "summary": "Oily fish, eggs and moderate sun are allies.",
+      "body": "Vitamin D helps the body absorb calcium. It is found in oily fish such as salmon and mackerel and in egg yolk, and the body also makes it with sun exposure. Take care with too much sun: skin protection is still important.",
+      "tags": [
+        "vitamin D",
+        "bones",
+        "sun"
+      ]
+    },
+    {
+      "id": "cal-3",
+      "category": "calcium",
+      "title": "Yoghurts and cheeses: read the label",
+      "summary": "The calcium stays, but sugar and salt vary a lot.",
+      "body": "Two yoghurts can have the same calcium and very different sugar. In cheeses, salt varies quite a lot from one to another. Nutaveo's traffic light helps you quickly compare the sugar, salt and fat of each product.",
+      "tags": [
+        "yoghurt",
+        "cheese",
+        "label"
+      ]
+    },
+    {
+      "id": "pot-1",
+      "category": "potassium",
+      "title": "Bananas are not the only source of potassium",
+      "summary": "Potatoes, beans, spinach and avocado are rich too.",
+      "body": "A banana has about 360 mg of potassium per 100 g, but potatoes, beans, spinach, avocado and tomatoes are good sources too. Potassium contributes to muscle function and to the body's fluid balance.",
+      "tags": [
+        "banana",
+        "potato",
+        "beans",
+        "avocado"
+      ],
+      "figure": {
+        "value": 360,
+        "unit": "mg",
+        "label": "of potassium in 100 g of banana"
+      }
+    },
+    {
+      "id": "pot-2",
+      "category": "potassium",
+      "title": "Boiling in lots of water takes potassium away",
+      "summary": "Some potassium passes into the cooking water.",
+      "body": "Vegetables boiled in a lot of water lose part of their potassium and other vitamins to the water. Steaming, or using the water in soups, reduces the loss. People with kidney disease, or who take medicines that affect potassium, should always follow their doctor's advice.",
+      "tags": [
+        "cooking",
+        "steaming",
+        "soup"
+      ]
+    },
+    {
+      "id": "pot-3",
+      "category": "potassium",
+      "title": "\"Lite\" salt contains potassium",
+      "summary": "Salt substitutes are not for everyone.",
+      "body": "Some lower-sodium salts swap part of the sodium for potassium chloride. For many people that is not a problem, but anyone with kidney disease or taking certain medicines (for example for blood pressure) should ask their doctor before using them. Seasoning with herbs, lemon and spices is an alternative.",
+      "tags": [
+        "salt",
+        "blood pressure",
+        "herbs"
+      ]
+    },
+    {
+      "id": "sto-1",
+      "category": "storage",
+      "title": "Keep ethylene producers away from sensitive foods",
+      "summary": "Apples, bananas and tomatoes speed up ripening nearby.",
+      "body": "Ripe apples, bananas and tomatoes give off ethylene, a gas that speeds up ripening in their neighbours and makes lettuce, broccoli or carrots spoil sooner. Storing them apart reduces waste.",
+      "tags": [
+        "ethylene",
+        "fruit",
+        "waste"
+      ]
+    },
+    {
+      "id": "sto-2",
+      "category": "storage",
+      "title": "Leftovers: cool them quickly",
+      "summary": "Small portions, into the fridge as soon as possible.",
+      "body": "Bacteria multiply quickly at room temperature. Leftovers should be cooled as soon as possible, split into small containers and kept in the fridge. Cooked rice deserves special care: keep it cold and reheat it thoroughly.",
+      "tags": [
+        "leftovers",
+        "fridge",
+        "rice"
+      ]
+    },
+    {
+      "id": "sto-3",
+      "category": "storage",
+      "title": "Freezing pauses, it does not kill",
+      "summary": "Cold stops microbes growing, but does not remove them.",
+      "body": "Freezing keeps food safe for a long time, but it does not remove microbes: they grow again when the food thaws. It is best to thaw in the fridge and not to refreeze food that was thawed raw.",
+      "tags": [
+        "freezing",
+        "thawing",
+        "safety"
+      ]
+    },
+    {
+      "id": "coo-1",
+      "category": "cooking",
+      "title": "Light cooking keeps more vitamins",
+      "summary": "Steam or a little water helps vegetables keep colour and nutrients.",
+      "body": "Vitamin C and the B vitamins dissolve in water and break down with heat. Steaming, using little water or cooking briefly helps vegetables keep their colour, texture and nutrients.",
+      "tags": [
+        "steaming",
+        "vitamins",
+        "vegetables"
+      ]
+    },
+    {
+      "id": "coo-2",
+      "category": "cooking",
+      "title": "Cooked tomato, with a little oil",
+      "summary": "Fat helps you absorb lycopene.",
+      "body": "Lycopene, the pigment that makes tomatoes red, is better absorbed when the tomato is cooked and eaten with a little fat, such as olive oil. It is a good reason for homemade sauces.",
+      "tags": [
+        "tomato",
+        "lycopene",
+        "olive oil"
+      ]
+    },
+    {
+      "id": "coo-3",
+      "category": "cooking",
+      "title": "Wash fruit and vegetables, even if you peel them",
+      "summary": "The knife carries what is on the skin inside.",
+      "body": "When peeling or cutting, the knife can carry soil and microbes from the skin into the food. Always washing under running water, even what you will peel, reduces that risk. There is no need to use detergent.",
+      "tags": [
+        "washing",
+        "skin",
+        "hygiene"
+      ]
+    },
+    {
+      "id": "sho-1",
+      "category": "shopping",
+      "title": "Ingredients are listed in order of amount",
+      "summary": "What comes first is what there is most of.",
+      "body": "In the ingredients list, the first item is the one the product contains most of. If sugar, fat or salt appear near the start, the product has a lot of them. The shorter the list, the less processed the product usually is.",
+      "tags": [
+        "label",
+        "ingredients",
+        "sugar"
+      ]
+    },
+    {
+      "id": "sho-2",
+      "category": "shopping",
+      "title": "\"Light\" and \"natural\" do not mean healthy",
+      "summary": "The nutrition table says more than the front of the pack.",
+      "body": "Words such as \"light\", \"natural\" or \"no added sugar\" are marketing claims and do not guarantee that the product is the best choice. Comparing the nutrition table per 100 g is the fairest way to choose between two products.",
+      "tags": [
+        "label",
+        "marketing",
+        "100 g"
+      ]
+    },
+    {
+      "id": "sho-3",
+      "category": "shopping",
+      "title": "In-season fruit and vegetables",
+      "summary": "They tend to taste better and cost less.",
+      "body": "Seasonal produce is picked closer to ripeness and, in general, tastes better and costs less. Varying with the seasons also varies the nutrients that reach your plate through the year.",
+      "tags": [
+        "seasonal",
+        "fruit",
+        "vegetables"
+      ]
+    },
+    {
+      "id": "hab-1",
+      "category": "habits",
+      "title": "Eating slowly",
+      "summary": "Chewing well helps digestion and noticing when you have had enough.",
+      "body": "The brain takes a while to register that you have eaten enough. Eating slowly, chewing well and pausing helps digestion and helps you recognise fullness, without rushing or screens in front of you.",
+      "tags": [
+        "slowly",
+        "fullness",
+        "digestion"
+      ]
+    },
+    {
+      "id": "hab-2",
+      "category": "habits",
+      "title": "A plate with lots of colours",
+      "summary": "Each colour brings different nutrients.",
+      "body": "The colours of vegetables and fruit come from different pigments and nutrients: greens, oranges, reds, purples. Putting several colours on the plate is a simple way to add variety, without counting anything.",
+      "tags": [
+        "colours",
+        "variety",
+        "plate"
+      ]
+    },
+    {
+      "id": "hab-3",
+      "category": "habits",
+      "title": "Cooking at home gives you control",
+      "summary": "Salt, sugar and fat are in the cook's hands.",
+      "body": "When you cook at home, you decide how much salt, sugar and fat goes on the plate, and you know exactly what is in it. Simple dishes made with few ingredients are already a good start.",
+      "tags": [
+        "cooking",
+        "salt",
+        "sugar"
+      ]
+    }
+  ]
+}

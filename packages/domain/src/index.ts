@@ -89,6 +89,7 @@ export * from "./plates";
 export * from "./supermarket";
 export * from "./hazards";
 export * from "./ecodes";
+export * from "./tips";
 export * from "./recipes";
 export * from "./foodGroups";
 export * from "./dictionary";
