@@ -502,3 +502,18 @@ button.chip { cursor: pointer; font: inherit; }
 .plan-cell .dot { font-style: normal; min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--nt-sand); color: var(--nt-text-2); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .plan-cell .dot.full { background: var(--nt-primary); color: #fff; }
 .exercise-detail label.block { display: flex; flex-direction: column; gap: 4px; }
+
+/* Módulo 7: desperdício alimentar */
+.waste-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.waste-pair figure { margin: 0; display: grid; gap: 6px; }
+.waste-pair figcaption { display: grid; gap: 2px; font-size: 14px; }
+.waste-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--nt-sand); display: block; }
+.waste-img.placeholder { display: flex; align-items: center; justify-content: center; color: var(--nt-primary); background: var(--nt-primary-50); }
+.recipe-thumb.placeholder { display: flex; align-items: center; justify-content: center; color: var(--nt-primary); background: var(--nt-primary-50); }
+.waste-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.waste-items li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--nt-surface); border: 1px solid var(--nt-line); border-radius: 16px; }
+.waste-items li .grow { display: grid; min-width: 0; }
+.waste-recipe { display: grid; gap: 10px; padding: 14px; background: var(--nt-surface); border: 1px solid var(--nt-line); border-radius: 20px; }
+.waste-recipe h4, .waste-recipe h5 { margin: 0; }
+.row.between { justify-content: space-between; align-items: center; }
+.ing-row { display: flex; align-items: center; gap: 8px; }

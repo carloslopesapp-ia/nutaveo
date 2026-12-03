@@ -21,7 +21,7 @@ import { schema } from "../db/client";
 import { decryptJson, encryptJson } from "../crypto";
 import { consentInput, healthInput, profileInput } from "../validation";
 
-const { profile, healthProfile, consent, auditLog, user, session, account, plateReading, productReading, supermarket, interestItem, shoppingItem, recipeState, foodFavorite, exerciseFavorite, exercisePlan } = schema;
+const { profile, healthProfile, consent, auditLog, user, session, account, plateReading, productReading, supermarket, interestItem, shoppingItem, recipeState, foodFavorite, exerciseFavorite, exercisePlan, wasteScan } = schema;
 
 export const me = new Hono<AppEnv>();
 
@@ -220,6 +220,11 @@ me.get("/export", async (c) => {
     .from(exercisePlan)
     .where(eq(exercisePlan.userId, userId))
     .orderBy(asc(exercisePlan.date), asc(exercisePlan.id));
+  const wasteScanRows = await db
+    .select({ id: wasteScan.id, createdAt: wasteScan.createdAt, items: wasteScan.items, suggestions: wasteScan.suggestions })
+    .from(wasteScan)
+    .where(eq(wasteScan.userId, userId))
+    .orderBy(asc(wasteScan.createdAt));
   // Módulo 6: favoritos do dicionário.
   const favoriteRows = await db
     .select({ source: foodFavorite.source, code: foodFavorite.code, createdAt: foodFavorite.createdAt })
@@ -275,6 +280,7 @@ me.get("/export", async (c) => {
     recipeMarks: recipeRows,
     exerciseFavorites: exerciseFavoriteRows,
     exercisePlan: exercisePlanRows,
+    wasteScans: wasteScanRows.map((r) => ({ id: r.id, createdAt: r.createdAt, items: JSON.parse(r.items), suggestions: r.suggestions ? JSON.parse(r.suggestions) : null })),
     foodFavorites: favoriteRows,
   };
   c.header("Content-Disposition", `attachment; filename="nutaveo-dados-${new Date().toISOString().slice(0, 10)}.json"`);

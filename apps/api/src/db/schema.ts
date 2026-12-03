@@ -449,3 +449,29 @@ export const exercisePlan = pgTable(
   },
   (t) => [uniqueIndex("exercise_plan_user_date_slug_uq").on(t.userId, t.date, t.slug), index("exercise_plan_user_date_idx").on(t.userId, t.date)],
 );
+
+// ---------- Módulo 7: desperdício alimentar ----------
+
+/**
+ * Uma "leitura da despensa": o que a pessoa tem no frigorífico e na despensa (lista, sem fotos) e as
+ * receitas que a IA propôs a seguir. Os artigos de aproveitamento vivem no código (packages/domain/src/waste.ts).
+ * As fotos não se guardam: só a lista de alimentos. Apaga-se com a conta.
+ */
+export const wasteScan = pgTable(
+  "waste_scan",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** JSON: PantryItem[] */
+    items: text("items").notNull().default("[]"),
+    photos: integer("photos").notNull().default(0),
+    /** JSON: { count, recipes: WasteRecipe[] } (sem os dados que dependem do perfil). */
+    suggestions: text("suggestions"),
+    suggestionsAt: timestamp("suggestions_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("waste_scan_user_created_idx").on(t.userId, t.createdAt)],
+);

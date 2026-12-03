@@ -1,0 +1,147 @@
+{
+ "articles": {
+  "cascas-batata-crocantes": {
+   "title": "Cascas de batata crocantes",
+   "scrap": "Cascas de batata",
+   "description": "Em vez de jogar as cascas no lixo, transforme-as num petisco crocante com sal e pimenta. Veja mais abaixo a comparação com a polpa.",
+   "steps": [
+    "Lave bem as batatas com uma escovinha antes de descascar e use só cascas de batatas firmes.",
+    "Seque as cascas com um pano e misture com o azeite, o sal e a pimenta.",
+    "Espalhe numa só camada numa assadeira e leve ao forno ou à air fryer a {c:200}, de 12 a 15 minutos, virando na metade, até dourar e ficar crocante.",
+    "Deixe esfriar uns minutos: ficam ainda mais crocantes. Sirva como petisco."
+   ],
+   "keep": "Melhor no mesmo dia. Guarde num pote fechado, em local seco, por até 2 dias.",
+   "safety": "Não use cascas verdes nem partes com brotos: descarte. Lave sempre as batatas antes de descascar."
+  },
+  "cha-casca-laranja": {
+   "title": "Chá de casca de laranja",
+   "scrap": "Casca de laranja",
+   "description": "A casca da laranja perfuma a água quente e dá um chá suave e cítrico, sem açúcar.",
+   "steps": [
+    "Lave a laranja com água e uma escovinha antes de descascar. Se puder, escolha laranjas orgânicas.",
+    "Tire a casca em tiras finas, sem a parte branca por baixo, que é amarga.",
+    "Leve a água ao fogo e, quando ferver, desligue, junte a casca e tampe por 10 minutos.",
+    "Coe e beba quente, ou deixe esfriar e sirva com gelo."
+   ],
+   "keep": "Beba no mesmo dia ou guarde na geladeira, bem tampado, por até 2 dias.",
+   "safety": "Lave muito bem a casca antes de usar, porque pode ter resíduos de agrotóxicos e cera. Não use laranjas com mofo."
+  },
+  "casca-limao-seca": {
+   "title": "Casca de limão seca",
+   "scrap": "Cascas de limão",
+   "description": "Seque as cascas dos limões que você espremeu e guarde para perfumar chás, arroz, sopas e bolos.",
+   "steps": [
+    "Lave os limões com uma escovinha e seque. Se puder, escolha limões orgânicos.",
+    "Tire a casca em tiras finas, sem a parte branca por baixo.",
+    "Coloque as tiras numa assadeira e seque no forno a {c:70}, com a porta levemente aberta, por cerca de 2 horas, até ficarem quebradiças.",
+    "Deixe esfriar por completo e guarde num pote bem fechado."
+   ],
+   "keep": "Por até 1 mês num pote fechado, em local seco e fresco.",
+   "safety": "Só guarde as cascas quando estiverem totalmente secas e quebradiças: com umidade, criam mofo. Se vir mofo ou sentir cheiro estranho, descarte."
+  },
+  "folhas-beterraba-salteadas": {
+   "title": "Folhas de beterraba refogadas",
+   "scrap": "Folhas de beterraba",
+   "description": "As folhas que vêm com a beterraba são comestíveis e saborosas, parecidas com espinafre. Refogadas com alho, são um acompanhamento rápido.",
+   "steps": [
+    "Corte as folhas da beterraba assim que comprar e lave bem em água fria, em duas águas.",
+    "Corte os talos em pedaços pequenos e as folhas em tiras.",
+    "Numa frigideira, aqueça o azeite e doure o alho em lâminas. Junte os talos e, 2 minutos depois, as folhas e o sal.",
+    "Refogue de 3 a 5 minutos, até as folhas murcharem, e sirva em seguida."
+   ],
+   "keep": "Cozidas, guarde na geladeira por até 3 dias. As folhas cruas devem ser usadas em 1 a 2 dias.",
+   "safety": "Use só folhas frescas e firmes, sem manchas viscosas nem cheiro estranho, e lave bem para tirar a terra."
+  },
+  "sopa-folhas-rabanete": {
+   "title": "Sopa de folhas de rabanete",
+   "scrap": "Folhas de rabanete",
+   "description": "As folhas do rabanete têm um sabor levemente picante e dão cor a uma sopa simples de batata.",
+   "steps": [
+    "Lave muito bem as folhas (a terra fica presa) e retire as partes amarelas ou moles.",
+    "Descasque e corte a batata e a cebola. Refogue a cebola no azeite por 3 minutos.",
+    "Junte a batata, a água e o sal e cozinhe por cerca de 15 minutos. Junte as folhas e deixe mais 3 minutos.",
+    "Bata no mixer e sirva quente."
+   ],
+   "keep": "Na geladeira por até 3 dias, em pote fechado. Aqueça até ferver antes de comer.",
+   "safety": "Folhas amarelas, moles ou com mofo não servem: retire. Esfrie a sopa em menos de 2 horas antes de levar à geladeira."
+  },
+  "sementes-abobora-torradas": {
+   "title": "Sementes de abóbora torradas",
+   "scrap": "Sementes de abóbora",
+   "description": "As sementes que você tira da abóbora são um petisco crocante, com magnésio e ferro.",
+   "steps": [
+    "Tire as sementes da polpa, lave numa peneira e seque bem com um pano.",
+    "Misture com o azeite e o sal.",
+    "Espalhe numa assadeira e torre no forno a {c:160}, por cerca de 20 minutos, mexendo na metade, até dourar.",
+    "Deixe esfriar por completo antes de guardar."
+   ],
+   "keep": "Por até 1 semana num pote fechado, em local seco.",
+   "safety": "Seque bem as sementes antes de guardar: a umidade cria mofo. Se tiverem cheiro de ranço ou mofo, descarte."
+  },
+  "croutons-pao-duro": {
+   "title": "Croutons de pão dormido",
+   "scrap": "Pão dormido",
+   "description": "O pão que ficou dormido vira croutons dourados para sopas e saladas, sem gastar mais nada.",
+   "steps": [
+    "Corte o pão dormido em cubinhos.",
+    "Misture com o azeite, o alho picado e o sal.",
+    "Espalhe numa assadeira e asse no forno a {c:180}, por cerca de 12 minutos, mexendo na metade, até dourar e ficar crocante.",
+    "Deixe esfriar e guarde num pote fechado."
+   ],
+   "keep": "Por até 5 dias num pote fechado, em local seco.",
+   "safety": "Se o pão tiver mofo, descarte o pão todo: o mofo pode estar espalhado por dentro, mesmo onde não se vê."
+  },
+  "rabanadas-pao-duro": {
+   "title": "Rabanadas simples de pão dormido",
+   "scrap": "Pão dormido",
+   "description": "Fatias de pão dormido embebidas em ovo e leite e douradas na frigideira, sem açúcar. Ficam boas com fruta fresca.",
+   "steps": [
+    "Bata os ovos com o leite num prato fundo.",
+    "Embeba as fatias de pão, virando, até ficarem úmidas mas sem se desmanchar.",
+    "Derreta a manteiga numa frigideira antiaderente e doure as fatias em fogo médio, de 3 a 4 minutos de cada lado, até o ovo ficar bem cozido por dentro.",
+    "Sirva quente com fruta fresca."
+   ],
+   "keep": "Melhor na hora. Se sobrar, guarde na geladeira por até 2 dias e aqueça bem antes de comer.",
+   "safety": "O ovo tem de ficar bem cozido, sem partes líquidas. Crianças pequenas, gestantes e pessoas com a imunidade mais frágil devem comer o ovo sempre bem cozido."
+  },
+  "bolachas-banana-aveia": {
+   "title": "Biscoitos de banana e aveia",
+   "scrap": "Bananas bem maduras",
+   "description": "Só duas coisas: bananas bem maduras e aveia. A banana madura já é doce, por isso não leva açúcar.",
+   "steps": [
+    "Preaqueça o forno a {c:180}.",
+    "Amasse as bananas com um garfo até virar purê.",
+    "Misture a aveia e deixe descansar por 5 minutos.",
+    "Coloque colheradas numa assadeira forrada com papel-manteiga, achate de leve e asse por 15 minutos, até as bordas dourarem."
+   ],
+   "keep": "Por até 3 dias num pote fechado.",
+   "safety": "Use bananas só com a casca escura. Se a polpa tiver mofo, estiver escorrendo ou cheirar a fermentado, descarte."
+  },
+  "molho-tomates-moles": {
+   "title": "Molho de tomates maduros demais",
+   "scrap": "Tomates bem maduros",
+   "description": "Os tomates que já estão moles demais para salada fazem um molho excelente: o cozimento concentra o sabor.",
+   "steps": [
+    "Retire as partes estragadas e lave os tomates. Se quiser, tire a pele escaldando por 1 minuto em água fervente.",
+    "Refogue a cebola e o alho picados no azeite até ficarem macios.",
+    "Junte os tomates em pedaços e o sal e cozinhe em fogo baixo por uns 30 minutos, até reduzir.",
+    "Bata no liquidificador, se preferir um molho liso."
+   ],
+   "keep": "Na geladeira por até 4 dias, num pote fechado.",
+   "safety": "Só tomates moles mas sem mofo, sem líquido escorrendo e sem cheiro azedo. Na dúvida, descarte."
+  },
+  "bolinhos-arroz-sobras": {
+   "title": "Bolinhos de arroz de ontem",
+   "scrap": "Arroz cozido que sobrou",
+   "description": "O arroz que sobrou do jantar vira bolinhos dourados com ovo e cebola.",
+   "steps": [
+    "Use arroz que esfriou depressa e ficou na geladeira desde a refeição.",
+    "Misture o arroz com os ovos, a cebola picada, o sal e a pimenta.",
+    "Aqueça o azeite numa frigideira e coloque colheradas da mistura, achatando.",
+    "Doure de 3 a 4 minutos de cada lado, até ficarem bem quentes por dentro, e sirva."
+   ],
+   "keep": "Coma no mesmo dia. Se sobrar, guarde na geladeira por até 1 dia.",
+   "safety": "O arroz cozido deve ir à geladeira em menos de 1 hora e ser usado no dia seguinte, no máximo. Deixado fora da geladeira, pode ter bactérias cujas toxinas o calor não elimina."
+  }
+ }
+}

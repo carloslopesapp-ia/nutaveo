@@ -70,7 +70,19 @@
   "lemon": "Lemon",
   "ginger": "Ginger",
   "mint": "Mint",
-  "tea": "Green tea (brewed)"
+  "tea": "Green tea (brewed)",
+  "potato_skin": "Potato skin",
+  "orange": "Orange",
+  "orange_peel": "Orange peel",
+  "lemon_peel": "Lemon peel",
+  "beetroot": "Beet",
+  "beet_greens": "Beet greens",
+  "radish": "Radish",
+  "radish_leaves": "Radish greens",
+  "pumpkin_seeds": "Pumpkin seeds",
+  "bread": "Bread",
+  "rice_cooked": "Cooked rice",
+  "black_pepper": "Black pepper"
  },
  "recipes": {
   "caldo-verde": {

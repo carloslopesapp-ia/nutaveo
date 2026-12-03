@@ -13,6 +13,7 @@ import { Plate } from "./screens/Plate";
 import { Supermarket } from "./screens/Supermarket";
 import { Recipes } from "./screens/Recipes";
 import { Exercise } from "./screens/Exercise";
+import { Waste } from "./screens/Waste";
 import { Hazards } from "./screens/Hazards";
 import { Additives } from "./screens/Additives";
 import { Tips } from "./screens/Tips";
@@ -64,7 +65,7 @@ type View = "home" | "account" | "profile" | "checkout" | "module";
  * Ecrãs dos módulos. Ficam numa pilha: ao abrir uma ficha a partir de outro ecrã (ex.: um perigo a partir
  * de um prato), o ecrã de baixo fica escondido mas vivo, por isso a leitura não se perde ao voltar.
  */
-type ModuleEntry = { view: "plate" } | { view: "supermarket"; tab?: "shopping" } | { view: "recipes"; category?: RecipeCategory } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null } | { view: "dictionary"; food: { source: string; code: string } | null } | { view: "tips"; id: string | null } | { view: "diabetes"; lesson: string | null } | { view: "exercise" };
+type ModuleEntry = { view: "plate" } | { view: "supermarket"; tab?: "shopping" } | { view: "recipes"; category?: RecipeCategory; slug?: string } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null } | { view: "dictionary"; food: { source: string; code: string } | null } | { view: "tips"; id: string | null } | { view: "diabetes"; lesson: string | null } | { view: "exercise" } | { view: "waste" };
 const moduleStart: Record<string, ModuleEntry | undefined> = {
   plate: { view: "plate" },
   supermarket: { view: "supermarket" },
@@ -75,6 +76,7 @@ const moduleStart: Record<string, ModuleEntry | undefined> = {
   dictionary: { view: "dictionary", food: null },
   diabetes: { view: "diabetes", lesson: null },
   exercise: { view: "exercise" },
+  waste: { view: "waste" },
 };
 
 /** Ao voltar do cartão/Bizum, o endereço traz ?payment=<id>. */
@@ -216,7 +218,7 @@ export function App() {
         case "supermarket":
           return <Supermarket billing={billing} country={me.country} initialTab={e.tab} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} onClose={top > 0 ? pop : null} />;
         case "recipes":
-          return <Recipes country={me.country} initialCategory={e.category} onClose={top > 0 ? pop : null} onOpenShopping={() => push({ view: "supermarket", tab: "shopping" })} />;
+          return <Recipes country={me.country} initialCategory={e.category} initialSlug={e.slug} onClose={top > 0 ? pop : null} onOpenShopping={() => push({ view: "supermarket", tab: "shopping" })} />;
         case "hazards":
           return <Hazards country={me.country} initialSlug={e.slug} onClose={top > 0 ? pop : null} />;
         case "additives":
@@ -237,6 +239,17 @@ export function App() {
           );
         case "exercise":
           return <Exercise onClose={top > 0 ? pop : null} />;
+        case "waste":
+          return (
+            <Waste
+              billing={billing}
+              onRead={loadBilling}
+              onSubscribe={() => openCheckout("subscription")}
+              onOpenShopping={() => push({ view: "supermarket", tab: "shopping" })}
+              onOpenRecipe={(slug) => push({ view: "recipes", slug })}
+              onClose={top > 0 ? pop : null}
+            />
+          );
         case "dictionary":
           return <Dictionary country={me.country} initialFood={e.food} onClose={top > 0 ? pop : null} />;
       }

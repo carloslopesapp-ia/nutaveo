@@ -56,7 +56,7 @@ const minerals: (keyof Nutrients)[] = ["calciumMg", "ironMg", "potassiumMg", "ma
 /** Sem acentos nem maiúsculas, para a pesquisa achar "sopa" em "Sópa". */
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-function useRecipesContent() {
+export function useRecipesContent() {
   const locale = useLocale();
   const [content, setContent] = useState<RecipesContent | null>(null);
   const [failed, setFailed] = useState(false);
@@ -84,7 +84,7 @@ function usePrice() {
 }
 
 /** Quantidade: gramas/ml (oz e fl oz nos EUA) ou medida de cozinha com o peso ao lado. */
-function useAmount(content: RecipesContent) {
+export function useAmount(content: RecipesContent) {
   const locale = useLocale();
   return (line: Pick<RecipeIngredientView, "key" | "grams" | "qty">): string => {
     const liquid = Boolean(ingredientDef(line.key).liquid);
@@ -110,11 +110,13 @@ type Props = {
   onOpenShopping: () => void;
   /** Categoria já escolhida ao abrir (ex.: "diabetic", a partir do Módulo 8). */
   initialCategory?: RecipeCategory;
+  /** Receita já aberta (ex.: a partir do Módulo 7). */
+  initialSlug?: string;
   /** Volta ao ecrã de onde veio (quando foi aberto a partir de outro módulo). */
   onClose?: (() => void) | null;
 };
 
-export function Recipes({ onOpenShopping, initialCategory, onClose }: Props) {
+export function Recipes({ onOpenShopping, initialCategory, initialSlug, onClose }: Props) {
   const t = useT();
   const locale = useLocale();
   const { content, failed } = useRecipesContent();
@@ -123,7 +125,7 @@ export function Recipes({ onOpenShopping, initialCategory, onClose }: Props) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<RecipeCategory | null>(initialCategory ?? null);
   const [mark, setMark] = useState<Mark | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(initialSlug ?? null);
   const price = usePrice();
 
   useEffect(() => {

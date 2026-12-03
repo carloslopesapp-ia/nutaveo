@@ -1,0 +1,147 @@
+{
+ "articles": {
+  "cascas-batata-crocantes": {
+   "title": "Crispy potato skins",
+   "scrap": "Potato peelings",
+   "description": "Instead of binning the peelings, turn them into a crunchy snack with salt and pepper. See the comparison with the flesh further down.",
+   "steps": [
+    "Scrub the potatoes well before peeling and use only peelings from firm potatoes.",
+    "Pat the peelings dry with a tea towel and toss them with the oil, salt and pepper.",
+    "Spread them in a single layer on a baking tray and bake or air-fry at {c:200} for 12 to 15 minutes, turning halfway, until golden and crisp.",
+    "Let them cool for a few minutes: they get even crunchier. Serve as a snack."
+   ],
+   "keep": "Best on the day. Keep in an airtight container in a dry place for up to 2 days.",
+   "safety": "Do not use green peelings or parts with sprouts: throw those away. Always wash potatoes before peeling."
+  },
+  "cha-casca-laranja": {
+   "title": "Orange peel tea",
+   "scrap": "Orange peel",
+   "description": "Orange peel scents hot water and makes a mild, citrusy tea with no sugar.",
+   "steps": [
+    "Wash the orange with water and a brush before peeling. If you can, choose organic oranges.",
+    "Peel it into thin strips, leaving out the white pith underneath, which is bitter.",
+    "Bring the water to the boil, turn off the heat, add the peel and cover for 10 minutes.",
+    "Strain and drink hot, or let it cool and serve over ice."
+   ],
+   "keep": "Drink on the day or keep covered in the fridge for up to 2 days.",
+   "safety": "Wash the peel very well before using it, as it can carry pesticide residues and wax. Do not use oranges with mould."
+  },
+  "casca-limao-seca": {
+   "title": "Dried lemon peel",
+   "scrap": "Lemon peels",
+   "description": "Dry the peels of the lemons you have squeezed and keep them to scent teas, rice, soups and cakes.",
+   "steps": [
+    "Wash the lemons with a brush and dry them. If you can, choose organic lemons.",
+    "Peel into thin strips, leaving out the white pith underneath.",
+    "Lay the strips on a tray and dry in the oven at {c:70}, with the door slightly open, for about 2 hours, until brittle.",
+    "Let them cool completely and store in a tightly closed jar."
+   ],
+   "keep": "Up to 1 month in a closed jar, in a cool, dry place.",
+   "safety": "Only store the peel when it is completely dry and brittle: with moisture it goes mouldy. If you see mould or notice an odd smell, throw it away."
+  },
+  "folhas-beterraba-salteadas": {
+   "title": "Sautéed beetroot leaves",
+   "scrap": "Beetroot leaves",
+   "description": "The leaves that come with beetroot are edible and tasty, much like spinach. Sautéed with garlic, they make a quick side dish.",
+   "steps": [
+    "Cut the leaves off the beetroot as soon as you buy it and wash them well in cold water, in two changes of water.",
+    "Cut the stalks into small pieces and the leaves into strips.",
+    "Heat the oil in a frying pan and brown the sliced garlic. Add the stalks and, 2 minutes later, the leaves and the salt.",
+    "Sauté for 3 to 5 minutes, until the leaves wilt, and serve straight away."
+   ],
+   "keep": "Cooked, keep in the fridge for up to 3 days. Raw leaves should be used within 1 to 2 days.",
+   "safety": "Use only fresh, firm leaves with no slimy patches or odd smell, and wash them well to remove soil."
+  },
+  "sopa-folhas-rabanete": {
+   "title": "Radish leaf soup",
+   "scrap": "Radish leaves",
+   "description": "Radish leaves have a slightly peppery flavour and add colour to a simple potato soup.",
+   "steps": [
+    "Wash the leaves very well (soil gets trapped) and remove any yellow or soft parts.",
+    "Peel and chop the potato and onion. Soften the onion in the oil for 3 minutes.",
+    "Add the potato, water and salt and cook for about 15 minutes. Add the leaves and cook for 3 more minutes.",
+    "Blend with a stick blender and serve hot."
+   ],
+   "keep": "In the fridge for up to 3 days, in a closed container. Heat until boiling before eating.",
+   "safety": "Yellow, soft or mouldy leaves are no good: remove them. Cool the soup in under 2 hours before putting it in the fridge."
+  },
+  "sementes-abobora-torradas": {
+   "title": "Toasted pumpkin seeds",
+   "scrap": "Pumpkin seeds",
+   "description": "The seeds you scoop out of a pumpkin make a crunchy snack, with magnesium and iron.",
+   "steps": [
+    "Pull the seeds out of the pulp, rinse them in a sieve and dry them well with a tea towel.",
+    "Toss them with the oil and salt.",
+    "Spread them on a baking tray and toast in the oven at {c:160} for about 20 minutes, stirring halfway, until golden.",
+    "Let them cool completely before storing."
+   ],
+   "keep": "Up to 1 week in a closed jar, in a dry place.",
+   "safety": "Dry the seeds well before storing: moisture makes them go mouldy. If they smell rancid or mouldy, throw them away."
+  },
+  "croutons-pao-duro": {
+   "title": "Croutons from stale bread",
+   "scrap": "Stale bread",
+   "description": "Bread that has gone hard becomes golden croutons for soups and salads, at no extra cost.",
+   "steps": [
+    "Cut the stale bread into small cubes.",
+    "Toss them with the oil, chopped garlic and salt.",
+    "Spread on a baking tray and bake at {c:180} for about 12 minutes, stirring halfway, until golden and crisp.",
+    "Let them cool and keep in a closed container."
+   ],
+   "keep": "Up to 5 days in a closed container, in a dry place.",
+   "safety": "If the bread has mould, throw the whole loaf away: mould can spread inside, even where you cannot see it."
+  },
+  "rabanadas-pao-duro": {
+   "title": "Simple French toast from stale bread",
+   "scrap": "Stale bread",
+   "description": "Slices of stale bread soaked in egg and milk and browned in a frying pan, with no sugar. Lovely with fresh fruit.",
+   "steps": [
+    "Beat the eggs with the milk in a shallow dish.",
+    "Soak the bread slices, turning them, until damp but not falling apart.",
+    "Melt the butter in a non-stick frying pan and brown the slices over a medium heat for 3 to 4 minutes on each side, until the egg is fully cooked inside.",
+    "Serve hot with fresh fruit."
+   ],
+   "keep": "Best straight away. Leftovers keep in the fridge for up to 2 days; reheat until piping hot.",
+   "safety": "The egg must be fully cooked, with no runny parts. Young children, pregnant women and people with weaker immune systems should always eat well-cooked egg."
+  },
+  "bolachas-banana-aveia": {
+   "title": "Banana and oat biscuits",
+   "scrap": "Very ripe bananas",
+   "description": "Just two things: very ripe bananas and oats. A ripe banana is already sweet, so there is no added sugar.",
+   "steps": [
+    "Heat the oven to {c:180}.",
+    "Mash the bananas with a fork until smooth.",
+    "Stir in the oats and leave to stand for 5 minutes.",
+    "Place spoonfuls on a baking tray lined with baking parchment, flatten slightly and bake for 15 minutes, until the edges are golden."
+   ],
+   "keep": "Up to 3 days in a closed container.",
+   "safety": "Use bananas with dark skin only. If the flesh is mouldy, leaking or smells fermented, throw it away."
+  },
+  "molho-tomates-moles": {
+   "title": "Soft tomato sauce",
+   "scrap": "Very ripe tomatoes",
+   "description": "Tomatoes that are too soft for a salad make an excellent sauce: cooking concentrates the flavour.",
+   "steps": [
+    "Cut away any damaged parts and wash the tomatoes. If you like, peel them by blanching for 1 minute in boiling water.",
+    "Soften the chopped onion and garlic in the oil.",
+    "Add the chopped tomatoes and the salt and simmer gently for about 30 minutes, until reduced.",
+    "Blend if you prefer a smooth sauce."
+   ],
+   "keep": "In the fridge for up to 4 days, in a closed jar.",
+   "safety": "Only use tomatoes that are soft but with no mould, no leaking liquid and no sour smell. If in doubt, throw them out."
+  },
+  "bolinhos-arroz-sobras": {
+   "title": "Yesterday's rice cakes",
+   "scrap": "Leftover cooked rice",
+   "description": "Rice left over from dinner becomes golden little cakes with egg and onion.",
+   "steps": [
+    "Use rice that was cooled quickly and kept in the fridge since the meal.",
+    "Mix the rice with the eggs, chopped onion, salt and pepper.",
+    "Heat the oil in a frying pan and drop in spoonfuls of the mixture, flattening them.",
+    "Brown for 3 to 4 minutes on each side, until piping hot inside, and serve."
+   ],
+   "keep": "Eat on the day. Leftovers keep in the fridge for up to 1 day.",
+   "safety": "Cooked rice should go in the fridge within 1 hour and be used the next day at the latest. Left out, it can carry bacteria whose toxins heat does not destroy."
+  }
+ }
+}
