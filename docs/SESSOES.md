@@ -22,5 +22,3 @@ Esforço "high" por padrão; "max" só em problemas difíceis.
 | 15 | Revisão de segurança e RGPD antes do lançamento | Opus 5.5 | max |
 
 Traduções e textos de SEO em qualquer sessão: trocar para Haiku 5.5 com `/model`.
-
-Por fazer com Haiku 5.5 (esforço medium), numa sessão curta: traduzir os textos livres dos 133 aditivos para es-ES, en-GB e en-US (ver `docs/MODULO-11.md`).

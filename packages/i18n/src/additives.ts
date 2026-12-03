@@ -50,9 +50,12 @@ export type AdditiveItem = {
 
 export type AdditivesContent = { version: string; updated: string; items: AdditiveItem[] };
 
-/** Locais com texto livre traduzido. Quando houver es-ES, en-GB, en-US, juntam-se aqui. */
+/** Locais com texto livre traduzido. O pt-BR lê o pt-PT (ver `hasOwnTexts`). */
 const loaders: Partial<Record<Locale, () => Promise<{ default: unknown }>>> = {
   "pt-PT": () => import("./content/additives/pt-PT.json"),
+  "es-ES": () => import("./content/additives/es-ES.json"),
+  "en-GB": () => import("./content/additives/en-GB.json"),
+  "en-US": () => import("./content/additives/en-US.json"),
 };
 const textsOf = (locale: Locale): Locale => (locale in loaders ? locale : "pt-PT");
 

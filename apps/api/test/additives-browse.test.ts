@@ -59,9 +59,28 @@ describe("conteúdo dos aditivos", () => {
     for (const code of Object.keys(hazardsByAdditive)) expect(findAdditive(code)).not.toBeNull();
   });
 
-  it("o português do Brasil lê o texto em pt-PT sem aviso; es e en mostram o aviso", () => {
-    expect(hasOwnTexts("pt-PT") && hasOwnTexts("pt-BR")).toBe(true);
-    expect(hasOwnTexts("es-ES") || hasOwnTexts("en-GB") || hasOwnTexts("en-US")).toBe(false);
+  it("os 5 idiomas têm texto próprio (o pt-BR lê o pt-PT sem aviso)", () => {
+    for (const l of locales) expect(hasOwnTexts(l)).toBe(true);
+  });
+
+  it("es-ES, en-GB e en-US têm os mesmos 133 aditivos, com os campos de segurança iguais ao pt-PT e sem doses", async () => {
+    const neutral = ["code", "functions", "caution", "bannedEU", "groups", "vegan", "vegetarian", "allergens", "eu", "us", "foodTypes"] as const;
+    const text = ["name", "category", "functionText", "foods", "adverse", "origin", "whoShouldAvoid", "allergenText", "veganNote"] as const;
+    const base = await loadAdditives("pt-PT");
+    expect(base.items).toHaveLength(133);
+    for (const l of ["es-ES", "en-GB", "en-US"] as const) {
+      const c = await loadAdditives(l);
+      expect(c.items.map((i) => i.code)).toEqual(base.items.map((i) => i.code));
+      expect(JSON.stringify(c)).not.toMatch(/mg\/kg/i);
+      c.items.forEach((item, n) => {
+        const ref = base.items[n]!;
+        for (const k of neutral) expect(item[k], `${l} ${item.code} ${k}`).toEqual(ref[k]);
+        for (const k of text) {
+          expect(item[k] === null, `${l} ${item.code} ${k} nulo`).toBe(ref[k] === null);
+          if (item[k] !== null) expect(item[k]!.trim().length, `${l} ${item.code} ${k}`).toBeGreaterThan(0);
+        }
+      });
+    }
   });
 });
 
