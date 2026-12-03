@@ -1,0 +1,278 @@
+{
+  "groups": {
+    "meat": {
+      "name": "Carnes",
+      "blurb": "Vaca, porco, borrego, aves e caça: proteína completa, ferro e vitaminas do complexo B."
+    },
+    "cured": {
+      "name": "Charcutaria",
+      "blurb": "Presunto, presunto cozido, bacon, embutidos e salsichas: carne curada ou transformada, quase sempre com mais sal."
+    },
+    "fish": {
+      "name": "Peixes",
+      "blurb": "Peixe magro e gordo: proteína, iodo e, nos gordos, ômega-3."
+    },
+    "seafood": {
+      "name": "Marisco",
+      "blurb": "Crustáceos, moluscos e cefalópodes: proteína magra e minerais como o zinco e o iodo."
+    },
+    "eggs": {
+      "name": "Ovos",
+      "blurb": "Proteína de ótima qualidade, colina e vitaminas A, D e B12."
+    },
+    "dairy": {
+      "name": "Leite e derivados",
+      "blurb": "Leite, iogurte, queijo e manteiga: cálcio, proteína e, conforme o produto, mais ou menos gordura."
+    },
+    "vegetables": {
+      "name": "Hortaliças",
+      "blurb": "Legumes, folhas e raízes: fibra, água, vitaminas e minerais com poucas calorias."
+    },
+    "fruit": {
+      "name": "Fruta",
+      "blurb": "Fibra, vitamina C, potássio e açúcares naturais, ainda dentro da fruta."
+    },
+    "legumes": {
+      "name": "Leguminosas",
+      "blurb": "Feijão, grão, lentilhas e ervilhas: proteína vegetal, fibra e ferro."
+    },
+    "nuts": {
+      "name": "Castanhas e sementes",
+      "blurb": "Gorduras boas, proteína, fibra e minerais, mas muito energéticos."
+    },
+    "cereals": {
+      "name": "Cereais, pão e massas",
+      "blurb": "A base de energia da refeição: carboidratos e, nos integrais, mais fibra."
+    },
+    "fats": {
+      "name": "Gorduras e óleos",
+      "blurb": "Azeite, óleos, margarinas e banha: muita energia em pouca quantidade."
+    },
+    "sweets": {
+      "name": "Doces e açúcares",
+      "blurb": "Bolos, chocolates, biscoitos e açúcar: prazer ocasional, com açúcar e gordura."
+    },
+    "drinks": {
+      "name": "Bebidas",
+      "blurb": "Água, sucos, chás, café, refrigerantes e álcool: o que bebemos também conta."
+    },
+    "sauces": {
+      "name": "Molhos, ervas e especiarias",
+      "blurb": "Dão sabor; os molhos prontos podem trazer muito sal, açúcar e gordura."
+    },
+    "dishes": {
+      "name": "Pratos e sopas",
+      "blurb": "Receitas já feitas: os valores dependem dos ingredientes e do modo de cozinhar."
+    },
+    "other": {
+      "name": "Outros alimentos",
+      "blurb": "Alimentos que não cabem nas outras secções."
+    }
+  },
+  "subjects": {
+    "beef": {
+      "name": "Carne bovina",
+      "about": "Fonte de proteína completa, ferro de fácil absorção, zinco e vitamina B12. Os cortes mais magros (lombo, coxão duro) têm bastante menos gordura que os marmoreados.",
+      "choose": "Prefira cor vermelha viva e cheiro suave; guarde no frio e cozinhe bem a carne moída.",
+      "care": "Quem tem colesterol alto, gota ou doença renal deve falar com o médico ou nutricionista sobre o tipo e a frequência."
+    },
+    "pork": {
+      "name": "Carne de porco",
+      "about": "Boa proteína e vitaminas do complexo B, sobretudo B1. Lombo e perna são cortes magros; barriga e costeletas têm muita gordura.",
+      "choose": "Carne rosada e firme, sem cheiro forte. Cozinhe até ficar bem passada por dentro.",
+      "care": "Quem tem colesterol alto ou pressão alta beneficia de cortes magros; o médico ajuda a decidir."
+    },
+    "lamb": {
+      "name": "Cordeiro e cabrito",
+      "about": "Proteína, ferro, zinco e B12, com sabor intenso. Parte da gordura está à volta da carne e pode retirar-se.",
+      "choose": "Carne rosada, gordura branca e firme. Guarde no frio e consuma em poucos dias.",
+      "care": "Tem gordura saturada: quem controla o colesterol deve pedir orientação."
+    },
+    "chicken": {
+      "name": "Frango",
+      "about": "Proteína magra e versátil, com niacina (B3) e selênio. A pele concentra a maior parte da gordura.",
+      "choose": "Cor rosada, sem cheiro. Cozinhe sempre bem e lave utensílios e tábuas depois de tocar na carne crua.",
+      "care": "Frango cru espalha bactérias (salmonela, campylobacter): lave as mãos e não lave a carne na torneira."
+    },
+    "turkey": {
+      "name": "Peru",
+      "about": "Carne magra, rica em proteína e niacina, com pouca gordura sem a pele.",
+      "choose": "Carne clara e úmida, sem cheiro. Cozinhe até não ter partes rosadas.",
+      "care": "Tal como o frango, exige cuidado com a carne crua e com a cozedura completa."
+    },
+    "duck": {
+      "name": "Pato e ganso",
+      "about": "Carnes saborosas e mais gordas, sobretudo na pele; o peito sem pele é mais magro. Têm ferro e vitaminas B.",
+      "choose": "Pele limpa e carne firme. Retirar a pele reduz muito a gordura do prato.",
+      "care": "Pela gordura, convém pouca frequência a quem controla o colesterol."
+    },
+    "game": {
+      "name": "Caça",
+      "about": "Coelho, javali, perdiz, codorniz e veado: carnes magras, com pouca gordura e muito sabor.",
+      "choose": "Compre a fornecedores controlados e cozinhe bem. Em carne de caça selvagem, pergunte pela origem.",
+      "care": "Gestantes e pessoas com defesas baixas devem evitar carne mal passada."
+    },
+    "offal": {
+      "name": "Miúdos e vísceras",
+      "about": "Fígado, rim, moela, bucho: muito ricos em ferro, vitamina A e B12, mas também em colesterol.",
+      "choose": "Compre fresco, cheiro neutro, e cozinhe bem.",
+      "care": "O fígado tem muita vitamina A: gestantes devem falar com o médico antes de o comer. Quem tem gota ou colesterol alto também."
+    },
+    "cured": {
+      "name": "Presunto, mortadela e bacon",
+      "about": "Carne curada, fumada ou transformada. Dá sabor, mas costuma ter muito sal e conservantes (nitritos).",
+      "choose": "Leia o rótulo: menos sal e menos aditivos é melhor. Guarde no frio depois de aberto.",
+      "care": "A OMS classifica a carne processada como cancerígena para o ser humano com consumo frequente: convém comê-la de vez em quando. Quem tem pressão alta deve ter atenção ao sal."
+    },
+    "sausage": {
+      "name": "Salsichas e linguiças",
+      "about": "Enchidos e salsichas misturam carne, gordura, sal e especiarias. São calóricos e geralmente muito salgados.",
+      "choose": "Compare rótulos: mais carne e menos gordura e sal. Cozinhe bem as salsichas frescas.",
+      "care": "Carne processada: melhor ocasionalmente. Atenção ao sal se tem pressão alta."
+    },
+    "salmon": {
+      "name": "Salmão e truta",
+      "about": "Peixe gordo, rico em ômega-3, proteína, vitamina D e B12.",
+      "choose": "Carne firme, cor viva e cheiro a mar. Para comer cru, use só peixe indicado para isso e congelado como manda a lei.",
+      "care": "Gestantes e pessoas com defesas baixas devem evitar peixe cru ou fumado."
+    },
+    "tuna": {
+      "name": "Atum",
+      "about": "Proteína abundante e pouca gordura (fresco). Tem ômega-3 e selênio. Grandes atuns acumulam mais mercúrio.",
+      "choose": "Carne vermelha-escura, brilhante e sem manchas castanhas. Em conserva, prefira ao natural para menos gordura.",
+      "care": "Mercúrio: crianças pequenas e gestantes devem limitar peixes grandes como o atum. Pergunte ao médico."
+    },
+    "cod": {
+      "name": "Bacalhau",
+      "about": "Peixe magro com muita proteína. O bacalhau seco e salgado concentra sal e tem de ser dessalgado.",
+      "choose": "Seco: cor clara e sem manchas. Dessalgue em água fria, no geladeira, trocando a água.",
+      "care": "Mesmo dessalgado, pode ter sal: atenção se tem pressão alta."
+    },
+    "oily": {
+      "name": "Peixe gordo (sardinha, cavala)",
+      "about": "Sardinha, cavala, carapau e anchova: ricos em ômega-3, vitamina D e cálcio (se comeres as espinhas, em conserva).",
+      "choose": "Olho brilhante, guelras vermelhas, cheiro a mar. Peixe gordo estraga depressa: guarde bem frio.",
+      "care": "Peixe mal conservado pode ter histamina: se pinica na boca ou dá mal-estar, não coma."
+    },
+    "whitefish": {
+      "name": "Peixe magro (dourada, pescada)",
+      "about": "Dourada, robalo, pescada, linguado e outros: proteína de qualidade com pouca gordura e poucas calorias.",
+      "choose": "Olho brilhante, carne firme e cheiro a mar. Consuma no próprio dia ou no seguinte.",
+      "care": "Cuide das espinhas com crianças pequenas."
+    },
+    "shrimp": {
+      "name": "Camarão, lagosta e caranguejo",
+      "about": "Crustáceos: muita proteína, pouca gordura, iodo e zinco. Têm colesterol, mas pouca gordura saturada.",
+      "choose": "Cheiro a mar e carapaça firme. Cozinhe bem e coma no próprio dia.",
+      "care": "É um alergénio frequente. Quem tem alergia a marisco deve evitá-lo totalmente."
+    },
+    "shellfish": {
+      "name": "Moluscos (mexilhão, vôngole, ostra)",
+      "about": "Bivalves: proteína, ferro, zinco, B12 e iodo, com pouca gordura.",
+      "choose": "Compre vivos e com a concha fechada; deita fora os que não abrem depois de cozinhados.",
+      "care": "Cuidado com origem e frescura: podem causar intoxicações. Gestantes e imunodeprimidos devem evitá-los crus."
+    },
+    "squid": {
+      "name": "Lula e polvo",
+      "about": "Cefalópodes com proteína magra, ferro, cobre e selênio. Pouca gordura se não forem fritos.",
+      "choose": "Pele brilhante e firme, cheiro a mar. O polvo congelado fica mais tenro.",
+      "care": "Alergénio comum (molusco). Fritos ganham muita gordura."
+    },
+    "eggs": {
+      "name": "Ovos",
+      "about": "Proteína de elevada qualidade, colina, vitamina D e B12. A gema concentra vitaminas e a gordura.",
+      "choose": "Casca limpa e sem fissuras. Guarde no frio e cozinhe bem.",
+      "care": "Alergénio frequente. Ovo cru ou mal cozinhado pode ter salmonela: gestantes e crianças pequenas devem evitá-lo."
+    },
+    "milk": {
+      "name": "Leite e nata",
+      "about": "Cálcio, proteína, iodo e vitaminas B2 e B12. O leite magro tem pouca gordura; a nata é sobretudo gordura.",
+      "choose": "Confirme validade e guarde no frio; depois de aberto, consuma em poucos dias.",
+      "care": "Quem tem intolerância à lactose ou alergia às proteínas do leite precisa de alternativas: fala com o médico."
+    },
+    "cheese": {
+      "name": "Queijo",
+      "about": "Concentra cálcio e proteína do leite. Quanto mais curado, mais sal e gordura costuma ter.",
+      "choose": "Leia o rótulo: queijos frescos têm menos sal. Guarde tapado no frio.",
+      "care": "Gestantes devem evitar queijos de pasta mole e de leite cru (listeria). Atenção ao sal se tem pressão alta."
+    },
+    "yoghurt": {
+      "name": "Iogurte",
+      "about": "Proteína, cálcio e, em alguns, fermentos vivos. Os naturais não têm açúcar adicionado; os de sabores podem ter bastante.",
+      "choose": "Escolha natural e junte fruta. Verifique o açúcar no rótulo.",
+      "care": "Quem é intolerante à lactose pode tolerar melhor o iogurte, mas depende da pessoa."
+    },
+    "butter": {
+      "name": "Manteiga",
+      "about": "Gordura do leite, rica em gordura saturada e em vitamina A. Use-se em pouca quantidade para dar sabor.",
+      "choose": "Guarde no frio, bem tapada. Cheiro a ranço indica que estragou.",
+      "care": "Quem controla o colesterol deve falar com o médico sobre gorduras de cozinhe."
+    },
+    "vegetables": {
+      "name": "Hortaliças",
+      "about": "Folhas, raízes, brássicas e frutos hortaliças (tomate, pimento): fibra, água, potássio e vitaminas, com poucas calorias.",
+      "choose": "Cores vivas, firmes e sem manchas. Variar as cores traz mais variedade de nutrientes. Lave antes de comer.",
+      "care": "Quem toma anticoagulantes deve manter constante a quantidade de verduras ricas em vitamina K e falar com o médico."
+    },
+    "fruit": {
+      "name": "Fruta",
+      "about": "Fibra, vitamina C, potássio e açúcares naturais. Inteira sacia mais do que em suco.",
+      "choose": "Da estação é mais saborosa e costuma ser mais barata. Lave bem, mesmo se vais descascar.",
+      "care": "Quem tem diabetes deve perguntar ao médico ou nutricionista como incluir a fruta na refeição."
+    },
+    "legumes": {
+      "name": "Leguminosas",
+      "about": "Feijão, grão, lentilhas, ervilhas e soja: proteína vegetal, fibra e ferro com pouca gordura.",
+      "choose": "Secas: guarde em frasco fechado; deixe de molho e cozinhe bem. Em lata, enxágue.",
+      "care": "Cozinhe bem (feijão cru é tóxico). Pode causar gases: aumente aos poucos."
+    },
+    "nuts": {
+      "name": "Castanhas e sementes",
+      "about": "Amêndoas, nozes, avelãs, caju, sementes: gorduras insaturadas, proteína, fibra e minerais. Muito energéticos.",
+      "choose": "Ao natural, sem sal nem açúcar. Guarde em local fresco e seco para não ganharem ranço.",
+      "care": "Alergénio frequente. Atenção com crianças pequenas (risco de engasgamento)."
+    },
+    "cereals": {
+      "name": "Cereais, pão e massas",
+      "about": "Arroz, pão, massa, aveia, milho: carboidratos e energia. Os integrais têm mais fibra, vitaminas e minerais.",
+      "choose": "Procure 'integral' como primeiro ingrediente e compare o sal do pão.",
+      "care": "O glúten está em trigo, centeio e cevada: quem tem doença celíaca deve evitá-lo. Diabéticos: o médico ajuda a ajustar as porções."
+    },
+    "fats": {
+      "name": "Gorduras e óleos",
+      "about": "Azeite, óleos, margarinas, banha: muita energia. O azeite e os óleos vegetais têm gordura insaturada; banha e manteiga têm mais saturada.",
+      "choose": "Guarde ao abrigo da luz e do calor. Use pouca quantidade.",
+      "care": "Óleo muito aquecido ou reutilizado forma compostos indesejáveis: não o reutilizes muitas vezes."
+    },
+    "sweets": {
+      "name": "Doces e açúcares",
+      "about": "Bolos, chocolates, biscoitos, geleias e açúcar: muita energia, açúcar e, muitas vezes, gordura, e pouca fibra.",
+      "choose": "Leia o rótulo: açúcar nos primeiros ingredientes significa muito açúcar.",
+      "care": "Quem tem diabetes deve falar com o médico sobre açúcar. Cuide dos dentes depois de comer."
+    },
+    "drinks": {
+      "name": "Bebidas",
+      "about": "Água, sucos, leites vegetais, chá, café, refrigerantes e álcool. As bebidas açucaradas dão energia sem saciar.",
+      "choose": "A água é a melhor escolha de todos os dias. Verifique o açúcar nos sucos e refrigerantes.",
+      "care": "O álcool não tem nível seguro para gestantes; crianças não devem beber café nem bebidas energéticas."
+    },
+    "sauces": {
+      "name": "Molhos, ervas e especiarias",
+      "about": "Ervas e especiarias dão sabor sem muito sal. Molhos prontos, ketchup e maionese podem trazer muito sal, açúcar e gordura.",
+      "choose": "Tempere com ervas, alho e limão em vez de sal a mais. Leia o rótulo dos molhos.",
+      "care": "Quem tem pressão alta deve cuidar do sal dos molhos e do sal à mesa."
+    },
+    "dishes": {
+      "name": "Pratos e sopas",
+      "about": "Receitas cozinhadas: os nutrientes variam muito com os ingredientes, a gordura e o sal usados.",
+      "choose": "Quando possível, cozinhe em casa e controle o sal e a gordura.",
+      "care": "Pratos prontos industriais costumam ter muito sal e aditivos: leia o rótulo."
+    },
+    "other": {
+      "name": "Outros alimentos",
+      "about": "Alimentos que não encaixam nas restantes secções. Veja os nutrientes para perceber o que cada um traz.",
+      "choose": "Leia os nutrientes e, se for embalado, o rótulo.",
+      "care": "Em caso de dúvida de saúde, fala com o médico ou nutricionista."
+    }
+  }
+}

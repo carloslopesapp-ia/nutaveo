@@ -17,6 +17,7 @@ import type { PlateVision } from "./vision/types";
 import type { PhotoStore } from "./storage/photos";
 import { plates } from "./routes/plates";
 import { products } from "./routes/products";
+import { foods, foodFavorites } from "./routes/foods";
 import { interests, shopping, supermarkets } from "./routes/lists";
 import type { ProductVision } from "./vision/products";
 import type { ProductCatalog } from "./catalog/openfoodfacts";
@@ -77,9 +78,11 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
   app.route("/me/supermarkets", supermarkets);
   app.route("/me/interests", interests);
   app.route("/me/shopping", shopping);
+  app.route("/me/foods/favorites", foodFavorites);
   app.route("/me", me);
   app.route("/payments", webhooks);
   app.route("/market", market);
+  app.route("/foods", foods);
 
   app.notFound((c) => c.json({ error: "not_found" }, 404));
   app.onError((err, c) => {
