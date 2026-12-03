@@ -389,3 +389,26 @@ export const shoppingItem = pgTable(
   },
   (t) => [index("shopping_item_user_idx").on(t.userId)],
 );
+
+// ---------- Módulo 5: receitas ----------
+
+/**
+ * O que cada pessoa marcou numa receita: favorita, gostei, quero experimentar.
+ * As receitas em si vivem no código (packages/domain/src/recipes.ts); aqui só ficam as marcas.
+ * Linha apagada quando as três marcas ficam a falso.
+ */
+export const recipeState = pgTable(
+  "recipe_state",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    favorite: boolean("favorite").notNull().default(false),
+    liked: boolean("liked").notNull().default(false),
+    toTry: boolean("to_try").notNull().default(false),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("recipe_state_user_slug_uq").on(t.userId, t.slug)],
+);

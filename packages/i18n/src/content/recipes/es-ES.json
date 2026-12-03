@@ -1,0 +1,279 @@
+{
+ "units": {
+  "un": {
+   "one": "ud.",
+   "other": "uds."
+  },
+  "tbsp": {
+   "one": "cucharada",
+   "other": "cucharadas"
+  },
+  "tsp": {
+   "one": "cucharadita",
+   "other": "cucharaditas"
+  },
+  "clove": {
+   "one": "diente",
+   "other": "dientes"
+  },
+  "slice": {
+   "one": "rodaja",
+   "other": "rodajas"
+  },
+  "handful": {
+   "one": "puñado",
+   "other": "puñados"
+  }
+ },
+ "ingredients": {
+  "water": "Agua",
+  "salt": "Sal",
+  "olive_oil": "Aceite de oliva",
+  "onion": "Cebolla",
+  "garlic": "Ajo",
+  "potato": "Patata",
+  "kale": "Col rizada",
+  "chorizo": "Chorizo",
+  "tomato": "Tomate",
+  "canned_tomato": "Tomate triturado en conserva",
+  "cucumber": "Pepino",
+  "pepper": "Pimiento",
+  "vinegar": "Vinagre",
+  "rice": "Arroz",
+  "black_beans": "Frijoles negros cocidos",
+  "white_beans": "Alubias blancas cocidas",
+  "chickpeas": "Garbanzos cocidos",
+  "beef_mince": "Carne de ternera picada",
+  "carrot": "Zanahoria",
+  "celery": "Apio",
+  "peas": "Guisantes congelados",
+  "milk": "Leche",
+  "butter": "Mantequilla",
+  "yoghurt": "Yogur natural",
+  "eggs": "Huevos",
+  "chicken_breast": "Pechuga de pollo",
+  "salmon": "Salmón",
+  "tuna": "Atún en conserva al natural",
+  "pasta": "Pasta seca",
+  "oats": "Copos de avena",
+  "tahini": "Tahini (pasta de sésamo)",
+  "spinach": "Espinacas",
+  "broccoli": "Brócoli",
+  "courgette": "Calabacín",
+  "pumpkin": "Calabaza",
+  "sweet_potato": "Boniato",
+  "banana": "Plátano",
+  "apple": "Manzana",
+  "strawberries": "Fresas",
+  "blueberries": "Arándanos",
+  "lemon_juice": "Zumo de limón",
+  "lemon": "Limón",
+  "ginger": "Jengibre",
+  "mint": "Menta",
+  "tea": "Té verde (preparado)"
+ },
+ "recipes": {
+  "caldo-verde": {
+   "title": "Caldo verde",
+   "description": "La sopa portuguesa más famosa: patata cremosa, col en tiras finas y una rodaja de chorizo.",
+   "steps": [
+    "Pela la patata y córtala en trozos. Pela la cebolla y el ajo y pícalos.",
+    "En una olla, calienta la mitad del aceite y sofríe la cebolla y el ajo hasta que estén blandos. Añade la patata, el agua y la sal y cuece unos 20 minutos.",
+    "Tritura todo con la batidora de mano hasta obtener una crema.",
+    "Corta la col en tiras muy finas, añádela al caldo y cuece 5 minutos más.",
+    "Sirve con el chorizo en rodajas y un hilo del aceite que ha sobrado."
+   ]
+  },
+  "gazpacho": {
+   "title": "Gazpacho",
+   "description": "Sopa fría de tomate, perfecta para los días de calor. No necesita cocción.",
+   "steps": [
+    "Lava las verduras. Corta el tomate, el pepino, el pimiento y el ajo en trozos.",
+    "Pon todo en la batidora con el aceite, el vinagre y la sal.",
+    "Tritura hasta que quede fino, prueba y rectifica de sal.",
+    "Enfría en la nevera al menos 1 hora y sirve frío."
+   ]
+  },
+  "arroz-feijao": {
+   "title": "Arroz con frijoles negros",
+   "description": "La base de muchas comidas en Brasil: arroz suelto y frijoles cocidos con ajo y cebolla.",
+   "steps": [
+    "Pica la cebolla y el ajo.",
+    "En una olla, calienta la mitad del aceite y sofríe la mitad de la cebolla y del ajo. Añade el arroz, remueve 1 minuto, agrega el agua y una pizca de sal. Tapa y cuece a fuego lento unos 15 minutos, hasta que se seque el agua.",
+    "En otra olla, sofríe el resto de la cebolla y el ajo con el aceite que queda. Añade los frijoles ya cocidos y un poco de su caldo y deja reducir 10 minutos.",
+    "Sirve el arroz y los frijoles juntos."
+   ]
+  },
+  "shepherds-pie": {
+   "title": "Shepherd's pie",
+   "description": "Un clásico británico: carne picada con verduras, cubierta de puré de patata y gratinada.",
+   "steps": [
+    "Pela la patata, córtala y cuécela en agua con sal unos 20 minutos, hasta que esté blanda. Escurre y haz un puré con la leche y la mantequilla.",
+    "Mientras tanto, sofríe en el aceite la cebolla y la zanahoria picadas. Añade la carne y remueve hasta que pierda el color rosado.",
+    "Incorpora el tomate y los guisantes y deja reducir 10 minutos.",
+    "Precalienta el horno a {c:200}. Pasa el relleno a una fuente, cubre con el puré y marca la superficie con un tenedor.",
+    "Hornea unos 20 minutos, hasta que esté dorado."
+   ]
+  },
+  "chicken-noodle-soup": {
+   "title": "Sopa de pollo con pasta",
+   "description": "Sopa reconfortante estadounidense: caldo claro, pollo desmenuzado, verduras y pasta.",
+   "steps": [
+    "Pica la cebolla, el apio y la zanahoria y sofríelos en el aceite, en una olla, durante 5 minutos.",
+    "Añade la pechuga de pollo, el agua y la sal. Cuece a fuego lento 20 minutos, hasta que el pollo esté totalmente hecho, sin partes rosadas.",
+    "Saca el pollo, desmenúzalo y devuélvelo a la olla.",
+    "Añade la pasta y cuécela el tiempo indicado en el envase. Sirve caliente."
+   ]
+  },
+  "omelete-espinafres": {
+   "title": "Tortilla de espinacas",
+   "description": "Rápida, ligera y con mucha proteína. Buena para el desayuno o una cena sencilla.",
+   "steps": [
+    "Pica la cebolla. Bate los huevos con la sal.",
+    "Calienta el aceite en una sartén y sofríe la cebolla 2 minutos.",
+    "Añade las espinacas y remueve hasta que se reduzcan.",
+    "Vierte los huevos batidos, deja cuajar a fuego medio, dobla por la mitad y sirve."
+   ]
+  },
+  "grao-espinafres": {
+   "title": "Garbanzos con espinacas",
+   "description": "Plato tradicional, sencillo y económico: garbanzos, espinacas y tomate.",
+   "steps": [
+    "Pica la cebolla y el ajo y sofríe en el aceite hasta que estén blandos.",
+    "Añade el tomate y deja reducir 5 minutos.",
+    "Incorpora los garbanzos escurridos y las espinacas y sazona con sal.",
+    "Cuece 10 minutos a fuego lento, hasta que las espinacas se reduzcan y la salsa espese."
+   ]
+  },
+  "hummus": {
+   "title": "Hummus",
+   "description": "Crema de garbanzos para untar, mojar verduras o acompañar platos.",
+   "steps": [
+    "Escurre los garbanzos.",
+    "Pon todos los ingredientes en un procesador de alimentos o en el vaso de la batidora.",
+    "Tritura hasta obtener una crema, añadiendo un poco más de agua si queda muy espeso.",
+    "Prueba, rectifica de sal y sirve con un hilo de aceite."
+   ]
+  },
+  "sopa-abobora": {
+   "title": "Crema de calabaza",
+   "description": "Crema suave, con pocos ingredientes y mucho color.",
+   "steps": [
+    "Pela la calabaza, la zanahoria, la cebolla y la patata y corta todo en trozos.",
+    "Sofríe la cebolla en el aceite 3 minutos.",
+    "Añade el resto de las verduras, el agua y la sal y cuece unos 25 minutos.",
+    "Tritura hasta obtener una crema."
+   ]
+  },
+  "salada-atum-feijao": {
+   "title": "Ensalada de atún y alubias blancas",
+   "description": "Ensalada completa que se hace en 10 minutos, sin fuego.",
+   "steps": [
+    "Escurre el atún y las alubias.",
+    "Corta el tomate en dados y la cebolla en medias lunas finas.",
+    "Mezcla todo en un bol con el aceite, el zumo de limón y la sal.",
+    "Deja reposar unos minutos antes de servir."
+   ]
+  },
+  "panquecas-banana-aveia": {
+   "title": "Tortitas de plátano y avena",
+   "description": "Sin harina ni azúcar añadido: la dulzura viene del plátano.",
+   "steps": [
+    "Machaca los plátanos en un plato hondo.",
+    "Añade los huevos y la avena y mezcla bien.",
+    "Unta ligeramente una sartén antiadherente con aceite.",
+    "Pon pequeñas porciones de masa y cocina 2 o 3 minutos por cada lado.",
+    "Sirve templadas, con fruta fresca."
+   ]
+  },
+  "sumo-verde": {
+   "title": "Zumo verde de pepino y manzana",
+   "description": "Zumo fresco y ligero. Es mejor tomarlo justo después de prepararlo.",
+   "steps": [
+    "Lava bien todos los ingredientes. Corta el pepino, la manzana y el apio en trozos y pela el jengibre.",
+    "Tritura todo en la batidora con el agua y el zumo de limón.",
+    "Si prefieres, cuélalo. Sirve con hielo."
+   ]
+  },
+  "batido-frutos-vermelhos": {
+   "title": "Batido de frutos rojos",
+   "description": "Cremoso, colorido y sin azúcar añadido.",
+   "steps": [
+    "Lava las fresas y quítales el rabillo.",
+    "Pon todos los ingredientes en la batidora.",
+    "Bate hasta que quede suave y sirve enseguida."
+   ]
+  },
+  "cha-gengibre-limao": {
+   "title": "Té de jengibre y limón",
+   "description": "Bebida caliente y aromática, sin azúcar.",
+   "steps": [
+    "Pela el jengibre y córtalo en rodajas finas.",
+    "Hierve el agua, añade el jengibre y deja en infusión, tapado, durante 10 minutos.",
+    "Cuela, añade el zumo de limón y sirve caliente."
+   ]
+  },
+  "cha-gelado-hortela": {
+   "title": "Té helado de menta y limón",
+   "description": "Refrescante y sin azúcar, para preparar en cantidad y guardar en la nevera.",
+   "steps": [
+    "Prepara 500 ml de té verde con una bolsita y deja enfriar un poco.",
+    "Añade la menta y deja en infusión hasta que se enfríe por completo.",
+    "Cuela, añade el resto del agua fría y el zumo de limón.",
+    "Enfría en la nevera al menos 2 horas y sirve con hielo."
+   ]
+  },
+  "salmao-legumes": {
+   "title": "Salmón con verduras al horno",
+   "description": "Comida completa en una sola bandeja, con grasas buenas y mucha fibra.",
+   "steps": [
+    "Precalienta el horno a {c:200}.",
+    "Corta el brócoli en ramilletes y el calabacín en medias lunas. Extiéndelos en la bandeja con la mitad del aceite, el ajo picado y la sal.",
+    "Coloca el salmón encima, rociado con el resto del aceite y el zumo de limón.",
+    "Hornea de 15 a 20 minutos, hasta que el salmón esté bien hecho y se deshaga en lascas."
+   ]
+  },
+  "molho-tomate": {
+   "title": "Salsa de tomate casera",
+   "description": "Base para pasta, arroz y pizzas, sin azúcar ni conservantes añadidos.",
+   "steps": [
+    "Pica la cebolla y el ajo.",
+    "Sofríe en el aceite a fuego lento hasta que estén translúcidos.",
+    "Añade el tomate y la sal.",
+    "Cuece 25 minutos a fuego lento, removiendo de vez en cuando.",
+    "Tritura si prefieres una salsa fina."
+   ]
+  },
+  "batata-doce-air-fryer": {
+   "title": "Boniato en la freidora de aire",
+   "description": "Gajos dorados por fuera y tiernos por dentro, con poco aceite.",
+   "steps": [
+    "Lava el boniato y córtalo en gajos.",
+    "Mézclalo con el aceite y la sal.",
+    "Precalienta la freidora de aire a {c:200}.",
+    "Cocina los gajos de 18 a 20 minutos, agitando la cesta a mitad de cocción."
+   ]
+  },
+  "frango-air-fryer": {
+   "title": "Pollo con brócoli en la freidora de aire",
+   "description": "Pechuga de pollo jugosa y brócoli crujiente, listos en 20 minutos.",
+   "steps": [
+    "Corta el pollo en tiras. Mézclalo con el aceite, el zumo de limón, el ajo picado y la sal.",
+    "Precalienta la freidora de aire a {c:190}.",
+    "Cocina el pollo durante 10 minutos.",
+    "Añade el brócoli y cocina de 8 a 10 minutos más. El pollo debe quedar bien hecho, sin partes rosadas ({c:75} en el centro).",
+    "Lávate las manos, la tabla y el cuchillo después de tocar el pollo crudo."
+   ]
+  },
+  "agua-pepino-hortela": {
+   "title": "Agua aromatizada de pepino y menta",
+   "description": "Para beber más agua, con sabor y sin azúcar.",
+   "steps": [
+    "Lava el pepino y córtalo en rodajas finas.",
+    "Pon el pepino, la menta y el limón en una jarra.",
+    "Añade el agua, tapa y deja en la nevera al menos 2 horas.",
+    "Sirve con hielo. Consúmela el mismo día o al día siguiente."
+   ]
+  }
+ }
+}

@@ -43,6 +43,13 @@
       "when": 1796275061769,
       "tag": "0005_modulo6_dicionario",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796281832193,
+      "tag": "0006_modulo5_receitas",
+      "breakpoints": true
     }
   ]
 }
