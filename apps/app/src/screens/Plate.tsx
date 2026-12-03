@@ -17,6 +17,7 @@ import {
 import { Camera, CircleCheck, ImageUp, Info, Pencil, Trash2, TriangleAlert } from "lucide-react";
 import { ApiError, api, apiImage, apiUpload } from "../api";
 import { useLocale, useT } from "../i18n";
+import { PlateHazards } from "../hazards/RelatedHazards";
 import { shrink } from "../photo";
 
 function errorKey(e: unknown): MessageKey {
@@ -312,6 +313,7 @@ function PlateResult({ reading, localPhoto, onChange, onDeleted, onAnother }: Re
         </>
       )}
       {!reading.usedHealthData && <p className="small">{t("plate.healthHint")}</p>}
+      <PlateHazards foods={reading.foods} />
 
       <h3>{t("plate.totals")}</h3>
       <dl className="nutrients">

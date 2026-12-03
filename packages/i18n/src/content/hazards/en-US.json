@@ -1,0 +1,574 @@
+{
+  "hazards": [
+    {
+      "slug": "bolores", "category": "biological", "icon": "Sprout", "risk": 4, "evidence": 5,
+      "name": "Mold (fungi)",
+      "summary": "Fungi that grow on food. Some produce very dangerous toxins called mycotoxins.",
+      "keywords": ["bread", "nuts", "peanuts", "peanut butter", "fruit", "jam", "cheese", "cereal", "grains", "mold", "mould"],
+      "whatIs": "Molds are microscopic fungi that grow on food, especially in damp, warm places. Not all of them are dangerous (some are used to make cheeses such as Roquefort), but many produce toxins called mycotoxins, which are a serious health risk.",
+      "whereFound": ["Bread and bakery products", "Nuts (walnuts, almonds, hazelnuts)", "Peanuts and peanut butter", "Fruit (especially soft or bruised)", "Jams and sweet spreads", "Fresh and aged cheeses", "Stored cereals and grains", "Fruit juices"],
+      "blocks": [
+        {
+          "kind": "table", "title": "Can I keep the rest?",
+          "rows": [
+            { "label": "Hard cheese (e.g. Parmesan)", "status": "safe", "note": "Cut off at least 1 inch (2.5 cm) around the mold." },
+            { "label": "Fresh or soft cheese", "status": "unsafe", "note": "Throw it away: mold spreads through it easily." },
+            { "label": "Bread", "status": "unsafe", "note": "Mold spreads through the porous crumb." },
+            { "label": "Soft fruit (strawberry, peach)", "status": "unsafe", "note": "Throw it away: mold spreads quickly." },
+            { "label": "Hard fruit (apple)", "status": "partial", "note": "Cut away generously around the affected area." },
+            { "label": "Jam", "status": "unsafe", "note": "Throw it away: mycotoxins can be in the liquid." },
+            { "label": "Cured meats", "status": "safe", "note": "Mold on the surface is normal for some dry-cured meats: wipe it off." }
+          ]
+        }
+      ],
+      "risks": "The main risk is mycotoxins, substances made by some molds. Aflatoxins are powerful liver carcinogens. Repeated exposure can cause liver and kidney problems, weaken the immune system and raise the risk of cancer. Some mycotoxins withstand heat: cooking does not destroy them.",
+      "vulnerable": ["Children (developing liver)", "People with liver disease", "People with weakened immune systems", "Pregnant women"],
+      "prevention": ["The golden rule: if in doubt, throw it out. It is not always safe to cut off just the moldy part."],
+      "evidenceNote": "Mycotoxins are among the most studied food contaminants. Food safety authorities such as the FDA and EFSA set strict maximum limits.",
+      "myths": [
+        { "text": "If I scrape the mold off bread, the rest is safe.", "verdict": "false", "explanation": "Mold on bread spreads through the pores of the crumb even where you can't see it. Moldy bread should be thrown away whole." },
+        { "text": "The white mold on aged cheeses is dangerous.", "verdict": "false", "explanation": "On aged cheeses (brie, camembert), the white rind mold is part of how they are made and is safe. The problem is mold that wasn't put there on purpose." }
+      ],
+      "faqs": [
+        { "q": "Can I eat hard cheese with mold if I cut off the affected part?", "a": "Yes, for very hard cheeses (Parmesan, Manchego): cut at least 1 inch (2.5 cm) around and below the visible area. For soft or fresh cheeses, no." },
+        { "q": "Is the green mold on citrus fruit dangerous?", "a": "Blue-green mold on citrus fruit can produce mycotoxins. Avoid the peel; the flesh inside can be used if the fruit isn't soft." }
+      ]
+    },
+    {
+      "slug": "salmonela", "category": "biological", "icon": "Bug", "risk": 5, "evidence": 5,
+      "name": "Salmonella",
+      "summary": "A bacterium behind one of the most common types of food poisoning. It is found mainly in eggs, chicken and undercooked meat.",
+      "keywords": ["egg", "eggs", "chicken", "meat", "mayonnaise", "raw milk", "salmonella"],
+      "whatIs": "Salmonella is a bacterium that causes salmonellosis, one of the most common kinds of food poisoning worldwide. Symptoms appear 6 to 72 hours after eating: diarrhea, fever, vomiting and stomach pain, usually lasting 4 to 7 days.",
+      "whereFound": ["Raw or undercooked eggs", "Raw or undercooked chicken and other poultry", "Undercooked meat", "Homemade mayonnaise and sauces made with raw egg", "Raw, unpasteurized milk", "Contaminated fruit and vegetables"],
+      "risks": "In healthy people the illness usually clears up by itself, but it can be serious in more vulnerable groups. It can cause an infection that spreads through the body and, in babies and older adults, severe dehydration.",
+      "vulnerable": ["Babies and young children", "Pregnant women", "Older adults", "People with weakened immune systems"],
+      "prevention": ["Cook poultry and eggs thoroughly (165°F (74°C) or higher inside)", "Wash your hands before and after handling raw food", "Use separate cutting boards for meat and vegetables", "Refrigerate food quickly (within 2 hours at room temperature)", "Avoid homemade mayonnaise in risk groups"],
+      "evidenceNote": "Salmonella is one of the most studied bacteria in food safety. The public health data are solid.",
+      "myths": [
+        { "text": "If the egg shell isn't cracked, it can't have Salmonella.", "verdict": "false", "explanation": "Salmonella can contaminate the inside of an egg while it is still in the hen, before the shell forms." },
+        { "text": "Sniffing chicken is enough to know it's safe.", "verdict": "false", "explanation": "Chicken contaminated with Campylobacter or Salmonella can smell perfectly normal." }
+      ],
+      "faqs": [
+        { "q": "Can I eat fried eggs with a runny yolk?", "a": "For vulnerable groups (pregnant women, older adults, babies, people with weakened immune systems), eggs with a fully cooked yolk and white (160°F (71°C) or higher) are recommended." },
+        { "q": "How long does Salmonella survive in food?", "a": "Salmonella can double every 20 minutes at room temperature and survive for days in moist foods." }
+      ]
+    },
+    {
+      "slug": "listeria", "category": "biological", "icon": "Bug", "risk": 5, "evidence": 5,
+      "name": "Listeria",
+      "summary": "A bacterium that is especially dangerous for pregnant women, older adults and people with weakened immune systems. It can grow at refrigerator temperature.",
+      "keywords": ["raw milk cheese", "deli meat", "cold cuts", "lunch meat", "hot dogs", "smoked salmon", "ready-to-eat food", "pregnant", "listeria", "pate", "ham"],
+      "whatIs": "Listeria monocytogenes is a particularly dangerous bacterium because it grows even at refrigerator temperatures (32 to 40°F, 0 to 4°C). Listeriosis is rare in healthy people but can be serious or fatal in vulnerable groups. It can take up to 70 days for symptoms to appear.",
+      "whereFound": ["Raw milk cheeses (brie, camembert, fresh goat cheese)", "Deli meats and charcuterie (pates, sliced ham, hot dogs)", "Smoked salmon and other smoked fish", "Refrigerated ready-to-eat food", "Unpasteurized milk", "Raw sprouts"],
+      "risks": "In pregnancy: it can cause miscarriage, stillbirth or serious infection in the newborn. In older adults and people with weakened immune systems: meningitis and blood infection, with a death rate of 20 to 30%.",
+      "vulnerable": ["Pregnant women (around 10 times higher risk)", "Newborns", "People over 65", "People with weakened immune systems"],
+      "prevention": ["For risk groups: avoid raw milk cheeses and soft cheeses", "Avoid deli meats and charcuterie that haven't been heated", "Heat ready-to-eat food until steaming hot (165°F (74°C) or higher)", "Clean the refrigerator regularly"],
+      "evidenceNote": "Listeria in pregnancy is very well documented and the advice is widely agreed.",
+      "myths": [
+        { "text": "The cold in the refrigerator kills Listeria.", "verdict": "false", "explanation": "Listeria monocytogenes can grow (more slowly) at refrigerator temperatures, including 40°F (4°C)." }
+      ],
+      "faqs": [
+        { "q": "Can pregnant women eat cheese?", "a": "Considered safe: hard cheeses (cheddar, gruyere, Parmesan) and processed cheeses. To avoid: soft cheeses with a rind (brie, camembert), raw milk cheeses and blue cheeses." }
+      ]
+    },
+    {
+      "slug": "campylobacter", "category": "biological", "icon": "Bug", "risk": 4, "evidence": 5,
+      "name": "Campylobacter",
+      "summary": "One of the most frequent causes of bacterial gastroenteritis, yet little known. It is linked mainly to raw chicken.",
+      "keywords": ["chicken", "raw milk", "contaminated water", "campylobacter"],
+      "whatIs": "Campylobacter is one of the most common bacterial causes of diarrheal illness, often on a par with Salmonella. Even so, the public knows little about it. A small number of bacteria (fewer than 500) is enough to cause infection.",
+      "whereFound": ["Raw and undercooked chicken (most raw chicken is contaminated)", "Unpasteurized milk", "Untreated, contaminated water", "Raw beef and pork"],
+      "risks": "It causes diarrhea (often bloody), severe stomach pain, fever and nausea. In rare cases it can cause Guillain-Barré syndrome, a serious neurological illness.",
+      "vulnerable": ["Young children", "Older adults", "People with weakened immune systems"],
+      "prevention": ["Don't wash raw chicken (the water spreads the bacteria around the kitchen)", "Cook chicken thoroughly (165°F (74°C) or higher inside)", "Wash your hands after touching raw chicken", "Use separate cutting boards for chicken and other food", "Don't drink unpasteurized milk"],
+      "evidenceNote": "Campylobacter is closely monitored by public health agencies such as the CDC and EFSA. The link with raw chicken is scientifically very well established.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "ecoli", "category": "biological", "icon": "Bug", "risk": 5, "evidence": 5,
+      "name": "E. coli (dangerous strains)",
+      "summary": "Certain strains of E. coli produce dangerous toxins that can cause kidney failure, especially in children.",
+      "keywords": ["ground beef", "hamburger", "burger", "raw milk", "contaminated vegetables", "e. coli", "romaine", "lettuce"],
+      "whatIs": "Escherichia coli (E. coli) has strains, especially E. coli O157:H7 (STEC), that produce very dangerous Shiga toxins. A very small dose (fewer than 100 bacteria) can be enough to cause infection.",
+      "whereFound": ["Undercooked ground beef (hamburgers)", "Raw milk and its products", "Raw vegetables (lettuce, spinach, broccoli)", "Unpasteurized fruit juices", "Contaminated water", "Contact with farm animals"],
+      "risks": "In 5 to 10% of cases, especially in children, it can develop into hemolytic uremic syndrome (HUS): acute kidney failure that can be life-threatening.",
+      "vulnerable": ["Children under 5 (higher risk of HUS)", "Older adults", "People with weakened immune systems"],
+      "prevention": ["Cook hamburgers thoroughly (160°F (71°C) or higher, no pink inside)", "Don't drink raw milk", "Wash all raw vegetables well", "Wash your hands after touching animals"],
+      "evidenceNote": "The link between STEC E. coli and HUS in children is very well documented.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "staphylococcus", "category": "biological", "icon": "Bug", "risk": 4, "evidence": 5,
+      "name": "Staphylococcus aureus",
+      "summary": "A bacterium that makes heat-resistant toxins. Reheating food does not remove toxins that have already formed.",
+      "keywords": ["food left out", "mayonnaise", "buffet", "salads", "potluck", "staphylococcus", "staph"],
+      "whatIs": "Staphylococcus aureus makes enterotoxins when it contaminates food and multiplies. These toxins resist heat: they aren't destroyed even by 30 minutes at 212°F (100°C).",
+      "whereFound": ["Food left out for more than 2 hours between 41°F (5°C) and 140°F (60°C)", "Food handled with unwashed hands", "Salads with mayonnaise", "Sandwiches and cream pastries", "Buffet food at the wrong temperature"],
+      "risks": "Symptoms appear quickly, 1 to 6 hours after eating: intense nausea, violent vomiting, cramps and diarrhea. They usually last 24 to 48 hours.",
+      "vulnerable": ["Older adults", "Babies and children", "People with weakened immune systems"],
+      "prevention": ["Never leave cooked food out for more than 2 hours between 41°F (5°C) and 140°F (60°C)", "Refrigerate quickly after cooking", "Wash your hands before handling food", "Cover cuts and sores on your hands when cooking"],
+      "evidenceNote": "It is a frequent cause of outbreaks linked to buffets and parties.",
+      "myths": [
+        { "text": "Reheating food thoroughly gets rid of every danger.", "verdict": "false", "explanation": "Staphylococcus aureus enterotoxins resist heat. If the toxins have already formed, reheating doesn't remove them." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "botulismo", "category": "biological", "icon": "Skull", "risk": 5, "evidence": 5,
+      "name": "Clostridium botulinum (botulism)",
+      "summary": "Rare but extremely dangerous. Botulinum toxin is one of the most poisonous substances known. It turns up mainly in home-canned food.",
+      "keywords": ["canned food", "home canning", "botulism", "garlic in oil", "honey", "can", "preserves"],
+      "whatIs": "Clostridium botulinum makes botulinum toxin, one of the most poisonous substances known. It grows where there is no oxygen, such as in badly sealed preserves. The illness, botulism, affects the nervous system and can cause paralysis.",
+      "whereFound": ["Home-canned vegetables", "Home-canned fish and meat", "Damaged commercial cans (bulging or dented lids)", "Garlic stored in oil at room temperature", "Honey (for babies under 1 year)", "Badly made home fermentation"],
+      "risks": "It causes double vision, difficulty swallowing and speaking, progressive muscle weakness and paralysis of the breathing muscles. Symptoms appear 12 to 72 hours after eating. Without intensive care it is often fatal.",
+      "vulnerable": ["Anyone: the toxin is equally dangerous to everyone", "Babies under 1 year (infant botulism, for example from honey)"],
+      "prevention": ["Never give honey to babies under 1 year", "Reject cans with bulging, dented or rusty lids", "For home canning of low-acid foods, use a pressure canner (250°F (121°C))", "Don't store raw garlic in oil at room temperature", "If you suspect botulism, get emergency medical help at once"],
+      "evidenceNote": "Botulism must be reported to the health authorities. The cases that occur are almost always linked to badly prepared home-canned food.",
+      "myths": [
+        { "text": "If the preserve doesn't smell bad, it's fine.", "verdict": "false", "explanation": "Botulinum toxin has no smell and doesn't change how food looks. A preserve can be dangerously contaminated with no visible or smell warning." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "bacillus-cereus", "category": "biological", "icon": "Bug", "risk": 3, "evidence": 4,
+      "name": "Bacillus cereus",
+      "summary": "A common cause of poisoning from rice and pasta left out of the refrigerator. It makes two different toxins.",
+      "keywords": ["cooked rice", "cooked pasta", "cooked potatoes", "fried rice", "reheated rice", "rice", "pasta", "takeout"],
+      "whatIs": "Bacillus cereus is a very common bacterium in the environment that makes two kinds of toxin: one that causes vomiting and one that causes diarrhea. It is often linked to “fried rice syndrome”: takeout rice that sat for hours out of the refrigerator. The spores survive normal cooking.",
+      "whereFound": ["Cooked rice left at room temperature", "Cooked pasta and other grains", "Boiled or baked potatoes", "Soups and stews left at room temperature"],
+      "risks": "Vomiting type: nausea and vomiting 1 to 5 hours after eating. Diarrhea type: diarrhea and cramps 8 to 16 hours after. It usually clears up by itself.",
+      "vulnerable": ["Babies and children", "Older adults", "People with weakened immune systems"],
+      "prevention": ["Refrigerate rice and pasta within 1 hour of cooking", "Don't leave cooked rice at room temperature for more than 2 hours", "Store in small portions, which cool faster", "Eat within 24 hours of cooking"],
+      "evidenceNote": "The link with cooked rice is well documented. The toxin that causes vomiting partly resists heat.",
+      "myths": [
+        { "text": "Reheating rice kills all the dangerous bacteria.", "verdict": "false", "explanation": "The Bacillus cereus toxin that causes vomiting resists heat. If rice sat out for hours and the toxin formed, reheating doesn't remove it." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "mercurio", "category": "chemical", "icon": "Fish", "risk": 3, "evidence": 5,
+      "name": "Mercury in fish",
+      "summary": "Methylmercury builds up in large predatory fish. It harms the nervous system, especially in pregnancy and in children.",
+      "keywords": ["swordfish", "shark", "tuna", "mackerel", "fish", "sardines", "salmon", "mercury"],
+      "whatIs": "Mercury is a heavy metal that turns into methylmercury in water and becomes more concentrated as it moves up the food chain (biomagnification). Large predatory fish build up the highest levels.",
+      "blocks": [
+        {
+          "kind": "table", "title": "Which fish have more mercury?",
+          "rows": [
+            { "label": "Swordfish", "status": "very_high", "note": "Avoid completely in pregnancy and for children." },
+            { "label": "Shark", "status": "very_high", "note": "Avoid completely in pregnancy and for children." },
+            { "label": "Bluefin tuna (large)", "status": "high", "note": "Only occasionally for adults; avoid in pregnancy." },
+            { "label": "King mackerel", "status": "high", "note": "Avoid in pregnancy and for children." },
+            { "label": "Canned tuna (albacore)", "status": "medium", "note": "In moderation." },
+            { "label": "Salmon", "status": "low", "note": "Safe; a good choice to eat regularly." },
+            { "label": "Sardines", "status": "low", "note": "Safe; an excellent choice." },
+            { "label": "Trout", "status": "low", "note": "Safe." },
+            { "label": "Sea bream and sea bass", "status": "low", "note": "Safe to eat regularly." },
+            { "label": "Shrimp and small shellfish", "status": "very_low", "note": "Very safe." }
+          ]
+        }
+      ],
+      "risks": "Methylmercury is neurotoxic. In babies and unborn children, exposure can permanently harm brain development.",
+      "vulnerable": ["Pregnant women and women planning a pregnancy", "Breastfeeding women", "Babies and children up to 10 years"],
+      "prevention": ["Pregnancy: avoid swordfish, shark and large tuna", "Children: prefer small fish (sardines, trout, salmon)", "Healthy adults: vary the types of fish you eat"],
+      "evidenceNote": "The neurotoxicity of methylmercury is among the best studied in food toxicology. In the US, the FDA and EPA publish a fish-choice guide.",
+      "myths": [
+        { "text": "Canned fish has no mercury.", "verdict": "false", "explanation": "Canned tuna still contains mercury, although usually less than fresh large tuna." }
+      ],
+      "faqs": [
+        { "q": "Can I give canned tuna to my child?", "a": "In moderation and in small portions. Alternate with fish that are low in mercury (sardines, trout, salmon). Your pediatrician can tell you how often is right for their age." },
+        { "q": "Can pregnant women eat sushi?", "a": "With restrictions. Avoid swordfish, large tuna and shark. Fish for sushi should have been frozen first, which kills Anisakis." }
+      ]
+    },
+    {
+      "slug": "microplasticos", "category": "chemical", "icon": "Droplets", "risk": 2, "evidence": 2,
+      "name": "Microplastics",
+      "summary": "Tiny plastic particles found in food and water. What we already know and what is still being studied.",
+      "keywords": ["bottled water", "shellfish", "fish", "plastic packaging", "plastic", "salt"],
+      "whatIs": "Microplastics are plastic particles smaller than 0.2 inch (5 mm), formed when larger plastics break down. They have been found in human blood, placenta, lungs and breast milk.",
+      "whereFound": ["Water in plastic bottles", "Sea salt", "Shellfish (mussels, oysters)", "Fish", "Food heated in plastic packaging", "Tea in plastic tea bags"],
+      "risks": "What we know: microplastics reach our bodies. What is still being studied: their exact effects on human health. Concerns include possible disruption of hormones and inflammation.",
+      "vulnerable": ["Young children", "People who eat shellfish often", "People who drink a lot of bottled water"],
+      "prevention": ["Prefer tap water or filtered water", "Use glass or stainless steel instead of plastic", "Don't heat food in plastic containers", "Don't reuse disposable plastic bottles", "Avoid plastic tea bags"],
+      "evidenceNote": "The presence of microplastics in the human body is well documented. The effects on health are still under active investigation.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "acrilamida", "category": "chemical", "icon": "Flame", "risk": 3, "evidence": 3,
+      "name": "Acrylamide",
+      "summary": "It forms when starchy foods are cooked at high temperatures. Golden is fine; burnt is best avoided.",
+      "keywords": ["french fries", "fries", "potato chips", "toast", "cookies", "coffee", "fried", "roasted potatoes"],
+      "whatIs": "Acrylamide forms naturally in starchy foods when they are cooked above 250°F (120°C) (the Maillard reaction). A golden color means some acrylamide has formed; black means a lot.",
+      "whereFound": ["French fries (deep-fried and oven)", "Potato chips and snacks", "Toast", "Cookies and crackers", "Toasted cereals", "Coffee", "Cakes and pastries"],
+      "blocks": [
+        {
+          "kind": "scale", "title": "Color says a lot",
+          "items": [
+            { "label": "Light golden", "note": "Best", "color": "#F5C518" },
+            { "label": "Golden brown", "note": "Moderate", "color": "#C8860A" },
+            { "label": "Dark brown", "note": "Cut down", "color": "#7B4F0A" },
+            { "label": "Black / burnt", "note": "Avoid", "color": "#2C1A0A" }
+          ]
+        }
+      ],
+      "risks": "Acrylamide is classed by IARC as “probably carcinogenic to humans” (group 2A). Animal studies with high doses show more tumors.",
+      "vulnerable": ["Children (higher exposure for their body weight)", "Smokers", "People who eat a lot of fried or toasted food"],
+      "prevention": ["Cook to golden rather than burnt", "Don't fry at very high temperatures (below 350°F (175°C))", "Don't over-toast bread", "Vary your cooking methods"],
+      "evidenceNote": "The formation of acrylamide in food is well documented. In humans, the evidence of harm is still limited.",
+      "myths": [
+        { "text": "Toasting bread well kills bacteria and makes it safer.", "verdict": "depends", "explanation": "Heat does kill bacteria, but over-toasting creates acrylamide. Light toasting (golden) is the right balance." }
+      ],
+      "faqs": [
+        { "q": "Does coffee contain acrylamide? Should I stop drinking it?", "a": "Yes, roasted coffee contains acrylamide. But studies don't show a consistent link between drinking coffee and cancer; some even point to protective effects." }
+      ]
+    },
+    {
+      "slug": "nitritos-nitratos", "category": "chemical", "icon": "Ham", "risk": 3, "evidence": 4,
+      "additives": ["E249", "E250", "E251", "E252"],
+      "name": "Nitrites and nitrates",
+      "summary": "Preservatives in processed meats. They help prevent botulism, but high intake is linked to a higher risk of colorectal cancer.",
+      "keywords": ["ham", "bacon", "sausage", "hot dogs", "chorizo", "salami", "cured meats", "lunch meat", "nitrites", "nitrates"],
+      "whatIs": "Nitrites (E249, E250) and nitrates (E251, E252) are preservatives used in processed meats. They do important jobs: they stop Clostridium botulinum, keep the pink color and add flavor.",
+      "whereFound": ["Ham and cooked cured meats", "Bacon", "Sausages and hot dogs", "Chorizo and blood sausage", "Salami and bologna", "Pates"],
+      "risks": "Nitrites can form nitrosamines, which are carcinogenic compounds linked mainly to colorectal cancer. IARC classed processed meat in group 1 (carcinogenic to humans) in 2015. The risk rises with the amount eaten.",
+      "vulnerable": ["People who eat processed meat often", "Children with a high intake"],
+      "prevention": ["Eat little processed meat (the WHO advises limiting it)", "Avoid very crispy bacon (heat favors nitrosamines)", "Eat with vegetables rich in vitamin C (reduces nitrosamine formation)"],
+      "evidenceNote": "The IARC group 1 classification of processed meat (2015) is based on solid epidemiological evidence.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "pfas", "category": "chemical", "icon": "TestTubes", "risk": 3, "evidence": 3,
+      "name": "PFAS (“forever chemicals”)",
+      "summary": "Persistent man-made compounds that build up in the environment and in the body. They are linked to several health problems.",
+      "keywords": ["non-stick pans", "fast food packaging", "contaminated water", "teflon", "pfas"],
+      "whatIs": "PFAS (per- and polyfluoroalkyl substances) are more than 12,000 man-made compounds known as “forever chemicals” because they don't break down in the environment or in the body, and build up for decades.",
+      "whereFound": ["Fast food packaging (greaseproof paper, pizza boxes)", "Damaged or very old non-stick pans", "Microwave popcorn bags", "Waterproof clothing", "Water from areas polluted by industry"],
+      "risks": "Repeated exposure is linked to higher LDL cholesterol, hormone changes, a higher risk of some cancers (kidney, testicular), fertility problems and thyroid changes.",
+      "vulnerable": ["Children", "Pregnant and breastfeeding women", "People living near polluted industrial areas"],
+      "prevention": ["Don't use damaged non-stick pans (scratched or flaking)", "Replace very old non-stick pans (made before about 2015)", "Don't heat empty non-stick pans on high heat", "Prefer stainless steel, cast iron or ceramic"],
+      "evidenceNote": "The persistence and build-up of PFAS are well documented. The evidence of harm to human health keeps growing.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "pesticidas", "category": "chemical", "icon": "Leaf", "risk": 2, "evidence": 3,
+      "name": "Pesticides",
+      "summary": "Pesticide residues on fruit and vegetables. Washing well and peeling greatly reduces exposure.",
+      "keywords": ["fruit", "vegetables", "strawberries", "apple", "peach", "grapes", "spinach", "pesticides"],
+      "whatIs": "Pesticides are substances used in farming to control pests. Small amounts can stay on food as residues. Authorities such as the EPA and FDA monitor this regularly and set maximum residue levels (tolerances).",
+      "blocks": [
+        {
+          "kind": "table", "title": "Where are there more residues?",
+          "rows": [
+            { "label": "Strawberries", "status": "high", "note": "Wash very well; consider organic." },
+            { "label": "Spinach", "status": "high", "note": "Wash well; consider organic." },
+            { "label": "Peaches and nectarines", "status": "high", "note": "Wash well; peel." },
+            { "label": "Apples", "status": "high", "note": "Wash well; peel if possible." },
+            { "label": "Grapes", "status": "high", "note": "Wash very well under running water." },
+            { "label": "Avocado", "status": "very_low", "note": "The thick skin protects it: very safe." },
+            { "label": "Pineapple", "status": "very_low", "note": "Thick skin: safe." },
+            { "label": "Mango", "status": "very_low", "note": "Peeling removes almost all residues." },
+            { "label": "Onion", "status": "very_low", "note": "With the outer layers removed, it is safe." }
+          ]
+        }
+      ],
+      "risks": "For the typical consumer, authorities consider the risk low when food is within the maximum limits. Studies mainly assess the risk to farm workers exposed on the job.",
+      "vulnerable": ["Children and babies", "Pregnant women", "People who eat a lot of fruit with high residues"],
+      "prevention": ["Always wash fruit and vegetables under running water", "Peel when possible", "Consider organic produce for thin-skinned foods", "Vary the fruit and vegetables you eat", "Remove the outer leaves of lettuces and cabbages"],
+      "evidenceNote": "Residue monitoring is extensive. For people with a varied diet who wash their food, the risk is considered low.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "metais-pesados", "category": "chemical", "icon": "Atom", "risk": 3, "evidence": 5,
+      "name": "Heavy metals",
+      "summary": "Lead, arsenic and cadmium can contaminate food. Besides mercury, other heavy metals deserve attention.",
+      "keywords": ["lead", "arsenic", "cadmium", "rice", "cereal", "contaminated water", "heavy metals", "baby food"],
+      "whatIs": "Besides mercury, other heavy metals such as lead, arsenic and cadmium can contaminate food. They build up in the body's tissues over time and are toxic even in small amounts.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "The three main ones",
+          "items": [
+            { "title": "Lead (Pb)", "lines": [
+              { "label": "Where it is", "text": "Water from old pipes; paint in old houses; soil contaminated near industry; game shot with lead ammunition." },
+              { "label": "Effects", "text": "Neurotoxic. It affects children's cognitive development. No safe level is known for children." },
+              { "label": "Who is most at risk", "text": "Young children." }
+            ] },
+            { "title": "Arsenic (As)", "lines": [
+              { "label": "Where it is", "text": "Rice and rice products; well water in some regions; seafood; seaweed." },
+              { "label": "Effects", "text": "Proven carcinogen. Kidney and liver damage." },
+              { "label": "Who is most at risk", "text": "Children eating rice cereal; people who eat rice very often." }
+            ] },
+            { "title": "Cadmium (Cd)", "lines": [
+              { "label": "Where it is", "text": "Cereals and bread; root vegetables (carrot, potato); cocoa products; tobacco (the main route in smokers)." },
+              { "label": "Effects", "text": "Builds up in the kidneys. A group 1 carcinogen (IARC)." },
+              { "label": "Who is most at risk", "text": "Smokers; vegetarians with a high intake of cereals." }
+            ] }
+          ]
+        }
+      ],
+      "risks": "The effects depend on the metal (see above). In general they build up in the body over the years, so it is worth keeping exposure low all the time.",
+      "vulnerable": ["Young children", "Pregnant women", "Smokers (cadmium)"],
+      "prevention": ["A varied diet reduces exposure to any one metal", "Rinse rice before cooking (reduces arsenic)", "Don't smoke (cadmium in tobacco)", "Buy food from regulated sources"],
+      "evidenceNote": "The effects of heavy metals are widely documented. Authorities such as the FDA and EFSA set limits and tolerable intakes.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "histamina", "category": "chemical", "icon": "Waves", "risk": 3, "evidence": 5,
+      "name": "Histamine in fish",
+      "summary": "Badly stored fish can build up histamine. It causes a reaction like an allergy, but it isn't an allergy: it is poisoning.",
+      "keywords": ["tuna", "sardines", "mackerel", "mahi-mahi", "badly stored fish", "histamine", "fish"],
+      "whatIs": "Histamine forms when bacteria break down histidine, an amino acid found in certain fish. If the fish isn't chilled quickly after it is caught, bacteria make histamine. The poisoning (scombroid poisoning) mimics an allergic reaction but isn't a true allergy.",
+      "whereFound": ["Fresh or canned tuna that has been badly stored", "Fresh sardines left at room temperature", "Mackerel, bonito, mahi-mahi and anchovies", "Some aged cheeses (Gouda, Gruyere)", "Wine and vinegar"],
+      "risks": "Symptoms: flushing of the face and neck, hives, itching, headache, nausea and diarrhea. They usually clear up within hours. In severe cases, blood pressure can drop. Histamine is not destroyed by cooking.",
+      "vulnerable": ["People lacking the DAO enzyme", "People taking certain medicines (such as isoniazid)"],
+      "prevention": ["Buy fresh fish from trusted suppliers", "Fish should always be on ice or chilled", "A strong or ammonia smell means it has gone off: reject it", "Put fish in the refrigerator as soon as you buy it", "Histamine is not destroyed by cooking"],
+      "evidenceNote": "Scombroid poisoning is well characterized. The FDA and EFSA set maximum histamine limits in fish.",
+      "myths": [],
+      "faqs": []
+    },
+    {
+      "slug": "parasitas", "category": "biological", "icon": "Worm", "risk": 4, "evidence": 5,
+      "name": "Parasites",
+      "summary": "Anisakis in raw fish, Toxoplasma in undercooked meat, tapeworm: parasites you can avoid by cooking or freezing properly.",
+      "keywords": ["anisakis", "raw fish", "sushi", "sashimi", "toxoplasma", "tapeworm", "raw meat", "parasites"],
+      "whatIs": "Several parasites can contaminate raw or undercooked food. The main ones are Anisakis (in fish), Toxoplasma gondii (in meat) and tapeworm (in pork and beef).",
+      "blocks": [
+        {
+          "kind": "cards", "title": "The most common ones",
+          "items": [
+            { "title": "Anisakis", "lines": [
+              { "label": "Where it is", "text": "Raw hake, salmon, sardines and cod; sushi and sashimi; marinated fish that isn't cooked." },
+              { "label": "Effects", "text": "Severe stomach pain and nausea. It can pierce the gut wall. Severe allergic reactions." },
+              { "label": "How to avoid it", "text": "Freeze at -4°F (-20°C) for 7 days, or at -31°F (-35°C) for 15 hours (FDA guidance), or cook to 145°F (63°C)." },
+              { "label": "Who is most at risk", "text": "Anyone; higher risk in people who eat raw fish." }
+            ] },
+            { "title": "Toxoplasma gondii", "lines": [
+              { "label": "Where it is", "text": "Raw or undercooked meat; unpasteurized goat milk; soil and sand contaminated with cat feces." },
+              { "label": "Effects", "text": "In pregnancy: it can cause serious malformations, blindness, neurological problems or miscarriage. In people with weakened immune systems: serious brain infection." },
+              { "label": "How to avoid it", "text": "Cook meat thoroughly. Wash your hands well. Pregnant women: avoid cleaning cat litter boxes." },
+              { "label": "Who is most at risk", "text": "Pregnant women (very serious risk) and people with weakened immune systems." }
+            ] },
+            { "title": "Tapeworm (Taenia spp.)", "lines": [
+              { "label": "Where it is", "text": "Raw or undercooked beef or pork." },
+              { "label": "Effects", "text": "A gut parasite that can grow to many feet (several meters) long. T. solium can cause cysticercosis (cysts in the brain)." },
+              { "label": "How to avoid it", "text": "Cook meat and fish thoroughly. Freezing also works." },
+              { "label": "Who is most at risk", "text": "Anyone." }
+            ] }
+          ]
+        }
+      ],
+      "risks": "The risks depend on the parasite (see above). In general they can be avoided by cooking thoroughly or by freezing fish that will be eaten raw.",
+      "vulnerable": ["Pregnant women (Toxoplasma)", "People with weakened immune systems", "People who eat raw fish or meat"],
+      "prevention": ["Cook meat and fish thoroughly", "Freeze fish that will be eaten raw at -4°F (-20°C) for 7 days (or -31°F (-35°C) for 15 hours)", "Wash your hands and vegetables well", "Pregnant women: avoid cleaning cat litter boxes"],
+      "evidenceNote": "Food-borne parasites are well known. FDA guidance calls for freezing fish that will be served raw, and sushi-grade fish is usually frozen first.",
+      "myths": [],
+      "faqs": [
+        { "q": "Is it safe to make sushi at home?", "a": "The fish should be frozen at -4°F (-20°C) for at least 7 days (or at -31°F (-35°C) for 15 hours) before being eaten raw, to kill Anisakis larvae. Check that your home freezer reaches this temperature, since many don't get this cold." }
+      ]
+    },
+    {
+      "slug": "alimentos-estragados", "category": "guide", "icon": "Siren", "risk": 3, "evidence": 5,
+      "name": "Warning signs: food that has gone off",
+      "summary": "How to tell that food has gone off, and when not to trust your senses.",
+      "keywords": ["food gone bad", "bad smell", "mold", "bulging lid", "texture", "color", "use by"],
+      "whatIs": "Recognizing the signs of spoilage is essential but not enough. Dangerous food doesn't always look or smell bad: some toxins and bacteria don't change how food looks, smells or tastes.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "Signs to watch for",
+          "items": [
+            { "title": "Bad smell", "lines": [{ "label": "", "text": "A sour, rancid, ammonia or rotten smell. Reliable for many foods, but not for all." }] },
+            { "title": "Visible mold", "lines": [{ "label": "", "text": "Green, white, black or bluish patches. Even without visible mold there can be mycotoxins inside." }] },
+            { "title": "Bulging lid or pack", "lines": [{ "label": "", "text": "A serious warning sign: never eat it. C. botulinum may be growing." }] },
+            { "title": "Changed color", "lines": [{ "label": "", "text": "Grayish or greenish meat, fruit that has darkened abnormally, cloudy liquids." }] },
+            { "title": "Slimy or sticky texture", "lines": [{ "label": "", "text": "Meat, chicken or fish with a slimy surface. A clear sign of bacterial spoilage." }] },
+            { "title": "Damaged packaging", "lines": [{ "label": "", "text": "Torn, punctured or dented packaging raises the risk of contamination." }] },
+            { "title": "Foam or bubbles", "lines": [{ "label": "", "text": "In juices, jams or preserves: a sign of unwanted fermentation." }] }
+          ]
+        },
+        { "kind": "callout", "text": "Warning: Staphylococcus aureus, C. botulinum and Salmonella often do NOT change how food looks, smells or tastes." },
+        {
+          "kind": "list", "title": "Simple rules",
+          "items": ["If in doubt, throw it out. It is never worth the risk.", "Bulging pack: always throw it away, no exceptions.", "After the “use by” date, throw it away, however it looks."]
+        }
+      ],
+      "risks": "Relying on your senses alone is a dangerous mistake: many agents of food poisoning are invisible and have no smell.",
+      "vulnerable": [],
+      "prevention": [],
+      "evidenceNote": "The signs of food spoilage are widely documented. Believing that no visible signs means food is safe is a dangerous myth.",
+      "myths": [
+        { "text": "If food doesn't smell bad, it's fine to eat.", "verdict": "false", "explanation": "Many bacteria that cause illness don't change the smell, taste or look of food. Salmonella, Campylobacter, E. coli, Listeria and botulinum toxin have no detectable smell." }
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "contaminacao-cruzada", "category": "biological", "icon": "Repeat", "risk": 4, "evidence": 5,
+      "name": "Cross-contamination",
+      "summary": "How bacteria pass from one food to another through hands, surfaces and utensils.",
+      "keywords": ["cutting board", "knife", "hands", "chicken", "meat", "salad", "sponge", "countertop"],
+      "whatIs": "Cross-contamination happens when harmful microorganisms pass from raw food to ready-to-eat food through hands, utensils, surfaces or packaging.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "Everyday examples",
+          "items": [
+            { "title": "Raw chicken → salad", "lines": [{ "label": "How", "text": "Same cutting board or an unwashed knife." }, { "label": "Bacteria", "text": "Campylobacter, Salmonella." }] },
+            { "title": "Raw ground beef → burger bun", "lines": [{ "label": "How", "text": "Same preparation surface." }, { "label": "Bacteria", "text": "STEC E. coli, Salmonella." }] },
+            { "title": "Dirty sponge → countertop", "lines": [{ "label": "How", "text": "Wiping the countertop with a contaminated sponge." }, { "label": "Bacteria", "text": "Various." }] },
+            { "title": "Unwashed hands → cut fruit", "lines": [{ "label": "How", "text": "Hands contaminated after touching raw meat." }, { "label": "Bacteria", "text": "Various." }] },
+            { "title": "Bag of raw chicken → refrigerator", "lines": [{ "label": "How", "text": "Juice from the chicken drips onto other food." }, { "label": "Bacteria", "text": "Campylobacter, Salmonella." }] }
+          ]
+        },
+        {
+          "kind": "scale", "title": "Cutting board color code",
+          "items": [
+            { "label": "Raw meat, chicken and fish", "note": "Red", "color": "#C0392B" },
+            { "label": "Unwashed vegetables", "note": "Yellow", "color": "#D4A017" },
+            { "label": "Washed or ready-to-eat vegetables and fruit", "note": "Green", "color": "#2E8B57" },
+            { "label": "Ready-to-eat food (cheese, ham, leftovers)", "note": "Blue", "color": "#2F6DB5" }
+          ]
+        }
+      ],
+      "risks": "Cross-contamination is one of the best-documented causes of food poisoning outbreaks, and the one that goes unnoticed most often at home.",
+      "vulnerable": [],
+      "prevention": ["Use separate cutting boards: one for meat, fish and poultry, another for vegetables and ready-to-eat food", "Wash your hands with soap for 20 seconds before and after touching raw meat", "Wash knives and utensils in hot soapy water between different uses", "Store raw meat on the bottom shelf of the refrigerator", "Replace sponges and dishcloths regularly", "Clean countertops with a disinfectant after preparing raw meat or fish"],
+      "evidenceNote": "Cross-contamination is one of the best-documented causes of food poisoning outbreaks.",
+      "myths": [
+        { "text": "Washing chicken before cooking it is more hygienic.", "verdict": "false", "explanation": "Washing chicken spreads Campylobacter around the sink, countertop and nearby surfaces, raising the risk. Cooking it properly kills the bacteria, not washing." }
+      ],
+      "faqs": [
+        { "q": "Can my kitchen sponge cause food poisoning?", "a": "Yes: kitchen sponges are among the most contaminated objects in the home. Disinfect a damp sponge in the microwave for 1 to 2 minutes, or replace it regularly (every 1 to 2 weeks)." }
+      ]
+    },
+    {
+      "slug": "temperaturas", "category": "guide", "icon": "Thermometer", "risk": 4, "evidence": 5,
+      "name": "Safe temperatures",
+      "summary": "Temperature is the main way to control bacterial growth. A guide to safe temperatures in every situation.",
+      "keywords": ["temperature", "refrigerator", "freezer", "danger zone", "reheat", "cook"],
+      "whatIs": "Temperature is the most important tool for controlling the growth of bacteria. Between 41°F (5°C) and 140°F (60°C) is the “danger zone”, where bacteria multiply fast and can double in just 20 minutes.",
+      "blocks": [
+        {
+          "kind": "facts", "title": "Temperature guide",
+          "items": [
+            { "label": "Freezer", "value": "0°F (-18°C) or colder", "note": "Stops bacteria growing altogether. Kills parasites after 7 days at -4°F (-20°C).", "tone": "freeze" },
+            { "label": "Refrigerator", "value": "32 to 41°F (0 to 5°C)", "note": "Slows (but doesn't stop) bacterial growth. Listeria can still grow.", "tone": "cold" },
+            { "label": "Danger zone", "value": "41 to 140°F (5 to 60°C)", "note": "Bacteria multiply fast. No more than 2 hours in this zone (1 hour if it's hotter than 90°F (32°C)).", "tone": "danger" },
+            { "label": "Keeping hot (buffet)", "value": "140°F (60°C) or higher", "note": "Stops most bacteria growing.", "tone": "hot" },
+            { "label": "Safe cooking: poultry", "value": "165°F (74°C) or higher (inside)", "note": "Temperature inside: check with a thermometer.", "tone": "cook" },
+            { "label": "Safe cooking: ground meat", "value": "160°F (71°C) or higher (inside)", "note": "No pink in the middle. A thermometer is essential.", "tone": "cook" },
+            { "label": "Safe cooking: fish", "value": "145°F (63°C) or higher (inside)", "note": "The flesh should flake apart easily.", "tone": "cook" },
+            { "label": "Reheating", "value": "165°F (74°C) or higher", "note": "Heat right through until steaming hot. Only reheat once.", "tone": "cook" },
+            { "label": "Killing Anisakis", "value": "-4°F (-20°C)/7 days or 145°F (63°C)", "note": "For fish eaten raw (sushi, sashimi, marinated): or -31°F (-35°C) for 15 hours.", "tone": "freeze" }
+          ]
+        },
+        {
+          "kind": "list", "title": "Simple rules",
+          "items": ["The 2-hour rule: don't leave perishable food in the danger zone for more than 2 hours (1 hour if it's hotter than 90°F (32°C)).", "Cold slows bacteria but doesn't kill them.", "Color is not a reliable sign of the temperature inside: use a thermometer.", "Only reheat once, never repeatedly.", "Always thaw in the refrigerator, in cold water or in the microwave (and cook straight away)."]
+        }
+      ],
+      "risks": "When temperatures aren't respected, bacteria multiply and can make toxins that heat then can no longer remove.",
+      "vulnerable": [],
+      "prevention": [],
+      "evidenceNote": "Safe temperatures are based on a global scientific consensus (WHO, EFSA, FDA, USDA and national authorities).",
+      "myths": [
+        { "text": "The refrigerator kills the bacteria in food.", "verdict": "false", "explanation": "Cold slows the growth of bacteria but doesn't kill most of them." },
+        { "text": "Freezing raw fish kills the parasites and makes it safe for sushi.", "verdict": "true", "explanation": "Freezing at -4°F (-20°C) for at least 7 days (or at -31°F (-35°C) for 15 hours) effectively destroys Anisakis larvae." }
+      ],
+      "faqs": [
+        { "q": "Can I leave soup to cool outside the refrigerator before storing it?", "a": "Ideally, divide it into small portions and put it in the refrigerator within 1 hour. To cool it faster, stand the pot in a sink of cold water with ice." }
+      ]
+    },
+    {
+      "slug": "validade", "category": "guide", "icon": "CalendarClock", "risk": 2, "evidence": 5,
+      "name": "Date labels",
+      "summary": "The difference that matters between “use by” (safety) and “best if used by” (quality).",
+      "keywords": ["use by", "best if used by", "best by", "sell by", "date label", "expiration", "food waste"],
+      "whatIs": "There are different kinds of dates on food, with very different meanings. Mixing them up can lead to eating dangerous food, or to throwing away perfectly safe food for no reason.",
+      "blocks": [
+        {
+          "kind": "cards", "title": "The two kinds of date",
+          "items": [
+            { "title": "Use by", "lines": [
+              { "label": "What it means", "text": "It's about SAFETY. Don't eat it after this date, even if it looks and smells fine." },
+              { "label": "Examples", "text": "Fresh meat and fish; fresh dairy; refrigerated ready meals; fresh unpasteurized juices." },
+              { "label": "Rule", "text": "Never eat it after this date, even if it looks fine." }
+            ] },
+            { "title": "Best if used by", "lines": [
+              { "label": "What it means", "text": "It's about QUALITY (flavor, texture, vitamins). After the date it is often still safe, if it has been stored properly. “Best by” and “sell by” work the same way: “sell by” is a note for the store." },
+              { "label": "Examples", "text": "Canned food; dried pasta and rice; flour and sugar; cereal; honey; cookies." },
+              { "label": "Rule", "text": "After the date, check how it looks, smells and has been stored. If it seems fine, it is probably safe." }
+            ] }
+          ]
+        },
+        {
+          "kind": "list", "title": "Tips",
+          "items": ["First in, first out: put new products behind older ones in the refrigerator and pantry.", "Once opened, always follow “use within X days of opening”.", "Freezing can extend a “use by” food, but freeze it before the date, not after.", "Honey barely goes off if stored properly."]
+        }
+      ],
+      "risks": "Mixing up the dates leads to eating what you shouldn't, or wasting what was still good.",
+      "vulnerable": [],
+      "prevention": [],
+      "evidenceNote": "Date labeling is not standardized by US federal law (infant formula is the exception). The USDA and FDA explain what each wording usually means.",
+      "myths": [
+        { "text": "Food past its date is always dangerous.", "verdict": "false", "explanation": "It depends on the kind of date. “Best if used by” is about quality: many dried foods, canned foods and honey stay safe long after that date." }
+      ],
+      "faqs": [
+        { "q": "Does honey really have a use-by date?", "a": "Properly stored honey barely goes off. The date on the label is for quality, and well-kept honey stays safe for much longer. If it crystallizes, just warm it gently in a bowl of hot water." }
+      ]
+    }
+  ],
+  "profiles": {
+    "pregnant": {
+      "name": "Pregnant women",
+      "alerts": [
+        { "hazard": "listeria", "severity": "critical", "title": "Listeria: very high risk", "text": "Avoid raw milk cheeses, deli meats that haven't been heated, smoked salmon and refrigerated ready-to-eat food. Listeriosis can cause miscarriage or serious infection in the baby." },
+        { "hazard": "parasitas", "severity": "critical", "title": "Toxoplasma: very high risk", "text": "Cook all meat thoroughly and avoid raw or undercooked meat. Avoid cleaning cat litter boxes. Wash vegetables well." },
+        { "hazard": "mercurio", "severity": "high", "title": "Mercury in fish: important", "text": "Avoid swordfish, shark, large bluefin tuna and king mackerel. Fish low in mercury (sardines, salmon, trout) are good choices." },
+        { "hazard": "salmonela", "severity": "high", "title": "Raw eggs and chicken: take care", "text": "Avoid eggs with a runny yolk and homemade mayonnaise. Cook poultry and eggs thoroughly (165°F (74°C) or higher inside)." },
+        { "hazard": "parasitas", "severity": "medium", "title": "Raw fish: take care", "text": "Sushi and sashimi only if the fish was frozen first at -4°F (-20°C). If in doubt, avoid." }
+      ]
+    },
+    "children": {
+      "name": "Children",
+      "alerts": [
+        { "hazard": "botulismo", "severity": "critical", "title": "Honey: not before 1 year", "text": "Never give honey to babies under 1 year. There is a risk of infant botulism." },
+        { "hazard": "ecoli", "severity": "high", "title": "E. coli: higher risk in children", "text": "Cook hamburgers and ground meat thoroughly. Avoid raw milk. There is a risk of hemolytic uremic syndrome." },
+        { "hazard": "mercurio", "severity": "high", "title": "Mercury in fish: keep it moderate", "text": "Avoid swordfish and shark. Keep tuna moderate and prefer sardines, trout and salmon. Your pediatrician can tell you how often is right for their age." },
+        { "hazard": "acrilamida", "severity": "medium", "title": "Acrylamide: more sensitive", "text": "Children have higher exposure for their body weight. Don't often give burnt fries or very dark toast." }
+      ]
+    },
+    "elderly": {
+      "name": "Older adults",
+      "alerts": [
+        { "hazard": "listeria", "severity": "critical", "title": "Listeria: higher risk", "text": "The body's defenses are less effective, so the risk is higher. Heat refrigerated ready-to-eat food well and take care with deli meats." },
+        { "hazard": "salmonela", "severity": "high", "title": "Salmonella: risk of severe dehydration", "text": "In older adults dehydration can be faster and more dangerous. Take extra care with eggs and chicken." },
+        { "hazard": "botulismo", "severity": "high", "title": "Preserves: extra vigilance", "text": "Always reject cans or home-canned food showing any sign of damage. If you suspect botulism, get emergency medical help." },
+        { "hazard": "temperaturas", "severity": "medium", "title": "Temperatures: follow them strictly", "text": "Don't leave food at room temperature. Refrigerate within 1 to 2 hours. Weaker defenses raise the risks." }
+      ]
+    },
+    "immunocompromised": {
+      "name": "Weakened immune system",
+      "alerts": [
+        { "hazard": "listeria", "severity": "critical", "title": "Listeria: very high risk", "text": "The body's defenses are compromised. Heat all ready-to-eat food. Avoid raw milk cheeses and deli meats that haven't been heated." },
+        { "hazard": "ecoli", "severity": "critical", "title": "STEC E. coli: serious risk", "text": "Cook all ground meat very thoroughly. Don't eat raw milk products or unwashed vegetables when the immune system is severely weakened." },
+        { "hazard": "parasitas", "severity": "high", "title": "Parasites: higher risk", "text": "Avoid sushi, sashimi and raw fish. Cook all meat thoroughly. Toxoplasma can cause serious brain infection." },
+        { "hazard": "salmonela", "severity": "high", "title": "Eggs and chicken: strict control", "text": "Completely avoid eggs with a runny yolk and homemade mayonnaise. Cook all poultry thoroughly." }
+      ]
+    }
+  },
+  "checklist": [
+    { "id": 1, "question": "Has the food been out for more than 2 hours at room temperature (between 41°F (5°C) and 140°F (60°C))?", "risk": "high", "advice": "Bacteria multiply fast in this danger zone. If it has been out for more than 2 hours (1 hour if it was hotter than 90°F (32°C)), consider throwing it away." },
+    { "id": 2, "question": "Is the pack bulging, dented or showing signs of damage?", "risk": "very_high", "advice": "C. botulinum or other bacteria may be growing. Throw it away, no exceptions." },
+    { "id": 3, "question": "Is there any visible mold, even a small amount?", "risk": "high", "advice": "It depends on the food. Bread, soft fruit and jams: throw away. Hard cheeses: cut away generously." },
+    { "id": 4, "question": "Does the food smell bad (sour, rotten, ammonia)?", "risk": "high", "advice": "It is a sign of spoilage. If in doubt, throw it out. But note: no smell doesn't guarantee it is safe." },
+    { "id": 5, "question": "Is the texture slimy, sticky or very different from normal?", "risk": "high", "advice": "Advanced bacterial spoilage. Throw it away." },
+    { "id": 6, "question": "Has the “use by” date passed?", "risk": "high", "advice": "Don't eat it, however it looks or smells. This date is about safety." },
+    { "id": 7, "question": "Has the food been reheated more than once?", "risk": "medium", "advice": "It raises the risk. Ideally reheat only once and right through (165°F (74°C) or higher)." },
+    { "id": 8, "question": "Was the food thawed at room temperature (not in the refrigerator)?", "risk": "medium", "advice": "The outside reaches a dangerous temperature while the inside thaws. It is better to thaw in the refrigerator." }
+  ]
+}

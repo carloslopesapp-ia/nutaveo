@@ -32,6 +32,7 @@ import {
   Barcode,
   Camera,
   CalendarClock,
+  ChevronRight,
   CircleCheck,
   FlaskConical,
   Heart,
@@ -46,6 +47,8 @@ import {
 } from "lucide-react";
 import { ApiError, api, apiImage, apiUpload } from "../api";
 import { useLocale, useT } from "../i18n";
+import { ProductHazards } from "../hazards/RelatedHazards";
+import { useOpenAdditive } from "../nav";
 import { readCode, shrink } from "../photo";
 
 type Tab = "fresh" | "packaged" | "interests" | "shopping";
@@ -628,6 +631,7 @@ function ProductResult({ reading, onChange, onSave, onDeleted, onAnother, extra 
       {reading.nutriScore && <p className="small">{t("shop.nutriScore", { grade: reading.nutriScore.toUpperCase() })}</p>}
 
       {reading.additives.length > 0 && <Additives reading={reading} />}
+      <ProductHazards name={reading.name} additiveCodes={reading.additives.map((a) => a.code)} hasExpiry={reading.expiry !== null} />
 
       {reading.allergens.length > 0 && (
         <>
@@ -748,6 +752,7 @@ function FoodChooser({ reading, onChosen }: { reading: ProductReadingView; onCho
 
 function Additives({ reading }: { reading: ProductReadingView }) {
   const t = useT();
+  const openAdditive = useOpenAdditive();
   const fn = (f: AdditiveFunction) => t(`additive.function.${f}`);
   return (
     <>
@@ -764,6 +769,11 @@ function Additives({ reading }: { reading: ProductReadingView }) {
             {a.bannedEU && <span className="small">{t("shop.additiveBanned")}</span>}
             {a.whoShouldAvoid && <span className="small">{t("shop.additiveWho", { who: a.whoShouldAvoid })}</span>}
             {a.personal && <span className="small strong">{t("shop.additivePersonal")}</span>}
+            {a.name !== null && (
+              <button type="button" className="link" onClick={() => openAdditive(a.code)}>
+                {t("additives.openSheet")} <ChevronRight size={14} aria-hidden="true" />
+              </button>
+            )}
           </li>
         ))}
       </ul>
