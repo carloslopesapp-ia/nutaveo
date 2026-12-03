@@ -13,6 +13,8 @@ import { Plate } from "./screens/Plate";
 import { Supermarket } from "./screens/Supermarket";
 import { Hazards } from "./screens/Hazards";
 import { Additives } from "./screens/Additives";
+import { Tips } from "./screens/Tips";
+import { TipOfTheDay } from "./tips/TipOfTheDay";
 import { NavContext } from "./nav";
 import { House, UserRound } from "lucide-react";
 
@@ -58,12 +60,13 @@ type View = "home" | "account" | "profile" | "checkout" | "module";
  * Ecrãs dos módulos. Ficam numa pilha: ao abrir uma ficha a partir de outro ecrã (ex.: um perigo a partir
  * de um prato), o ecrã de baixo fica escondido mas vivo, por isso a leitura não se perde ao voltar.
  */
-type ModuleEntry = { view: "plate" } | { view: "supermarket" } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null };
+type ModuleEntry = { view: "plate" } | { view: "supermarket" } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null } | { view: "tips"; id: string | null };
 const moduleStart: Record<string, ModuleEntry | undefined> = {
   plate: { view: "plate" },
   supermarket: { view: "supermarket" },
   hazards: { view: "hazards", slug: null },
   additives: { view: "additives", code: null },
+  tips: { view: "tips", id: null },
 };
 
 /** Ao voltar do cartão/Bizum, o endereço traz ?payment=<id>. */
@@ -208,6 +211,8 @@ export function App() {
           return <Hazards country={me.country} initialSlug={e.slug} onClose={top > 0 ? pop : null} />;
         case "additives":
           return <Additives initialCode={e.code} onClose={top > 0 ? pop : null} />;
+        case "tips":
+          return <Tips initialId={e.id} onClose={top > 0 ? pop : null} />;
       }
     };
     content = (
@@ -239,6 +244,12 @@ export function App() {
       <>
         <p className="tagline">{t(locale, "app.tagline")}</p>
         {billing && <DemoBanner state={billing} onSubscribe={() => openCheckout("subscription")} />}
+        <TipOfTheDay
+          onOpen={(id) => {
+            setStack([{ view: "tips", id }]);
+            setView("module");
+          }}
+        />
         <nav className="grid" aria-label={t(locale, "nav.home")}>
           {modules.map((m) => (
             <button key={m.id} className="card" disabled={!m.ready} onClick={() => {

@@ -20,5 +20,5 @@ export const modules: AppModule[] = [
   { id: "exercise", number: 9, label: "module.exercise", icon: Dumbbell, ready: false },
   { id: "hazards", number: 10, label: "module.hazards", icon: TriangleAlert, ready: true },
   { id: "additives", number: 11, label: "module.additives", icon: FlaskConical, ready: true },
-  { id: "tips", number: 12, label: "module.tips", icon: Lightbulb, ready: false },
+  { id: "tips", number: 12, label: "module.tips", icon: Lightbulb, ready: true },
 ];

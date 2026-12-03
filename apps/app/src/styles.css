@@ -333,3 +333,30 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; gap:
 .additives-screen .filter select { width: 100%; }
 .code-link { border: 0; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; background: var(--nt-primary-100); color: var(--nt-primary-strong); }
 .code-link:hover { background: #d4e5ce; }
+
+/* Módulo 12: dicas alimentares */
+.tips input[type="search"] { width: 100%; }
+.tip-today {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; text-align: left; font: inherit; color: var(--nt-text);
+  background: var(--nt-primary-50); border: 1px solid var(--nt-primary-100); border-radius: 20px; cursor: pointer; margin: 0 0 16px;
+}
+.tip-today.big { margin: 0; }
+.tip-today:hover { background: var(--nt-primary-100); }
+.tip-today .grow { display: flex; flex-direction: column; gap: 2px; }
+.link-line { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--nt-primary); }
+.tip-row { display: flex; align-items: stretch; gap: 8px; }
+.tip-row > button:first-child { flex: 1; min-width: 0; }
+.tip-row .icon-btn { align-self: center; }
+.tip-list .grow { display: flex; flex-direction: column; gap: 2px; }
+.tip-figure { display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--nt-sand); }
+.tip-figure strong { font-family: var(--nt-font-head); font-size: 32px; line-height: 1; color: var(--nt-primary-strong); }
+.tip-figure span { font-size: 14px; color: var(--nt-text-2); }
+.tip-body { margin: 0; font-size: 17px; line-height: 1.6; }
+.tip-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tip-tags li { padding: 2px 10px; border-radius: 999px; background: var(--nt-sand); color: var(--nt-text-2); font-size: 12px; font-weight: 600; }
+.tip-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tip-actions .btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.tip-today .related-icon { background: var(--nt-surface); }
+.tip-actions .btn { height: 48px; border-radius: 14px; font-size: 15px; }
+.tip-list .tip-row > button:first-child { flex: 1; min-width: 0; width: auto; }
+.tip-list .tip-row > .icon-btn { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: var(--nt-primary-50); }
