@@ -204,3 +204,57 @@ legend { font-weight: 600; font-size: 13px; padding: 0 6px; }
 .nutrients dt { font-weight: 600; }
 .nutrients dd { margin: 0; font-variant-numeric: tabular-nums; }
 .nutrients .sub dt { font-weight: 400; color: var(--nt-text-2); padding-left: 16px; }
+
+/* Módulo 4: supermercado */
+.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; border-radius: 14px; background: var(--nt-sand); gap: 2px; }
+.seg button {
+  font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; border: 0; border-radius: 10px; padding: 0 4px;
+  background: transparent; color: var(--nt-text-2); cursor: pointer;
+}
+.seg button.on { background: var(--nt-surface); color: var(--nt-text); box-shadow: 0 1px 3px rgba(28, 35, 29, 0.12); }
+.product-title { margin-top: 4px !important; font-size: 22px !important; }
+.inline-form { align-items: flex-end; }
+.inline-form .btn { flex: none; }
+.inline-form label { display: flex; flex-direction: column; gap: 4px; }
+.box { padding: 16px; border-radius: var(--nt-radius-card); background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.lights { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lights li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: var(--nt-radius-ctl); font-size: 13px; }
+.light-low { background: var(--nt-primary-50); }
+.light-medium { background: var(--nt-warn-bg); }
+.light-high { background: var(--nt-danger-bg); }
+.light-high span:last-child { color: var(--nt-danger); font-weight: 600; }
+.additives { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.additives li { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: var(--nt-radius-ctl); background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.additives li.caution { background: var(--nt-info-bg); border-color: transparent; }
+.additives li.attention { background: var(--nt-warn-bg); border-color: transparent; }
+.strong { font-weight: 600; color: var(--nt-warn); }
+h3 svg { vertical-align: -3px; }
+.ingredients { padding: 12px 16px; border-radius: var(--nt-radius-ctl); background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.ingredients summary { font-weight: 600; cursor: pointer; }
+.ingredients p { margin: 8px 0 0; font-size: 14px; color: var(--nt-text-2); }
+.expiry { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--nt-radius-card); background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.expiry-head { display: flex; align-items: center; gap: 8px; color: var(--nt-primary); }
+.expiry-head strong { color: var(--nt-text); }
+.expiry .btn { align-self: flex-start; }
+.expiry-state { margin: 0; font-family: var(--nt-font-head); font-size: 20px; font-weight: 800; }
+.expiry-ok .expiry-state { color: var(--nt-success); }
+.expiry-soon .expiry-state, .expiry-today .expiry-state { color: var(--nt-warn); }
+.expiry-expired { background: var(--nt-danger-bg); border-color: transparent; }
+.expiry-expired .expiry-state { color: var(--nt-danger); }
+.compare { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--nt-surface); border: 1px solid var(--nt-line); border-radius: 20px; overflow: hidden; font-size: 14px; }
+.compare th, .compare td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--nt-line); font-variant-numeric: tabular-nums; }
+.compare th[scope="row"] { text-align: left; font-weight: 600; }
+.compare thead th { font-family: var(--nt-font-head); font-weight: 800; background: var(--nt-primary-50); }
+.compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+.compare td.more { background: var(--nt-accent-100); font-weight: 700; }
+.chooser { display: flex; flex-direction: column; gap: 10px; }
+.items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.items li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 20px; background: var(--nt-surface); border: 1px solid var(--nt-line); }
+.items li.done .label { text-decoration: line-through; color: var(--nt-text-3); }
+.item-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.grow { flex: 1; min-width: 0; }
+.thumb { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex: none; background: var(--nt-sand); }
+.thumb.empty { display: flex; align-items: center; justify-content: center; color: var(--nt-text-3); }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--nt-primary-50); color: var(--nt-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.filter { display: flex; flex-direction: column; gap: 4px; }
+.items label.radio { display: flex; align-items: center; }

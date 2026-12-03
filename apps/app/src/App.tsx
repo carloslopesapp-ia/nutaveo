@@ -10,6 +10,7 @@ import { Profile } from "./screens/Profile";
 import { Account } from "./screens/Account";
 import { Checkout, CreditsSection, DemoBanner } from "./screens/Billing";
 import { Plate } from "./screens/Plate";
+import { Supermarket } from "./screens/Supermarket";
 import { House, UserRound } from "lucide-react";
 
 const STORAGE_KEY = "nutaveo.locale";
@@ -48,7 +49,7 @@ function readUrl(): { mode: AuthMode; token?: string; notice?: MessageKey } {
   return { mode: "signIn" };
 }
 
-type View = "home" | "account" | "profile" | "checkout" | "plate";
+type View = "home" | "account" | "profile" | "checkout" | "plate" | "supermarket";
 
 /** Ao voltar do cartão/Bizum, o endereço traz ?payment=<id>. */
 function readPaymentReturn(): string | null {
@@ -177,6 +178,8 @@ export function App() {
     content = <Checkout state={billing} kind={purchase} resumePaymentId={returningPayment} onPaid={loadBilling} />;
   } else if (view === "plate") {
     content = <Plate billing={billing} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
+  } else if (view === "supermarket") {
+    content = <Supermarket billing={billing} country={me.country} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} />;
   } else if (view === "account") {
     content = (
       <Account
@@ -199,7 +202,7 @@ export function App() {
         {billing && <DemoBanner state={billing} onSubscribe={() => openCheckout("subscription")} />}
         <nav className="grid" aria-label={t(locale, "nav.home")}>
           {modules.map((m) => (
-            <button key={m.id} className="card" disabled={!m.ready} onClick={() => m.id === "plate" && setView("plate")}>
+            <button key={m.id} className="card" disabled={!m.ready} onClick={() => (m.id === "plate" || m.id === "supermarket") && setView(m.id)}>
               <span className="icon" aria-hidden="true">
                 <m.icon size={24} strokeWidth={2} />
               </span>

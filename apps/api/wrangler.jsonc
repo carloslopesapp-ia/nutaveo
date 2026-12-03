@@ -14,9 +14,11 @@
     // Módulo 1: "true" = Eupago de testes (sandbox). Mudar para "false" só no lançamento.
     "EUPAGO_SANDBOX": "true",
     // Módulo 3: IA que lê os pratos (decisão do Carlos). Mudar de modelo = mudar só esta linha.
-    "AI_MODEL": "claude-sonnet-5-5"
+    "AI_MODEL": "claude-sonnet-5-5",
+    // Módulo 4: modelo barato para tarefas simples (ler a data de validade).
+    "AI_MODEL_FAST": "claude-haiku-5-5"
   },
-  // Módulo 3: fotos dos pratos. Bucket privado com jurisdição UE (ver docs/MODULO-3.md).
+  // Módulo 3 e 4: fotos dos pratos e dos produtos. Bucket privado com jurisdição UE (ver docs/MODULO-3.md).
   "r2_buckets": [{ "binding": "PLATES", "bucket_name": "nutaveo-plates", "jurisdiction": "eu" }],
   // Emails de confirmação e recuperação (Cloudflare Email Service). Ver docs/MODULO-0.md.
   // Todos os dias às 9h (UTC): lembretes de renovação (Módulo 1) e apagar fotos com mais de 30 dias (Módulo 3).

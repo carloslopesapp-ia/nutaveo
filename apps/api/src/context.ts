@@ -3,6 +3,8 @@ import type { Db } from "./db/client";
 import type { PaymentProvider } from "./payments/types";
 import type { PlateVision } from "./vision/types";
 import type { PhotoStore } from "./storage/photos";
+import type { ProductVision } from "./vision/products";
+import type { ProductCatalog } from "./catalog/openfoodfacts";
 
 /** O que cada pedido tem disponível (preparado em app.ts). */
 export type AppEnv = {
@@ -17,7 +19,11 @@ export type AppEnv = {
     apiOrigin: string;
     /** IA que lê os pratos (null enquanto não houver chave ANTHROPIC_API_KEY). */
     vision: PlateVision | null;
-    /** Fotos dos pratos (R2). */
+    /** Fotos dos pratos e dos produtos (R2). */
     photos: PhotoStore;
+    /** Módulo 4: IA que lê frescos, rótulos e datas (null sem ANTHROPIC_API_KEY). */
+    productVision: ProductVision | null;
+    /** Módulo 4: catálogo de embalados pelo código de barras (Open Food Facts). */
+    catalog: ProductCatalog;
   };
 };

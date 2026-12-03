@@ -21,7 +21,7 @@ import { schema } from "../db/client";
 import { decryptJson, encryptJson } from "../crypto";
 import { consentInput, healthInput, profileInput } from "../validation";
 
-const { profile, healthProfile, consent, auditLog, user, session, account, plateReading } = schema;
+const { profile, healthProfile, consent, auditLog, user, session, account, plateReading, productReading, supermarket, interestItem, shoppingItem } = schema;
 
 export const me = new Hono<AppEnv>();
 
@@ -195,6 +195,15 @@ me.get("/export", async (c) => {
     .from(plateReading)
     .where(eq(plateReading.userId, userId))
     .orderBy(asc(plateReading.createdAt));
+  // Módulo 4: supermercado.
+  const productRows = await db.select().from(productReading).where(eq(productReading.userId, userId)).orderBy(asc(productReading.createdAt));
+  const supermarketRows = await db.select({ id: supermarket.id, name: supermarket.name }).from(supermarket).where(eq(supermarket.userId, userId));
+  const interestRows = await db.select().from(interestItem).where(eq(interestItem.userId, userId)).orderBy(asc(interestItem.createdAt));
+  const shoppingRows = await db
+    .select({ text: shoppingItem.text, done: shoppingItem.done, interestId: shoppingItem.interestId, createdAt: shoppingItem.createdAt })
+    .from(shoppingItem)
+    .where(eq(shoppingItem.userId, userId))
+    .orderBy(asc(shoppingItem.createdAt));
   await audit(c, userId, "account.export");
   const data = {
     exportedAt: new Date().toISOString(),
@@ -214,6 +223,33 @@ me.get("/export", async (c) => {
       aiModel: p.model,
       photo: p.photoKey ? `${c.var.apiOrigin}/me/plates/${p.id}/photo` : null,
     })),
+    productReadings: productRows.map((r) => ({
+      id: r.id,
+      createdAt: r.createdAt,
+      kind: r.kind,
+      name: r.name,
+      brand: r.brand,
+      barcode: r.barcode,
+      source: r.source,
+      per100g: JSON.parse(r.per100g) as unknown,
+      ingredients: r.ingredients,
+      allergens: JSON.parse(r.allergens) as unknown,
+      additives: JSON.parse(r.additives) as unknown,
+      expiry: r.expiryDate ? { date: r.expiryDate, kind: r.expiryKind } : null,
+      aiModel: r.model,
+      photo: r.photoKey ? `${c.var.apiOrigin}/me/products/${r.id}/photo` : null,
+    })),
+    supermarkets: supermarketRows,
+    interests: interestRows.map((i) => ({
+      id: i.id,
+      name: i.name,
+      priceMinor: i.priceMinor,
+      currency: i.currency,
+      supermarketId: i.supermarketId,
+      createdAt: i.createdAt,
+      photo: i.photoKey ? `${c.var.apiOrigin}/me/interests/${i.id}/photo` : null,
+    })),
+    shoppingList: shoppingRows,
   };
   c.header("Content-Disposition", `attachment; filename="nutaveo-dados-${new Date().toISOString().slice(0, 10)}.json"`);
   c.header("Cache-Control", "no-store");
@@ -226,7 +262,7 @@ me.delete("/", async (c) => {
   if (body?.confirm !== "DELETE") return c.json({ error: "confirmation_required" }, 400);
   // O registo fica anónimo (user_id passa a null pela regra "set null").
   await audit(c, userId, "account.delete");
-  // Fotos dos pratos no R2 (as leituras na base de dados vão em cascata).
+  // Fotos dos pratos, produtos e interesses no R2 (as linhas na base de dados vão em cascata).
   await c.var.photos.deleteUser(userId);
   // Apaga o utilizador; sessões, contas, perfil, saúde e consentimentos vão em cascata.
   await c.var.db.delete(user).where(eq(user.id, userId));
