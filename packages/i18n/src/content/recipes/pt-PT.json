@@ -1,0 +1,279 @@
+{
+ "units": {
+  "un": {
+   "one": "un.",
+   "other": "un."
+  },
+  "tbsp": {
+   "one": "colher de sopa",
+   "other": "colheres de sopa"
+  },
+  "tsp": {
+   "one": "colher de chá",
+   "other": "colheres de chá"
+  },
+  "clove": {
+   "one": "dente",
+   "other": "dentes"
+  },
+  "slice": {
+   "one": "rodela",
+   "other": "rodelas"
+  },
+  "handful": {
+   "one": "punhado",
+   "other": "punhados"
+  }
+ },
+ "ingredients": {
+  "water": "Água",
+  "salt": "Sal",
+  "olive_oil": "Azeite",
+  "onion": "Cebola",
+  "garlic": "Alho",
+  "potato": "Batata",
+  "kale": "Couve galega",
+  "chorizo": "Chouriço",
+  "tomato": "Tomate",
+  "canned_tomato": "Tomate pelado em lata",
+  "cucumber": "Pepino",
+  "pepper": "Pimento",
+  "vinegar": "Vinagre",
+  "rice": "Arroz",
+  "black_beans": "Feijão preto cozido",
+  "white_beans": "Feijão-branco cozido",
+  "chickpeas": "Grão-de-bico cozido",
+  "beef_mince": "Carne de vaca picada",
+  "carrot": "Cenoura",
+  "celery": "Aipo",
+  "peas": "Ervilhas congeladas",
+  "milk": "Leite",
+  "butter": "Manteiga",
+  "yoghurt": "Iogurte natural",
+  "eggs": "Ovos",
+  "chicken_breast": "Peito de frango",
+  "salmon": "Salmão",
+  "tuna": "Atum em conserva (ao natural)",
+  "pasta": "Massa seca",
+  "oats": "Flocos de aveia",
+  "tahini": "Tahini (pasta de sésamo)",
+  "spinach": "Espinafres",
+  "broccoli": "Brócolos",
+  "courgette": "Curgete",
+  "pumpkin": "Abóbora",
+  "sweet_potato": "Batata-doce",
+  "banana": "Banana",
+  "apple": "Maçã",
+  "strawberries": "Morangos",
+  "blueberries": "Mirtilos",
+  "lemon_juice": "Sumo de limão",
+  "lemon": "Limão",
+  "ginger": "Gengibre",
+  "mint": "Hortelã",
+  "tea": "Chá verde (preparado)"
+ },
+ "recipes": {
+  "caldo-verde": {
+   "title": "Caldo verde",
+   "description": "A sopa portuguesa mais conhecida: batata cremosa, couve em tiras finas e uma rodela de chouriço.",
+   "steps": [
+    "Descasca a batata e corta-a em pedaços. Descasca a cebola e o alho e pica-os.",
+    "Num tacho, aquece metade do azeite e refoga a cebola e o alho até ficarem macios. Junta a batata, a água e o sal e deixa cozer cerca de 20 minutos.",
+    "Tritura tudo com a varinha mágica até ficar cremoso.",
+    "Corta a couve em tiras muito finas, junta-a ao caldo e deixa ferver mais 5 minutos.",
+    "Serve com o chouriço às rodelas e um fio do azeite que sobrou."
+   ]
+  },
+  "gazpacho": {
+   "title": "Gaspacho",
+   "description": "Sopa fria de tomate, perfeita para dias de calor. Não vai ao lume.",
+   "steps": [
+    "Lava os legumes. Corta o tomate, o pepino, o pimento e o alho em pedaços.",
+    "Coloca tudo num liquidificador ou no copo da varinha com o azeite, o vinagre e o sal.",
+    "Tritura até ficar liso, prova e acerta o sal.",
+    "Deixa arrefecer no frigorífico pelo menos 1 hora e serve frio."
+   ]
+  },
+  "arroz-feijao": {
+   "title": "Arroz com feijão preto",
+   "description": "A base de muitas refeições no Brasil: arroz soltinho e feijão cozido com alho e cebola.",
+   "steps": [
+    "Pica a cebola e o alho.",
+    "Numa panela, aquece metade do azeite e refoga metade da cebola e do alho. Junta o arroz, mexe durante 1 minuto, acrescenta a água e uma pitada de sal. Tapa e cozinha em lume brando cerca de 15 minutos, até a água secar.",
+    "Noutra panela, refoga o resto da cebola e do alho no azeite que sobrou. Junta o feijão já cozido e um pouco do seu caldo e deixa apurar 10 minutos.",
+    "Serve o arroz e o feijão lado a lado."
+   ]
+  },
+  "shepherds-pie": {
+   "title": "Shepherd's pie",
+   "description": "Clássico britânico: carne picada com legumes, coberta de puré de batata e gratinada.",
+   "steps": [
+    "Descasca a batata, corta-a e coze-a em água com sal cerca de 20 minutos, até ficar macia. Escorre e faz puré com o leite e a manteiga.",
+    "Entretanto, refoga no azeite a cebola e a cenoura picadas. Junta a carne e mexe até perder a cor rosada.",
+    "Acrescenta o tomate e as ervilhas e deixa apurar 10 minutos.",
+    "Pré-aquece o forno a {c:200}. Passa o recheio para uma travessa, cobre com o puré e risca a superfície com um garfo.",
+    "Leva ao forno cerca de 20 minutos, até ficar dourado."
+   ]
+  },
+  "chicken-noodle-soup": {
+   "title": "Sopa de galinha com massa",
+   "description": "Sopa reconfortante americana: caldo claro, frango desfiado, legumes e massa.",
+   "steps": [
+    "Pica a cebola, o aipo e a cenoura e refoga-os no azeite, num tacho, durante 5 minutos.",
+    "Junta o peito de frango, a água e o sal. Deixa cozer em lume brando 20 minutos, até o frango estar totalmente cozinhado, sem parte rosada.",
+    "Retira o frango, desfia-o e volta a pô-lo no tacho.",
+    "Junta a massa e deixa cozer o tempo indicado na embalagem. Serve quente."
+   ]
+  },
+  "omelete-espinafres": {
+   "title": "Omelete de espinafres",
+   "description": "Rápida, leve e com muita proteína. Boa para o pequeno-almoço ou para um jantar simples.",
+   "steps": [
+    "Pica a cebola. Bate os ovos com o sal.",
+    "Aquece o azeite numa frigideira e refoga a cebola durante 2 minutos.",
+    "Junta os espinafres e mexe até murcharem.",
+    "Deita os ovos batidos, deixa firmar em lume médio, dobra ao meio e serve."
+   ]
+  },
+  "grao-espinafres": {
+   "title": "Grão com espinafres",
+   "description": "Prato tradicional, simples e económico: grão-de-bico, espinafres e tomate.",
+   "steps": [
+    "Pica a cebola e o alho e refoga no azeite até ficarem macios.",
+    "Junta o tomate e deixa apurar 5 minutos.",
+    "Acrescenta o grão escorrido e os espinafres e tempera com sal.",
+    "Cozinha 10 minutos em lume brando, até os espinafres murcharem e o molho engrossar."
+   ]
+  },
+  "hummus": {
+   "title": "Húmus",
+   "description": "Creme de grão-de-bico para barrar, molhar legumes ou acompanhar pratos.",
+   "steps": [
+    "Escorre o grão-de-bico.",
+    "Coloca todos os ingredientes num processador de alimentos ou no copo da varinha.",
+    "Tritura até ficar cremoso, juntando um pouco mais de água se estiver muito espesso.",
+    "Prova, acerta o sal e serve com um fio de azeite."
+   ]
+  },
+  "sopa-abobora": {
+   "title": "Sopa de abóbora",
+   "description": "Sopa suave e cremosa, com poucos ingredientes e muita cor.",
+   "steps": [
+    "Descasca a abóbora, a cenoura, a cebola e a batata e corta tudo em pedaços.",
+    "Refoga a cebola no azeite durante 3 minutos.",
+    "Junta os restantes legumes, a água e o sal e cozinha cerca de 25 minutos.",
+    "Tritura até ficar cremoso."
+   ]
+  },
+  "salada-atum-feijao": {
+   "title": "Salada de atum e feijão-branco",
+   "description": "Salada completa que se faz em 10 minutos, sem fogão.",
+   "steps": [
+    "Escorre o atum e o feijão.",
+    "Corta o tomate em cubos e a cebola em meias-luas finas.",
+    "Mistura tudo numa taça com o azeite, o sumo de limão e o sal.",
+    "Deixa repousar uns minutos antes de servir."
+   ]
+  },
+  "panquecas-banana-aveia": {
+   "title": "Panquecas de banana e aveia",
+   "description": "Sem farinha nem açúcar adicionado: a doçura vem da banana.",
+   "steps": [
+    "Esmaga as bananas num prato fundo.",
+    "Junta os ovos e a aveia e mistura bem.",
+    "Unta ligeiramente uma frigideira antiaderente com azeite.",
+    "Coloca pequenas porções de massa e cozinha 2 a 3 minutos de cada lado.",
+    "Serve morna, com fruta fresca."
+   ]
+  },
+  "sumo-verde": {
+   "title": "Sumo verde de pepino e maçã",
+   "description": "Sumo fresco e leve. É melhor bebê-lo logo depois de feito.",
+   "steps": [
+    "Lava bem todos os ingredientes. Corta o pepino, a maçã e o aipo em pedaços e descasca o gengibre.",
+    "Tritura tudo no liquidificador com a água e o sumo de limão.",
+    "Se preferires, passa por um coador. Serve com gelo."
+   ]
+  },
+  "batido-frutos-vermelhos": {
+   "title": "Batido de frutos vermelhos",
+   "description": "Cremoso, colorido e sem açúcar adicionado.",
+   "steps": [
+    "Lava os morangos e tira-lhes o cabo.",
+    "Coloca todos os ingredientes no liquidificador.",
+    "Bate até ficar liso e serve logo."
+   ]
+  },
+  "cha-gengibre-limao": {
+   "title": "Chá de gengibre e limão",
+   "description": "Bebida quente e aromática, sem açúcar.",
+   "steps": [
+    "Descasca o gengibre e corta-o em rodelas finas.",
+    "Ferve a água, junta o gengibre e deixa em infusão, tapado, durante 10 minutos.",
+    "Coa, junta o sumo de limão e serve quente."
+   ]
+  },
+  "cha-gelado-hortela": {
+   "title": "Chá gelado de hortelã e limão",
+   "description": "Refrescante e sem açúcar, para fazer em quantidade e guardar no frigorífico.",
+   "steps": [
+    "Prepara 500 ml de chá verde com um saquinho e deixa arrefecer um pouco.",
+    "Junta a hortelã e deixa em infusão até arrefecer por completo.",
+    "Coa, junta a restante água fria e o sumo de limão.",
+    "Leva ao frigorífico pelo menos 2 horas e serve com gelo."
+   ]
+  },
+  "salmao-legumes": {
+   "title": "Salmão com legumes no forno",
+   "description": "Refeição completa num só tabuleiro, com gorduras boas e muita fibra.",
+   "steps": [
+    "Pré-aquece o forno a {c:200}.",
+    "Corta o brócolo em ramos e a curgete em meias-luas. Espalha no tabuleiro com metade do azeite, o alho picado e o sal.",
+    "Coloca o salmão por cima, regado com o resto do azeite e o sumo de limão.",
+    "Leva ao forno 15 a 20 minutos, até o salmão estar bem cozinhado e se desfazer em lascas."
+   ]
+  },
+  "molho-tomate": {
+   "title": "Molho de tomate caseiro",
+   "description": "Base para massas, arroz e pizzas, sem açúcar nem conservantes adicionados.",
+   "steps": [
+    "Pica a cebola e o alho.",
+    "Refoga no azeite em lume brando até ficarem translúcidos.",
+    "Junta o tomate e o sal.",
+    "Deixa cozer 25 minutos em lume brando, mexendo de vez em quando.",
+    "Tritura se preferires um molho liso."
+   ]
+  },
+  "batata-doce-air-fryer": {
+   "title": "Batata-doce na air fryer",
+   "description": "Gomos dourados por fora e macios por dentro, com pouco azeite.",
+   "steps": [
+    "Lava a batata-doce e corta-a em gomos.",
+    "Mistura com o azeite e o sal.",
+    "Pré-aquece a air fryer a {c:200}.",
+    "Coze os gomos 18 a 20 minutos, abanando o cesto a meio."
+   ]
+  },
+  "frango-air-fryer": {
+   "title": "Frango com brócolos na air fryer",
+   "description": "Peito de frango suculento e brócolos crocantes, prontos em 20 minutos.",
+   "steps": [
+    "Corta o frango em tiras. Mistura com o azeite, o sumo de limão, o alho picado e o sal.",
+    "Pré-aquece a air fryer a {c:190}.",
+    "Coze o frango durante 10 minutos.",
+    "Junta os brócolos e coze mais 8 a 10 minutos. O frango tem de ficar bem cozinhado, sem parte rosada ({c:75} no centro).",
+    "Lava as mãos, a tábua e a faca depois de mexer no frango cru."
+   ]
+  },
+  "agua-pepino-hortela": {
+   "title": "Água aromatizada de pepino e hortelã",
+   "description": "Para beber mais água, com sabor e sem açúcar.",
+   "steps": [
+    "Lava o pepino e corta-o em rodelas finas.",
+    "Coloca o pepino, a hortelã e o limão numa jarra.",
+    "Junta a água, tapa e deixa no frigorífico pelo menos 2 horas.",
+    "Serve com gelo. Consome no mesmo dia ou no dia seguinte."
+   ]
+  }
+ }
+}
