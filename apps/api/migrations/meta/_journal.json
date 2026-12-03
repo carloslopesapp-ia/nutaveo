@@ -29,6 +29,13 @@
       "when": 1796252622882,
       "tag": "0003_modulo4_supermercado",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796268153865,
+      "tag": "0004_tabelas_alimentos",
+      "breakpoints": true
     }
   ]
 }

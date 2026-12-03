@@ -31,21 +31,35 @@ export type ProductKind = (typeof productKinds)[number];
 /**
  * De onde vêm os números. A app mostra sempre a fonte.
  * insa (PT), bedca (ES), taco (BR), cofid (UK), usda (US): tabelas oficiais.
+ * efsa: base europeia da EFSA (dados de Espanha), usada em Espanha enquanto a BEDCA não autorizar.
  * off: Open Food Facts (código de barras). label: lido do rótulo pela IA. estimate: estimativa da IA.
  */
-export const nutritionSources = ["insa", "bedca", "taco", "cofid", "usda", "off", "label", "estimate"] as const;
+export const nutritionSources = ["insa", "bedca", "efsa", "taco", "cofid", "usda", "off", "label", "estimate"] as const;
 export type NutritionSource = (typeof nutritionSources)[number];
-export type FoodTableSource = Extract<NutritionSource, "insa" | "bedca" | "taco" | "cofid" | "usda">;
+export type FoodTableSource = Extract<NutritionSource, "insa" | "bedca" | "efsa" | "taco" | "cofid" | "usda">;
 
-/** A tabela oficial de cada país. */
-export const officialFoodTable: Record<Country, FoodTableSource> = { PT: "insa", ES: "bedca", BR: "taco", GB: "cofid", US: "usda" };
+/** A tabela de cada país. Espanha: a BEDCA exige autorização expressa, por isso usa os dados de Espanha da EFSA. */
+export const officialFoodTable: Record<Country, FoodTableSource> = { PT: "insa", ES: "efsa", BR: "taco", GB: "cofid", US: "usda" };
 
 /**
- * Tabelas que já podemos usar numa app paga (licença verificada em 2026-12-02):
- * CoFID = Open Government Licence v3; USDA FoodData Central = domínio público (CC0).
- * INSA, BEDCA e TACO entram aqui quando chegar a autorização (ver docs/MODULO-4.md).
+ * Tabelas em uso (ver docs/MODULO-4.md):
+ * - CoFID = Open Government Licence v3; USDA FoodData Central = domínio público (CC0).
+ * - INSA: o ficheiro pede a fonte visível; EFSA: reutilização autorizada citando a EFSA;
+ *   TACO: descarga livre sem termos. O uso comercial destas três ainda não foi confirmado
+ *   por escrito (Carlos decidiu avançar em 2026-12-03 e pedir confirmação por email).
+ * A BEDCA fica de fora: exige autorização expressa da AESAN.
  */
-export const LICENSED_FOOD_TABLES: readonly FoodTableSource[] = ["cofid", "usda"];
+export const LICENSED_FOOD_TABLES: readonly FoodTableSource[] = ["insa", "efsa", "taco", "cofid", "usda"];
+
+/**
+ * Algumas tabelas não têm todos os nutrientes (ex.: a TACO não tem açúcares). Na base fica null;
+ * a API completa esses buracos com a estimativa da IA para o mesmo produto, para nunca mostrar
+ * "0 g de açúcar" numa fruta só porque a tabela não mediu.
+ */
+export type PartialNutrients = { [K in keyof Nutrients]: number | null };
+export function fillNutrientGaps(per100: PartialNutrients, fallback: Nutrients): Nutrients {
+  return Object.fromEntries(nutrientKeys.map((k) => [k, per100[k] ?? fallback[k] ?? 0])) as Nutrients;
+}
 
 /** Ordem de procura num país: a tabela do país (se autorizada), depois CoFID e USDA. */
 export function foodTablesFor(country: Country, licensed: readonly FoodTableSource[] = LICENSED_FOOD_TABLES): FoodTableSource[] {
@@ -58,7 +72,8 @@ export type FoodCompositionEntry = {
   source: FoodTableSource;
   code: string;
   name: string;
-  per100g: Nutrients;
+  /** null = a tabela não tem este nutriente. */
+  per100g: PartialNutrients;
 };
 
 // ---------- Semáforo (por 100 g / 100 ml) ----------

@@ -258,7 +258,7 @@ export const plateReading = pgTable(
 /**
  * Tabelas oficiais de composição de alimentos (a "estante": um livro por país).
  * Valores por 100 g de parte comestível. Carregadas pelo script scripts/import-foods.ts.
- * source: insa, bedca, taco, cofid, usda (ver LICENSED_FOOD_TABLES em @nutaveo/domain).
+ * source: insa, efsa, taco, cofid, usda (ver LICENSED_FOOD_TABLES em @nutaveo/domain).
  */
 export const foodComposition = pgTable(
   "food_composition",
@@ -291,7 +291,7 @@ export const productReading = pgTable(
     barcode: text("barcode"),
     detail: text("detail"),
     isDrink: boolean("is_drink").notNull().default(false),
-    /** insa, bedca, taco, cofid, usda, off, label, estimate */
+    /** insa, efsa, taco, cofid, usda, off, label, estimate */
     source: text("source").notNull(),
     foodCode: text("food_code"),
     /** JSON: Nutrients por 100 g. */

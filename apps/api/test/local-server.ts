@@ -19,6 +19,7 @@ const catalog = memoryCatalog([
   },
 ]);
 const { app, outbox, payments, db } = await setup({ catalog });
+await db.delete(schema.foodComposition);
 await db.insert(schema.foodComposition).values([
   { source: "cofid", code: "16-123", name: "Sardines, raw", per100g: JSON.stringify({ ...z, energyKcal: 165, proteinG: 20.6, fatG: 9.2, saturatedFatG: 2.4, saltG: 0.3, calciumMg: 49, ironMg: 1.4, potassiumMg: 330, magnesiumMg: 30 }) },
   { source: "usda", code: "15051", name: "Fish, mackerel, jack, raw", per100g: JSON.stringify({ ...z, energyKcal: 114, proteinG: 19.4, fatG: 3.5, saturatedFatG: 1, saltG: 0.2, calciumMg: 30, ironMg: 1.1, potassiumMg: 360, magnesiumMg: 28 }) },

@@ -18,7 +18,7 @@ import { Hono, type Context } from "hono";
 import { and, desc, eq, lt } from "drizzle-orm";
 import { z } from "zod";
 import { isLocale, defaultLocale, type Locale } from "@nutaveo/i18n";
-import { PRODUCT_LIMITS, expiryKinds, foodTablesFor, isIsoDate, photoTypes, type PhotoType } from "@nutaveo/domain";
+import { PRODUCT_LIMITS, expiryKinds, fillNutrientGaps, foodTablesFor, isIsoDate, photoTypes, type Nutrients, type PhotoType } from "@nutaveo/domain";
 import type { AppEnv } from "../context";
 import { schema } from "../db/client";
 import { requireSession } from "../session";
@@ -101,7 +101,7 @@ products.post("/fresh", async (c) => {
       isDrink: a.isDrink,
       source: match?.source ?? "estimate",
       foodCode: match?.code ?? null,
-      per100g: JSON.stringify(match?.per100g ?? a.estimatePer100g),
+      per100g: JSON.stringify(match ? fillNutrientGaps(match.per100g, a.estimatePer100g) : a.estimatePer100g),
       searchTerms: JSON.stringify([...a.searchTerms, a.name]),
       allergens: JSON.stringify(a.allergens),
       model: vision.model,
@@ -255,7 +255,9 @@ products.patch("/:id", async (c) => {
     if (row.kind !== "fresh" || !sources.includes(parsed.data.food.source)) return c.json({ error: "invalid" }, 400);
     const food = await getFood(c.var.db, parsed.data.food.source, parsed.data.food.code);
     if (!food) return c.json({ error: "invalid" }, 400);
-    Object.assign(set, { source: food.source, foodCode: food.code, detail: food.name, per100g: JSON.stringify(food.per100g) });
+    // Buracos da tabela nova: ficam os valores que a leitura já tinha para este produto.
+    const per100g = fillNutrientGaps(food.per100g, JSON.parse(row.per100g) as Nutrients);
+    Object.assign(set, { source: food.source, foodCode: food.code, detail: food.name, per100g: JSON.stringify(per100g) });
   }
   if (Object.keys(set).length === 0) return c.json({ error: "invalid" }, 400);
   const [updated] = await c.var.db.update(productReading).set(set).where(eq(productReading.id, row.id)).returning();
