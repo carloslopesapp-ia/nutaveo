@@ -70,7 +70,19 @@
   "lemon": "Limón",
   "ginger": "Jengibre",
   "mint": "Menta",
-  "tea": "Té verde (preparado)"
+  "tea": "Té verde (preparado)",
+  "potato_skin": "Piel de patata",
+  "orange": "Naranja",
+  "orange_peel": "Cáscara de naranja",
+  "lemon_peel": "Cáscara de limón",
+  "beetroot": "Remolacha",
+  "beet_greens": "Hojas de remolacha",
+  "radish": "Rábano",
+  "radish_leaves": "Hojas de rábano",
+  "pumpkin_seeds": "Pipas de calabaza",
+  "bread": "Pan",
+  "rice_cooked": "Arroz cocido",
+  "black_pepper": "Pimienta negra"
  },
  "recipes": {
   "caldo-verde": {

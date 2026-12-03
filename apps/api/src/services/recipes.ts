@@ -11,11 +11,11 @@ import {
   emptyNutrients,
   foodTablesFor,
   ingredientDef,
+  ingredientKeys,
   nutrientKeys,
   recipeAllergens,
   recipeHazards,
   recipePrice,
-  recipes,
   type Country,
   type FoodCompositionEntry,
   type FoodTableSource,
@@ -41,14 +41,13 @@ const foodCache = new Map<string, FoodCompositionEntry | null>();
 /** Lê (uma vez) todos os alimentos que as receitas usam. */
 export async function loadRecipeFoods(db: Db): Promise<Map<string, FoodCompositionEntry | null>> {
   const missing = new Map<string, string[]>();
-  for (const r of recipes) {
-    for (const l of r.ingredients) {
-      for (const [source, code] of Object.entries(ingredientDef(l.key).foods)) {
-        if (!foodCache.has(`${source}:${code}`)) {
-          const list = missing.get(source) ?? [];
-          if (!list.includes(code)) list.push(code);
-          missing.set(source, list);
-        }
+  // Todos os ingredientes conhecidos (receitas, artigos de desperdício e receitas propostas a partir da despensa).
+  for (const key of ingredientKeys) {
+    for (const [source, code] of Object.entries(ingredientDef(key).foods)) {
+      if (!foodCache.has(`${source}:${code}`)) {
+        const list = missing.get(source) ?? [];
+        if (!list.includes(code)) list.push(code);
+        missing.set(source, list);
       }
     }
   }
@@ -64,7 +63,7 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 type Line = { nutrients: Nutrients; source: RecipeIngredientView["source"]; foodName: string | null; gapFilled: boolean };
 
 /** Nutrientes de uma quantidade de um ingrediente, pela ordem de tabelas do país. */
-function lineNutrients(key: Parameters<typeof ingredientDef>[0], grams: number, share: number, country: Country, foods: Map<string, FoodCompositionEntry | null>): Line {
+export function lineNutrients(key: Parameters<typeof ingredientDef>[0], grams: number, share: number, country: Country, foods: Map<string, FoodCompositionEntry | null>): Line {
   const def = ingredientDef(key);
   const zero = emptyNutrients();
   if (def.zero) return { nutrients: zero, source: "none", foodName: null, gapFilled: false };
@@ -99,7 +98,7 @@ export type RecipeContext = {
   health: HealthData | null;
 };
 
-function compute(def: RecipeDef, ctx: RecipeContext) {
+export function compute(def: RecipeDef, ctx: RecipeContext) {
   const lines = def.ingredients.map((l) => ({ l, ...lineNutrients(l.key, l.grams, l.share ?? 1, ctx.country, ctx.foods) }));
   const total = emptyNutrients();
   for (const { nutrients } of lines) for (const k of nutrientKeys) total[k] += nutrients[k];

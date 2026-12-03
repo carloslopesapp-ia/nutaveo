@@ -1,0 +1,147 @@
+{
+ "articles": {
+  "cascas-batata-crocantes": {
+   "title": "Cascas de batata crocantes",
+   "scrap": "Cascas de batata",
+   "description": "Em vez de deitares as cascas ao lixo, transforma-as num aperitivo crocante com sal e pimenta. Vê mais abaixo a comparação com a polpa.",
+   "steps": [
+    "Lava bem as batatas com uma escova, antes de as descascar, e usa só cascas de batatas firmes.",
+    "Seca as cascas com um pano e mistura-as com o azeite, o sal e a pimenta.",
+    "Espalha-as numa só camada num tabuleiro e coze no forno ou na air fryer a {c:200}, 12 a 15 minutos, virando a meio, até ficarem douradas e crocantes.",
+    "Deixa arrefecer uns minutos: ficam ainda mais crocantes. Serve como aperitivo."
+   ],
+   "keep": "Melhor no próprio dia. Guarda num recipiente fechado, num sítio seco, até 2 dias.",
+   "safety": "Não uses cascas verdes nem partes com rebentos: deita-as fora. Lava sempre as batatas antes de as descascar."
+  },
+  "cha-casca-laranja": {
+   "title": "Chá de casca de laranja",
+   "scrap": "Casca de laranja",
+   "description": "A casca da laranja perfuma a água quente e dá um chá suave e cítrico, sem açúcar.",
+   "steps": [
+    "Lava a laranja com água e uma escova antes de a descascar. Se puderes, escolhe laranjas de cultivo biológico.",
+    "Tira a casca em tiras finas, sem a parte branca por baixo, que é amarga.",
+    "Leva a água ao lume e, quando ferver, desliga, junta a casca e tapa durante 10 minutos.",
+    "Coa e bebe quente, ou deixa arrefecer e serve com gelo."
+   ],
+   "keep": "Bebe no próprio dia ou guarda no frigorífico, bem tapado, até 2 dias.",
+   "safety": "Lava muito bem a casca antes de a usar, porque pode ter resíduos de pesticidas e cera. Não uses laranjas com bolor."
+  },
+  "casca-limao-seca": {
+   "title": "Casca de limão seca",
+   "scrap": "Cascas de limão",
+   "description": "Seca as cascas dos limões que espremeste e guarda-as para perfumar chás, arroz, sopas e bolos.",
+   "steps": [
+    "Lava os limões com uma escova e seca-os. Escolhe, se puderes, limões de cultivo biológico.",
+    "Tira a casca em tiras finas, sem a parte branca por baixo.",
+    "Põe as tiras num tabuleiro e seca no forno a {c:70}, com a porta ligeiramente aberta, cerca de 2 horas, até ficarem quebradiças.",
+    "Deixa arrefecer por completo e guarda num frasco bem fechado."
+   ],
+   "keep": "Até 1 mês num frasco fechado, num sítio seco e fresco.",
+   "safety": "Só guardes as cascas quando estiverem totalmente secas e quebradiças: com humidade criam bolor. Se vires bolor ou sentires cheiro estranho, deita-as fora."
+  },
+  "folhas-beterraba-salteadas": {
+   "title": "Folhas de beterraba salteadas",
+   "scrap": "Folhas de beterraba",
+   "description": "As folhas que vêm com a beterraba são comestíveis e saborosas, parecidas com espinafres. Salteadas com alho, são um acompanhamento rápido.",
+   "steps": [
+    "Corta as folhas da beterraba logo que a compras e lava-as bem em água fria, em duas águas.",
+    "Corta os talos em pedaços pequenos e as folhas em tiras.",
+    "Numa frigideira, aquece o azeite e dora o alho em lâminas. Junta os talos e, 2 minutos depois, as folhas e o sal.",
+    "Salteia 3 a 5 minutos, até as folhas amolecerem, e serve de imediato."
+   ],
+   "keep": "Cozinhadas, guarda no frigorífico até 3 dias. As folhas cruas usam-se em 1 a 2 dias.",
+   "safety": "Usa só folhas frescas e firmes, sem manchas viscosas nem cheiro estranho, e lava-as bem para tirar a terra."
+  },
+  "sopa-folhas-rabanete": {
+   "title": "Sopa de folhas de rabanete",
+   "scrap": "Folhas de rabanete",
+   "description": "As folhas do rabanete têm um sabor ligeiramente picante e dão cor a uma sopa simples de batata.",
+   "steps": [
+    "Lava muito bem as folhas (a terra fica presa) e tira as partes amarelas ou moles.",
+    "Descasca e corta a batata e a cebola. Refoga a cebola no azeite durante 3 minutos.",
+    "Junta a batata, a água e o sal e cozinha cerca de 15 minutos. Junta as folhas e deixa mais 3 minutos.",
+    "Tritura com a varinha mágica e serve quente."
+   ],
+   "keep": "No frigorífico até 3 dias, em recipiente fechado. Aquece até ferver antes de comer.",
+   "safety": "Folhas amarelas, moles ou com bolor não servem: tira-as. Arrefece a sopa em menos de 2 horas antes de a pôr no frigorífico."
+  },
+  "sementes-abobora-torradas": {
+   "title": "Sementes de abóbora torradas",
+   "scrap": "Sementes de abóbora",
+   "description": "As sementes que tiras à abóbora são um petisco crocante, com magnésio e ferro.",
+   "steps": [
+    "Tira as sementes da polpa, lava-as num passador e seca-as bem com um pano.",
+    "Mistura-as com o azeite e o sal.",
+    "Espalha-as num tabuleiro e torra no forno a {c:160}, cerca de 20 minutos, mexendo a meio, até ficarem douradas.",
+    "Deixa arrefecer por completo antes de guardar."
+   ],
+   "keep": "Até 1 semana num frasco fechado, num sítio seco.",
+   "safety": "Seca bem as sementes antes de as guardar: a humidade cria bolor. Se tiverem cheiro a ranço ou bolor, deita-as fora."
+  },
+  "croutons-pao-duro": {
+   "title": "Croutons de pão duro",
+   "scrap": "Pão duro",
+   "description": "O pão que ficou duro vira croutons dourados para sopas e saladas, sem gastar mais nada.",
+   "steps": [
+    "Corta o pão duro em cubos pequenos.",
+    "Mistura-os com o azeite, o alho picado e o sal.",
+    "Espalha num tabuleiro e coze no forno a {c:180}, cerca de 12 minutos, mexendo a meio, até ficarem dourados e crocantes.",
+    "Deixa arrefecer e guarda num recipiente fechado."
+   ],
+   "keep": "Até 5 dias num recipiente fechado, num sítio seco.",
+   "safety": "Se o pão tiver bolor, deita-o fora todo: o bolor pode estar espalhado por dentro, mesmo onde não se vê."
+  },
+  "rabanadas-pao-duro": {
+   "title": "Rabanadas simples de pão duro",
+   "scrap": "Pão duro",
+   "description": "Fatias de pão duro embebidas em ovo e leite e douradas na frigideira, sem açúcar. Ficam bem com fruta fresca.",
+   "steps": [
+    "Bate os ovos com o leite num prato fundo.",
+    "Embebe as fatias de pão, virando-as, até ficarem húmidas mas sem se desfazerem.",
+    "Derrete a manteiga numa frigideira antiaderente e dora as fatias em lume médio, 3 a 4 minutos de cada lado, até o ovo ficar bem cozinhado por dentro.",
+    "Serve quente com fruta fresca."
+   ],
+   "keep": "Melhor na hora. Se sobrar, guarda no frigorífico até 2 dias e aquece bem antes de comer.",
+   "safety": "O ovo tem de ficar bem cozinhado, sem partes líquidas. Crianças pequenas, grávidas e pessoas com a imunidade mais frágil devem comer o ovo sempre bem cozinhado."
+  },
+  "bolachas-banana-aveia": {
+   "title": "Bolachas de banana e aveia",
+   "scrap": "Bananas muito maduras",
+   "description": "Só duas coisas: bananas muito maduras e aveia. A banana madura já é doce, por isso não leva açúcar.",
+   "steps": [
+    "Pré-aquece o forno a {c:180}.",
+    "Esmaga as bananas com um garfo até ficarem em puré.",
+    "Mistura a aveia e deixa repousar 5 minutos.",
+    "Põe colheradas num tabuleiro forrado com papel vegetal, achata ligeiramente e coze 15 minutos, até as bordas ficarem douradas."
+   ],
+   "keep": "Até 3 dias num recipiente fechado.",
+   "safety": "Usa bananas só com a casca escura. Se a polpa tiver bolor, estiver a escorrer ou cheirar a fermentado, deita fora."
+  },
+  "molho-tomates-moles": {
+   "title": "Molho de tomates moles",
+   "scrap": "Tomates muito maduros",
+   "description": "Os tomates que já estão moles demais para salada fazem um molho excelente: a cozedura concentra o sabor.",
+   "steps": [
+    "Tira as partes estragadas e lava os tomates. Se quiseres, tira a pele escaldando-os 1 minuto em água a ferver.",
+    "Refoga a cebola e o alho picados no azeite até ficarem macios.",
+    "Junta os tomates em pedaços e o sal e cozinha em lume brando uns 30 minutos, até reduzir.",
+    "Tritura, se preferires um molho liso."
+   ],
+   "keep": "No frigorífico até 4 dias, num frasco fechado.",
+   "safety": "Só tomates moles mas sem bolor, sem líquido a escorrer e sem cheiro azedo. Na dúvida, deita fora."
+  },
+  "bolinhos-arroz-sobras": {
+   "title": "Bolinhos de arroz de ontem",
+   "scrap": "Arroz cozido que sobrou",
+   "description": "O arroz que sobrou do jantar vira bolinhos dourados com ovo e cebola.",
+   "steps": [
+    "Usa arroz que arrefeceu depressa e esteve no frigorífico desde a refeição.",
+    "Mistura o arroz com os ovos, a cebola picada, o sal e a pimenta.",
+    "Aquece o azeite numa frigideira e deita colheradas da mistura, achatando-as.",
+    "Dora 3 a 4 minutos de cada lado, até estarem bem quentes por dentro, e serve."
+   ],
+   "keep": "Come no próprio dia. Se sobrar, guarda no frigorífico até 1 dia.",
+   "safety": "O arroz cozinhado deve ir ao frigorífico em menos de 1 hora e ser usado no dia seguinte, no máximo. Deixado fora do frigorífico, pode ter bactérias cujas toxinas o calor não elimina."
+  }
+ }
+}

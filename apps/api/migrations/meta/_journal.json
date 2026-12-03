@@ -57,6 +57,13 @@
       "when": 1796294505616,
       "tag": "0007_modulo9_exercicio",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796296583360,
+      "tag": "0008_modulo7_desperdicio",
+      "breakpoints": true
     }
   ]
 }

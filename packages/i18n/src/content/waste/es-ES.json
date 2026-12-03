@@ -1,0 +1,147 @@
+{
+ "articles": {
+  "cascas-batata-crocantes": {
+   "title": "Piel de patata crujiente",
+   "scrap": "Piel de patata",
+   "description": "En vez de tirar las pieles a la basura, conviértelas en un aperitivo crujiente con sal y pimienta. Más abajo verás la comparación con la pulpa.",
+   "steps": [
+    "Lava bien las patatas con un cepillo antes de pelarlas y usa solo pieles de patatas firmes.",
+    "Seca las pieles con un paño y mézclalas con el aceite, la sal y la pimienta.",
+    "Extiéndelas en una sola capa sobre una bandeja y hornéalas o ponlas en la freidora de aire a {c:200}, de 12 a 15 minutos, dándoles la vuelta a mitad, hasta que estén doradas y crujientes.",
+    "Déjalas enfriar unos minutos: quedan aún más crujientes. Sírvelas como aperitivo."
+   ],
+   "keep": "Mejor el mismo día. Guárdalas en un recipiente cerrado, en un sitio seco, hasta 2 días.",
+   "safety": "No uses pieles verdes ni partes con brotes: tíralas. Lava siempre las patatas antes de pelarlas."
+  },
+  "cha-casca-laranja": {
+   "title": "Té de cáscara de naranja",
+   "scrap": "Cáscara de naranja",
+   "description": "La cáscara de la naranja perfuma el agua caliente y da una infusión suave y cítrica, sin azúcar.",
+   "steps": [
+    "Lava la naranja con agua y un cepillo antes de pelarla. Si puedes, elige naranjas de cultivo ecológico.",
+    "Corta la cáscara en tiras finas, sin la parte blanca de debajo, que es amarga.",
+    "Pon el agua al fuego y, cuando hierva, apaga, añade la cáscara y tapa durante 10 minutos.",
+    "Cuela y bebe caliente, o deja enfriar y sirve con hielo."
+   ],
+   "keep": "Bébelo el mismo día o guárdalo en la nevera, bien tapado, hasta 2 días.",
+   "safety": "Lava muy bien la cáscara antes de usarla, porque puede tener restos de pesticidas y cera. No uses naranjas con moho."
+  },
+  "casca-limao-seca": {
+   "title": "Cáscara de limón seca",
+   "scrap": "Cáscaras de limón",
+   "description": "Seca las cáscaras de los limones que has exprimido y guárdalas para perfumar infusiones, arroz, sopas y bizcochos.",
+   "steps": [
+    "Lava los limones con un cepillo y sécalos. Si puedes, elige limones de cultivo ecológico.",
+    "Corta la cáscara en tiras finas, sin la parte blanca de debajo.",
+    "Pon las tiras en una bandeja y sécalas en el horno a {c:70}, con la puerta ligeramente abierta, unas 2 horas, hasta que estén quebradizas.",
+    "Deja enfriar del todo y guárdalas en un frasco bien cerrado."
+   ],
+   "keep": "Hasta 1 mes en un frasco cerrado, en un lugar seco y fresco.",
+   "safety": "Guarda las cáscaras solo cuando estén totalmente secas y quebradizas: con humedad crean moho. Si ves moho o notas un olor raro, tíralas."
+  },
+  "folhas-beterraba-salteadas": {
+   "title": "Hojas de remolacha salteadas",
+   "scrap": "Hojas de remolacha",
+   "description": "Las hojas que vienen con la remolacha son comestibles y sabrosas, parecidas a las espinacas. Salteadas con ajo, son una guarnición rápida.",
+   "steps": [
+    "Corta las hojas de la remolacha en cuanto la compres y lávalas bien con agua fría, en dos aguas.",
+    "Corta los tallos en trozos pequeños y las hojas en tiras.",
+    "En una sartén, calienta el aceite y dora el ajo en láminas. Añade los tallos y, 2 minutos después, las hojas y la sal.",
+    "Saltea de 3 a 5 minutos, hasta que las hojas se ablanden, y sirve enseguida."
+   ],
+   "keep": "Cocinadas, guárdalas en la nevera hasta 3 días. Las hojas crudas se usan en 1 o 2 días.",
+   "safety": "Usa solo hojas frescas y firmes, sin manchas viscosas ni olor raro, y lávalas bien para quitar la tierra."
+  },
+  "sopa-folhas-rabanete": {
+   "title": "Sopa de hojas de rábano",
+   "scrap": "Hojas de rábano",
+   "description": "Las hojas del rábano tienen un sabor ligeramente picante y dan color a una sopa sencilla de patata.",
+   "steps": [
+    "Lava muy bien las hojas (se queda tierra) y quita las partes amarillas o blandas.",
+    "Pela y corta la patata y la cebolla. Sofríe la cebolla en el aceite durante 3 minutos.",
+    "Añade la patata, el agua y la sal y cuece unos 15 minutos. Añade las hojas y deja 3 minutos más.",
+    "Tritura con la batidora de mano y sirve caliente."
+   ],
+   "keep": "En la nevera hasta 3 días, en un recipiente cerrado. Calienta hasta que hierva antes de comer.",
+   "safety": "Las hojas amarillas, blandas o con moho no sirven: quítalas. Enfría la sopa en menos de 2 horas antes de meterla en la nevera."
+  },
+  "sementes-abobora-torradas": {
+   "title": "Pipas de calabaza tostadas",
+   "scrap": "Pipas de calabaza",
+   "description": "Las pipas que sacas de la calabaza son un aperitivo crujiente, con magnesio y hierro.",
+   "steps": [
+    "Saca las pipas de la pulpa, lávalas en un colador y sécalas bien con un paño.",
+    "Mézclalas con el aceite y la sal.",
+    "Extiéndelas en una bandeja y tuéstalas en el horno a {c:160}, unos 20 minutos, removiendo a mitad, hasta que estén doradas.",
+    "Deja enfriar del todo antes de guardarlas."
+   ],
+   "keep": "Hasta 1 semana en un frasco cerrado, en un lugar seco.",
+   "safety": "Seca bien las pipas antes de guardarlas: la humedad crea moho. Si huelen a rancio o tienen moho, tíralas."
+  },
+  "croutons-pao-duro": {
+   "title": "Picatostes de pan duro",
+   "scrap": "Pan duro",
+   "description": "El pan que se ha puesto duro se convierte en picatostes dorados para sopas y ensaladas, sin gastar nada más.",
+   "steps": [
+    "Corta el pan duro en cubos pequeños.",
+    "Mézclalos con el aceite, el ajo picado y la sal.",
+    "Extiéndelos en una bandeja y hornéalos a {c:180}, unos 12 minutos, removiendo a mitad, hasta que estén dorados y crujientes.",
+    "Deja enfriar y guárdalos en un recipiente cerrado."
+   ],
+   "keep": "Hasta 5 días en un recipiente cerrado, en un lugar seco.",
+   "safety": "Si el pan tiene moho, tíralo entero: el moho puede estar extendido por dentro, incluso donde no se ve."
+  },
+  "rabanadas-pao-duro": {
+   "title": "Torrijas sencillas de pan duro",
+   "scrap": "Pan duro",
+   "description": "Rebanadas de pan duro empapadas en huevo y leche y doradas en la sartén, sin azúcar. Quedan bien con fruta fresca.",
+   "steps": [
+    "Bate los huevos con la leche en un plato hondo.",
+    "Empapa las rebanadas de pan, dándoles la vuelta, hasta que estén húmedas pero sin deshacerse.",
+    "Derrite la mantequilla en una sartén antiadherente y dora las rebanadas a fuego medio, de 3 a 4 minutos por cada lado, hasta que el huevo esté bien cocinado por dentro.",
+    "Sirve caliente con fruta fresca."
+   ],
+   "keep": "Mejor en el momento. Si sobra, guárdalas en la nevera hasta 2 días y caliéntalas bien antes de comer.",
+   "safety": "El huevo tiene que quedar bien cocinado, sin partes líquidas. Los niños pequeños, las embarazadas y las personas con las defensas más débiles deben comer el huevo siempre bien cocinado."
+  },
+  "bolachas-banana-aveia": {
+   "title": "Galletas de plátano y avena",
+   "scrap": "Plátanos muy maduros",
+   "description": "Solo dos cosas: plátanos muy maduros y avena. El plátano maduro ya es dulce, así que no lleva azúcar.",
+   "steps": [
+    "Precalienta el horno a {c:180}.",
+    "Aplasta los plátanos con un tenedor hasta obtener un puré.",
+    "Mezcla la avena y deja reposar 5 minutos.",
+    "Pon cucharadas en una bandeja forrada con papel de horno, aplástalas ligeramente y hornea 15 minutos, hasta que los bordes estén dorados."
+   ],
+   "keep": "Hasta 3 días en un recipiente cerrado.",
+   "safety": "Usa plátanos solo con la piel oscura. Si la pulpa tiene moho, gotea o huele a fermentado, tírala."
+  },
+  "molho-tomates-moles": {
+   "title": "Salsa de tomates blandos",
+   "scrap": "Tomates muy maduros",
+   "description": "Los tomates que ya están demasiado blandos para ensalada hacen una salsa excelente: la cocción concentra el sabor.",
+   "steps": [
+    "Quita las partes estropeadas y lava los tomates. Si quieres, pélalos escaldándolos 1 minuto en agua hirviendo.",
+    "Sofríe la cebolla y el ajo picados en el aceite hasta que estén blandos.",
+    "Añade los tomates en trozos y la sal y cuece a fuego lento unos 30 minutos, hasta que reduzca.",
+    "Tritura si prefieres una salsa lisa."
+   ],
+   "keep": "En la nevera hasta 4 días, en un frasco cerrado.",
+   "safety": "Solo tomates blandos pero sin moho, sin líquido que gotee y sin olor agrio. En caso de duda, tíralos."
+  },
+  "bolinhos-arroz-sobras": {
+   "title": "Tortitas de arroz de ayer",
+   "scrap": "Arroz cocido que sobró",
+   "description": "El arroz que sobró de la cena se convierte en tortitas doradas con huevo y cebolla.",
+   "steps": [
+    "Usa arroz que se enfrió rápido y estuvo en la nevera desde la comida.",
+    "Mezcla el arroz con los huevos, la cebolla picada, la sal y la pimienta.",
+    "Calienta el aceite en una sartén y echa cucharadas de la mezcla, aplastándolas.",
+    "Dora de 3 a 4 minutos por cada lado, hasta que estén bien calientes por dentro, y sirve."
+   ],
+   "keep": "Cómelas el mismo día. Si sobran, guárdalas en la nevera hasta 1 día.",
+   "safety": "El arroz cocinado debe ir a la nevera en menos de 1 hora y usarse al día siguiente como máximo. Si se deja fuera, puede tener bacterias cuyas toxinas el calor no elimina."
+  }
+ }
+}

@@ -103,6 +103,19 @@ export const ingredients = {
   ginger: { allergens: none, tags: ["vegetable"], foods: { cofid: "13-890", usda: "169231", insa: "1204" } },
   mint: { allergens: none, tags: ["vegetable"], foods: { usda: "173475", insa: "1900000031" } },
   tea: { allergens: none, tags: [], liquid: true, foods: { cofid: "17-165", usda: "171917", insa: "963", taco: "477" } },
+  // Módulo 7 (desperdício): partes que costumam ir para o lixo e alimentos de aproveitamento.
+  potato_skin: { allergens: none, tags: ["vegetable"], foods: { usda: "170034" } },
+  orange: { allergens: none, tags: ["fruit"], foods: { cofid: "14-327", usda: "169097" } },
+  orange_peel: { allergens: none, tags: ["fruit"], foods: { usda: "169103" } },
+  lemon_peel: { allergens: none, tags: ["fruit"], foods: { usda: "167749" } },
+  beetroot: { allergens: none, tags: ["vegetable"], foods: { usda: "169145" } },
+  beet_greens: { allergens: none, tags: ["vegetable"], foods: { usda: "170375" } },
+  radish: { allergens: none, tags: ["vegetable"], foods: { cofid: "13-656", usda: "169276" } },
+  radish_leaves: { allergens: none, tags: ["vegetable"], foods: { insa: "1900000027", cofid: "13-332" } },
+  pumpkin_seeds: { allergens: none, tags: [], foods: { cofid: "14-842", efsa: "ES-A015X", usda: "170188" } },
+  bread: { allergens: ["gluten"], tags: [], foods: { insa: "429", taco: "53", cofid: "11-1145", usda: "172686" } },
+  rice_cooked: { allergens: none, tags: [], foods: { insa: "403", taco: "3", cofid: "11-862", usda: "168878" } },
+  black_pepper: { allergens: none, tags: [], foods: { usda: "170931" } },
 } satisfies Record<string, IngredientDef>;
 export type IngredientKey = keyof typeof ingredients;
 export const ingredientKeys = Object.keys(ingredients) as IngredientKey[];

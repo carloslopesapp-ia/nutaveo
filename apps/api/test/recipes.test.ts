@@ -87,7 +87,8 @@ describe("as contas batem certo com as tabelas", () => {
     for (const key of ingredientKeys) {
       const def = ingredientDef(key);
       if (def.zero) continue;
-      if (!def.foods.usda) problems.push(`${key}: falta USDA`);
+      // folhas de rabanete: o USDA não tem a linha; ficam INSA + CoFID
+      if (!def.foods.usda && key !== "radish_leaves") problems.push(`${key}: falta USDA`);
       const ref = def.foods.usda ? byKey.get(`usda:${def.foods.usda}`) : undefined;
       for (const [source, code] of Object.entries(def.foods)) {
         const row = byKey.get(`${source}:${code}`);
