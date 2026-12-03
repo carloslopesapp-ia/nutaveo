@@ -108,16 +108,20 @@ type Props = {
   country: string | null;
   /** Abre o ecrã da lista de compras do Supermercado. */
   onOpenShopping: () => void;
+  /** Categoria já escolhida ao abrir (ex.: "diabetic", a partir do Módulo 8). */
+  initialCategory?: RecipeCategory;
+  /** Volta ao ecrã de onde veio (quando foi aberto a partir de outro módulo). */
+  onClose?: (() => void) | null;
 };
 
-export function Recipes({ onOpenShopping }: Props) {
+export function Recipes({ onOpenShopping, initialCategory, onClose }: Props) {
   const t = useT();
   const locale = useLocale();
   const { content, failed } = useRecipesContent();
   const [list, setList] = useState<RecipeSummary[] | null>(null);
   const [error, setError] = useState(false);
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<RecipeCategory | null>(null);
+  const [cat, setCat] = useState<RecipeCategory | null>(initialCategory ?? null);
   const [mark, setMark] = useState<Mark | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const price = usePrice();
@@ -152,6 +156,11 @@ export function Recipes({ onOpenShopping }: Props) {
 
   return (
     <section className="panel recipes">
+      {onClose && (
+        <button type="button" className="link back" onClick={onClose}>
+          <ArrowLeft size={16} aria-hidden="true" /> {t("common.back")}
+        </button>
+      )}
       <h2>{t("recipes.title")}</h2>
       <p className="muted">{t("recipes.intro")}</p>
       <label className="search">

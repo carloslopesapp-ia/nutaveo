@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { locales, localeNames, matchLocale, refineLocale, t, isLocale, type Locale, type MessageKey } from "@nutaveo/i18n";
-import { markets, type BillingState, type Country, type MeResponse, type PurchaseKind } from "@nutaveo/domain";
+import { markets, type BillingState, type RecipeCategory, type Country, type MeResponse, type PurchaseKind } from "@nutaveo/domain";
 import { modules } from "./modules";
 import { ApiError, api } from "./api";
 import { LocaleContext } from "./i18n";
@@ -17,6 +17,7 @@ import { Additives } from "./screens/Additives";
 import { Tips } from "./screens/Tips";
 import { TipOfTheDay } from "./tips/TipOfTheDay";
 import { Dictionary } from "./screens/Dictionary";
+import { Diabetes } from "./screens/Diabetes";
 import { NavContext } from "./nav";
 import { House, UserRound } from "lucide-react";
 
@@ -62,7 +63,7 @@ type View = "home" | "account" | "profile" | "checkout" | "module";
  * Ecrãs dos módulos. Ficam numa pilha: ao abrir uma ficha a partir de outro ecrã (ex.: um perigo a partir
  * de um prato), o ecrã de baixo fica escondido mas vivo, por isso a leitura não se perde ao voltar.
  */
-type ModuleEntry = { view: "plate" } | { view: "supermarket"; tab?: "shopping" } | { view: "recipes" } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null } | { view: "dictionary"; food: { source: string; code: string } | null } | { view: "tips"; id: string | null };
+type ModuleEntry = { view: "plate" } | { view: "supermarket"; tab?: "shopping" } | { view: "recipes"; category?: RecipeCategory } | { view: "hazards"; slug: string | null } | { view: "additives"; code: string | null } | { view: "dictionary"; food: { source: string; code: string } | null } | { view: "tips"; id: string | null } | { view: "diabetes"; lesson: string | null };
 const moduleStart: Record<string, ModuleEntry | undefined> = {
   plate: { view: "plate" },
   supermarket: { view: "supermarket" },
@@ -71,6 +72,7 @@ const moduleStart: Record<string, ModuleEntry | undefined> = {
   additives: { view: "additives", code: null },
   tips: { view: "tips", id: null },
   dictionary: { view: "dictionary", food: null },
+  diabetes: { view: "diabetes", lesson: null },
 };
 
 /** Ao voltar do cartão/Bizum, o endereço traz ?payment=<id>. */
@@ -123,7 +125,7 @@ export function App() {
 
   const push = (e: ModuleEntry) => setStack((st) => [...st, e]);
   const pop = () => setStack((st) => st.slice(0, -1));
-  const nav = { openHazard: (slug: string) => push({ view: "hazards", slug }), openAdditive: (code: string) => push({ view: "additives", code }), openFood: (source: string, code: string) => push({ view: "dictionary", food: { source, code } }) };
+  const nav = { openHazard: (slug: string) => push({ view: "hazards", slug }), openAdditive: (code: string) => push({ view: "additives", code }), openFood: (source: string, code: string) => push({ view: "dictionary", food: { source, code } }), openDiabetes: (lesson?: string) => push({ view: "diabetes", lesson: lesson ?? null }) };
 
   const openCheckout = (kind: PurchaseKind) => {
     setPurchase(kind);
@@ -212,13 +214,25 @@ export function App() {
         case "supermarket":
           return <Supermarket billing={billing} country={me.country} initialTab={e.tab} onRead={loadBilling} onSubscribe={() => openCheckout("subscription")} onClose={top > 0 ? pop : null} />;
         case "recipes":
-          return <Recipes country={me.country} onOpenShopping={() => push({ view: "supermarket", tab: "shopping" })} />;
+          return <Recipes country={me.country} initialCategory={e.category} onClose={top > 0 ? pop : null} onOpenShopping={() => push({ view: "supermarket", tab: "shopping" })} />;
         case "hazards":
           return <Hazards country={me.country} initialSlug={e.slug} onClose={top > 0 ? pop : null} />;
         case "additives":
           return <Additives initialCode={e.code} onClose={top > 0 ? pop : null} />;
         case "tips":
           return <Tips initialId={e.id} onClose={top > 0 ? pop : null} />;
+        case "diabetes":
+          return (
+            <Diabetes
+              country={me.country}
+              healthAllowed={me.consents.health_data.current}
+              initialLesson={e.lesson}
+              onClose={top > 0 ? pop : null}
+              onOpenRecipes={() => push({ view: "recipes", category: "diabetic" })}
+              onOpenPlate={() => push({ view: "plate" })}
+              onOpenDictionary={() => push({ view: "dictionary", food: null })}
+            />
+          );
         case "dictionary":
           return <Dictionary country={me.country} initialFood={e.food} onClose={top > 0 ? pop : null} />;
       }

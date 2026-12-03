@@ -16,7 +16,7 @@ export const modules: AppModule[] = [
   { id: "recipes", number: 5, label: "module.recipes", icon: Salad, ready: true },
   { id: "dictionary", number: 6, label: "module.dictionary", icon: BookOpen, ready: true },
   { id: "waste", number: 7, label: "module.waste", icon: Recycle, ready: false },
-  { id: "diabetes", number: 8, label: "module.diabetes", icon: Droplet, ready: false },
+  { id: "diabetes", number: 8, label: "module.diabetes", icon: Droplet, ready: true },
   { id: "exercise", number: 9, label: "module.exercise", icon: Dumbbell, ready: false },
   { id: "hazards", number: 10, label: "module.hazards", icon: TriangleAlert, ready: true },
   { id: "additives", number: 11, label: "module.additives", icon: FlaskConical, ready: true },

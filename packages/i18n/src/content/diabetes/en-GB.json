@@ -1,0 +1,376 @@
+{
+  "sections": {
+    "basics": "Understanding diabetes",
+    "food": "Eating with diabetes",
+    "life": "Day to day"
+  },
+  "lessons": [
+    {
+      "id": "what-is",
+      "section": "basics",
+      "title": "What diabetes is",
+      "summary": "Sugar stays in the blood instead of getting into the cells.",
+      "body": [
+        "When we eat, carbohydrates are turned into glucose, the body's fuel. Glucose travels in the blood and needs a key to get into the cells: insulin, a hormone made by the pancreas.",
+        "In diabetes, that key is missing or does not work properly. Glucose builds up in the blood and, over the years, can damage blood vessels, eyes, kidneys, nerves and the heart. That is why regular check-ups matter so much.",
+        "There are several types of diabetes. The most common are type 1, type 2 and gestational diabetes. Prediabetes is a warning: blood sugar is already above normal, but it is not diabetes yet."
+      ],
+      "keyPoints": [
+        "Insulin is the key that lets glucose into the cells.",
+        "Thirst, passing urine often, tiredness and blurred vision can be signs: talk to your doctor.",
+        "Only a doctor, using blood tests, can tell whether you have diabetes."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "type-1",
+      "section": "basics",
+      "title": "Type 1 diabetes",
+      "summary": "The pancreas stops making insulin, so it has to be taken every day.",
+      "body": [
+        "In type 1 diabetes, the body's immune system attacks the cells in the pancreas that make insulin by mistake. It often starts in childhood or young adulthood, but it can appear at any age. It is not caused by eating sugar or by anything the person did.",
+        "People with type 1 diabetes need insulin every day. How much and when is decided with their healthcare team and changes with food, exercise and illness. Nutaveo does not calculate or suggest doses.",
+        "Knowing how much carbohydrate each meal contains helps a lot day to day. Nutaveo's plate and supermarket readings show this figure, always as information."
+      ],
+      "keyPoints": [
+        "It is nobody's fault and it is not catching.",
+        "Insulin is essential; doses are always agreed with the healthcare team.",
+        "Knowing the carbs in each plate helps when talking to your doctor or dietitian."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "type-2",
+      "section": "basics",
+      "title": "Type 2 diabetes",
+      "summary": "The most common form: the body responds poorly to insulin.",
+      "body": [
+        "In type 2 diabetes, the pancreas still makes insulin, but the body responds poorly to it and, over time, may make less. It is the most common form: according to the WHO, over 95% of people with diabetes have type 2.",
+        "Family history (genetics), age, extra weight around the waist, lack of physical activity and a diet high in sugars and ultra-processed foods all play a part. It can take years to show any signs.",
+        "Treatment is decided by the doctor and may include diet, physical activity and medicines. Eating well and moving more always help, but they do not replace prescribed medicines."
+      ],
+      "keyPoints": [
+        "It may cause no symptoms for years: routine tests matter.",
+        "Food and movement are part of the treatment.",
+        "Never stop your medicines without talking to your doctor."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "gestational",
+      "section": "basics",
+      "title": "Gestational diabetes",
+      "summary": "High blood sugar that appears in pregnancy and needs monitoring.",
+      "body": [
+        "Gestational diabetes is found for the first time during pregnancy, in the tests done at antenatal appointments. Pregnancy hormones make it harder for insulin to work.",
+        "With proper care, most pregnancies go well. The healthcare team adjusts the diet and, if needed, the medicines. After the birth, blood sugar usually returns to normal, but there is a higher risk of type 2 diabetes later on, for both mother and child.",
+        "So it is worth having the tests the doctor asks for after the birth and keeping up healthy habits."
+      ],
+      "keyPoints": [
+        "Always follow your pregnancy team's plan.",
+        "Have the follow-up tests after the birth.",
+        "There is a higher risk of type 2: healthy habits help prevent it."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "prediabetes",
+      "section": "basics",
+      "title": "Prediabetes",
+      "summary": "An amber light: there is still time to change course.",
+      "body": [
+        "In prediabetes, blood sugar is above normal but still below the level for diabetes. It almost never causes symptoms and is usually found in routine tests.",
+        "It is like an amber traffic light: without changes, many people go on to develop type 2 diabetes; with changes, many return to normal levels or delay the condition for years.",
+        "The changes that help most are simple and add up: more vegetables, pulses and wholegrains, fewer sugary drinks, moving every day and, if your doctor advises it, losing some weight."
+      ],
+      "keyPoints": [
+        "It is not diabetes, but it is a warning to take seriously.",
+        "Small changes kept up over time make a difference.",
+        "Repeat the tests when your doctor says."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "follow-up",
+      "section": "basics",
+      "title": "Diagnosis and check-ups",
+      "summary": "The tests and appointments that help prevent complications.",
+      "body": [
+        "Diabetes is diagnosed with blood tests ordered by a doctor, such as fasting blood glucose, HbA1c (glycated haemoglobin) or a glucose tolerance test. A single reading taken at home or in a pharmacy is not enough for a diagnosis.",
+        "HbA1c shows your average blood sugar over the last two to three months. The target is different for each person and is agreed with your doctor.",
+        "As well as blood tests, check-ups include blood pressure and cholesterol, eye and foot checks and kidney tests, usually once a year or as your doctor advises."
+      ],
+      "keyPoints": [
+        "Diagnosis is always made by a doctor.",
+        "HbA1c is an average of about 3 months; the target is personal.",
+        "Eyes, feet, kidneys, blood pressure and cholesterol are all part of the review."
+      ],
+      "sources": ["who", "idf"]
+    },
+    {
+      "id": "carbs",
+      "section": "food",
+      "title": "Carbohydrates",
+      "summary": "They raise blood sugar the most. Knowing where they are helps.",
+      "body": [
+        "Carbohydrates are the nutrients that raise blood glucose the most after eating. They are in bread, rice, pasta, potatoes, cereals, pulses, fruit, milk and yoghurt, and in anything with sugar.",
+        "There is no need to cut them out: they give energy, and many bring fibre, vitamins and minerals. What matters is the amount at each meal, the type (wholegrain or refined) and what they are eaten with.",
+        "In Nutaveo, the plate reading and each product's page show carbohydrates in grams. Use that number to learn and to talk to your healthcare team, not to decide doses."
+      ],
+      "keyPoints": [
+        "Carbs are not banned; the amount and type are what count.",
+        "Choose wholegrain versions and whole fruit.",
+        "Spread carbs across the day instead of having them all in one meal."
+      ],
+      "sources": ["cdc", "who"]
+    },
+    {
+      "id": "fibre-gi",
+      "section": "food",
+      "title": "Fibre and glycaemic index",
+      "summary": "Foods that raise blood sugar slowly, like a gentle brake.",
+      "body": [
+        "The glycaemic index tells you how quickly a food raises blood sugar. White bread and sugary cereals raise it fast; pulses, oats and most vegetables raise it slowly.",
+        "Fibre works like a brake: it slows down how fast sugar reaches the blood and helps you feel full. It is found in vegetables, pulses, fruit with the skin on, nuts and wholegrains.",
+        "The index is not everything: the same potato raises blood sugar more as mash than boiled whole and cooled, and adding protein, healthy fats or salad to a meal also slows the rise."
+      ],
+      "keyPoints": [
+        "More fibre, slower rise.",
+        "Add vegetables and protein to your carbs.",
+        "Cooking for less time (pasta al dente) also helps."
+      ],
+      "sources": ["cdc", "idf"]
+    },
+    {
+      "id": "plate",
+      "section": "food",
+      "title": "The plate method",
+      "summary": "A visual way to build a meal, no scales needed.",
+      "body": [
+        "The plate method is used by health organisations to help people with diabetes balance their meals without counting everything. Use a normal-sized dinner plate.",
+        "Fill half with non-starchy vegetables (lettuce, tomato, broccoli, carrots, courgette, cabbage). A quarter goes to lean protein (fish, eggs, chicken, pulses, tofu). The other quarter is for foods with more carbohydrate (rice, pasta, potatoes, bread, wholegrain if possible). To drink, water.",
+        "It is a starting point for learning proportions. Your healthcare team can adapt the plate to suit you."
+      ],
+      "keyPoints": [
+        "Half vegetables, a quarter protein, a quarter carbs.",
+        "Water to drink.",
+        "Nutaveo's plate reading shows how close your plate is to this."
+      ],
+      "sources": ["cdc", "ada"]
+    },
+    {
+      "id": "labels",
+      "section": "food",
+      "title": "Hidden sugars and labels",
+      "summary": "Sugar has many names. The label tells you how much there is.",
+      "body": [
+        "In the nutrition table, look for \"carbohydrate\" and, just below, \"of which sugars\", always per 100 g so you can compare products. In the ingredients list, the first items are present in the largest amounts.",
+        "Sugar appears under many names: glucose syrup, glucose-fructose syrup, dextrose, maltodextrin, sucrose, honey, brown sugar, fruit juice concentrate. They all raise blood sugar.",
+        "\"Sugar-free\" or \"diabetic\" products can be high in carbohydrate from flour or high in fat. Always compare the table. Nutaveo's supermarket reader does this comparison for you."
+      ],
+      "keyPoints": [
+        "Always compare per 100 g.",
+        "Honey and brown sugar are sugar too.",
+        "\"Sugar-free\" does not mean \"carb-free\"."
+      ],
+      "sources": ["cdc", "who"]
+    },
+    {
+      "id": "drinks",
+      "section": "food",
+      "title": "Drinks: the sugar you cannot see",
+      "summary": "Juices and fizzy drinks raise blood sugar very quickly.",
+      "body": [
+        "Sugary drinks are one of the fastest ways to raise blood glucose, because the sugar is already dissolved and there is no fibre. This includes fizzy drinks, nectars, iced teas and also fruit juices, even freshly squeezed ones.",
+        "The best everyday drink is water. Sparkling water, sugar-free herbal teas and water with slices of lemon or mint are good alternatives.",
+        "Alcohol needs care: for people on insulin or certain tablets, it can lower blood sugar too much hours after drinking, even overnight. Ask your doctor what is safe for you."
+      ],
+      "keyPoints": [
+        "Water first.",
+        "Whole fruit instead of juice.",
+        "Alcohol can cause delayed hypos: ask your doctor."
+      ],
+      "sources": ["cdc", "nhs"]
+    },
+    {
+      "id": "routine",
+      "section": "food",
+      "title": "Meal times and routine",
+      "summary": "Eating at similar times helps keep blood sugar steadier.",
+      "body": [
+        "Skipping meals and then eating a lot at once makes blood sugar go up and down like a rollercoaster. Meals at similar times every day help keep levels steadier.",
+        "People on insulin or some tablets need to be even more careful: going many hours without food can cause a hypo. Your meal plan should be agreed with your healthcare team.",
+        "Planning the week helps you avoid improvising. Nutaveo's recipes marked for diabetes are a good place to start."
+      ],
+      "keyPoints": [
+        "Try not to skip meals.",
+        "Similar times every day.",
+        "On insulin or tablets, follow the agreed plan."
+      ],
+      "sources": ["cdc", "idf"]
+    },
+    {
+      "id": "move",
+      "section": "life",
+      "title": "Moving your body",
+      "summary": "Working muscles use up sugar. Every step counts.",
+      "body": [
+        "When muscles work, they use glucose and insulin works better. That is why physical activity is one of the best helps for type 2 diabetes and prediabetes.",
+        "You do not need a gym: walking after meals, taking the stairs, dancing or doing exercises at home all help. What matters is doing it regularly and building up gradually.",
+        "People on insulin or certain tablets can have a hypo during or after exercise. Before starting something new, talk to your doctor and always carry fast-acting sugar."
+      ],
+      "keyPoints": [
+        "A walk after eating helps.",
+        "Regular beats intense.",
+        "On insulin, plan exercise with your healthcare team."
+      ],
+      "sources": ["who", "cdc"]
+    },
+    {
+      "id": "feet-eyes",
+      "section": "life",
+      "title": "Feet, eyes and check-ups",
+      "summary": "Early care prevents complications that do not hurt until it is late.",
+      "body": [
+        "Over the years, high blood sugar can reduce feeling in the feet. A small wound can go unnoticed and become infected. Check your feet every day, dry well between the toes, wear comfortable shoes and do not walk barefoot.",
+        "The eyes can also be affected (retinopathy) with no signs at first. Eye screening, usually once a year, picks up changes in time to treat them.",
+        "Take your questions and your readings to appointments. Learning about the condition is one of the things that helps most to live well with it."
+      ],
+      "keyPoints": [
+        "Check your feet every day.",
+        "A wound that does not heal is a reason to see a doctor.",
+        "Go to eye screening when you are invited."
+      ],
+      "sources": ["who", "nhs"]
+    },
+    {
+      "id": "sick-days",
+      "section": "life",
+      "title": "Sick days",
+      "summary": "Flu or a stomach bug can throw blood sugar off.",
+      "body": [
+        "Infections, fever, vomiting or diarrhoea can push blood sugar very high (or low), even if you eat little. It is important to drink fluids often so you do not get dehydrated.",
+        "Do not stop insulin or other medicines on your own: talk to your healthcare team, who will tell you what to do. It is worth asking them for a sick-day plan before you need it.",
+        "Get medical help if you have vomiting that will not stop, cannot keep fluids down, have signs of very high blood sugar or feel worse and worse. See the warning signs on the red page of this module."
+      ],
+      "keyPoints": [
+        "Drink fluids often.",
+        "Do not stop medicines without talking to your doctor.",
+        "Ask your team for a sick-day plan."
+      ],
+      "sources": ["nhs", "idf"]
+    }
+  ],
+  "alerts": {
+    "hypo": {
+      "title": "Low blood sugar (hypoglycaemia)",
+      "intro": "It mainly affects people on insulin or certain tablets. A hypo usually means blood sugar below 4 mmol/L, but signs can appear earlier. If in doubt, test.",
+      "signs": [
+        "Shaking, sweating, looking pale",
+        "Sudden hunger, dizziness",
+        "Pounding heart, anxiety or irritability",
+        "Tingling lips, blurred vision",
+        "Confusion, drowsiness, slurred speech"
+      ],
+      "actions": [
+        "Have fast-acting sugar straight away, as set out in your healthcare team's plan (for example, a small glass of fruit juice or a non-diet fizzy drink, or glucose tablets). Then test again after 10 to 15 minutes.",
+        "If it is still low, repeat and test again.",
+        "Once you feel better, have a small snack with carbohydrate and protein if your next meal is a while away.",
+        "Always carry fast-acting sugar and tell the people close to you what to do."
+      ],
+      "urgent": [
+        "If the person is unconscious, having a fit or cannot swallow: give nothing by mouth, put them in the recovery position and call {emergency}.",
+        "If glucagon is available and someone knows how to use it, it can be given while help is on the way.",
+        "If they do not get better after having sugar, call {emergency}."
+      ],
+      "sources": ["ada", "cdcHypo", "nhsHypo"]
+    },
+    "hyper": {
+      "title": "High blood sugar (hyperglycaemia)",
+      "intro": "It can happen when medicines are missed, on sick days, with stress or after meals very high in carbohydrate. If it lasts, it can become dangerous.",
+      "signs": [
+        "Feeling very thirsty, dry mouth",
+        "Passing urine often",
+        "Tiredness and blurred vision",
+        "Headache",
+        "Weight loss for no clear reason"
+      ],
+      "actions": [
+        "Test your blood sugar if you can.",
+        "Drink water and avoid sugary drinks.",
+        "Follow the plan agreed with your healthcare team and contact them if your levels stay high.",
+        "Do not change your insulin or medicine doses on your own."
+      ],
+      "urgent": [
+        "Vomiting that will not stop, tummy pain or being unable to keep fluids down: go to A&E.",
+        "Fruity-smelling breath, fast deep breathing, severe drowsiness or confusion: call {emergency}.",
+        "People with type 1 diabetes who have high ketones should get medical help straight away."
+      ],
+      "sources": ["nhs", "ada"]
+    }
+  },
+  "plate": {
+    "veg": "Half: vegetables",
+    "protein": "A quarter: protein",
+    "carbs": "A quarter: carbs",
+    "water": "Water"
+  },
+  "myths": [
+    {
+      "text": "People with diabetes cannot eat fruit.",
+      "verdict": "false",
+      "explanation": "Whole fruit brings fibre, vitamins and water. It counts as carbohydrate, so it is worth spreading it across the day and choosing it over juice."
+    },
+    {
+      "text": "Eating lots of sweets causes type 1 diabetes.",
+      "verdict": "false",
+      "explanation": "Type 1 is an autoimmune condition: the body destroys the cells that make insulin. It is not caused by diet."
+    },
+    {
+      "text": "Type 2 diabetes only affects people who are overweight.",
+      "verdict": "false",
+      "explanation": "Extra weight raises the risk, but family history, age and other factors also count. Some people of a healthy weight have type 2."
+    },
+    {
+      "text": "Honey and brown sugar are better than white sugar.",
+      "verdict": "false",
+      "explanation": "They raise blood sugar in a similar way. For people with diabetes, they count the same."
+    },
+    {
+      "text": "\"Diabetic\" products are always the best choice.",
+      "verdict": "false",
+      "explanation": "Many contain plenty of refined flour or fat and are expensive. Compare the nutrition table per 100 g."
+    },
+    {
+      "text": "With prediabetes, it is still possible to get back to normal levels.",
+      "verdict": "true",
+      "explanation": "With a balanced diet, physical activity and, where advised, weight loss, many people improve their levels or delay diabetes."
+    },
+    {
+      "text": "If I feel fine, my diabetes is under control.",
+      "verdict": "false",
+      "explanation": "High blood sugar may give no signs for a long time. Only readings and blood tests show how well it is controlled."
+    },
+    {
+      "text": "Wholemeal bread does not raise blood sugar.",
+      "verdict": "depends",
+      "explanation": "It does, but usually more slowly than white bread because it has more fibre. The amount still counts."
+    },
+    {
+      "text": "Gestational diabetes always goes away after the birth.",
+      "verdict": "depends",
+      "explanation": "In most cases blood sugar returns to normal, but the risk of type 2 diabetes stays higher. Tests after the birth are important."
+    }
+  ],
+  "glossary": [
+    { "term": "Blood glucose", "text": "The amount of glucose (sugar) in the blood at that moment." },
+    { "term": "Insulin", "text": "A hormone made by the pancreas that lets glucose into the cells." },
+    { "term": "HbA1c (glycated haemoglobin)", "text": "A blood test that shows your average blood sugar over the last 2 to 3 months." },
+    { "term": "Carbohydrates", "text": "Nutrients in bread, rice, pasta, potatoes, fruit, milk and sugar, which are turned into glucose." },
+    { "term": "Glycaemic index", "text": "How quickly a food raises blood sugar, compared with pure glucose." },
+    { "term": "Hypoglycaemia (hypo)", "text": "Blood sugar that is too low. It needs quick action." },
+    { "term": "Hyperglycaemia", "text": "Blood sugar higher than it should be." },
+    { "term": "Ketones", "text": "Substances the body makes when there is not enough insulin and it burns fat. Too many are dangerous (ketoacidosis)." },
+    { "term": "Glucagon", "text": "An emergency medicine for severe hypos, given by someone who has been shown how." }
+  ]
+}
