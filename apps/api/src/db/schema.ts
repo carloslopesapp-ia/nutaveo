@@ -412,3 +412,40 @@ export const recipeState = pgTable(
   },
   (t) => [uniqueIndex("recipe_state_user_slug_uq").on(t.userId, t.slug)],
 );
+
+// ---------- Módulo 9: exercício físico em casa ----------
+
+/**
+ * Exercícios favoritos. Os exercícios em si vivem no código (packages/domain/src/exercises.ts);
+ * aqui só fica o que cada pessoa marcou. Sem linha = não é favorito.
+ */
+export const exerciseFavorite = pgTable(
+  "exercise_favorite",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.slug] })],
+);
+
+/**
+ * Plano de exercícios: um exercício num dia (AAAA-MM-DD), com a marca "feito".
+ * A semana e o mês são só duas formas de ver os mesmos dias.
+ */
+export const exercisePlan = pgTable(
+  "exercise_plan",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    date: text("date").notNull(),
+    slug: text("slug").notNull(),
+    done: boolean("done").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("exercise_plan_user_date_slug_uq").on(t.userId, t.date, t.slug), index("exercise_plan_user_date_idx").on(t.userId, t.date)],
+);

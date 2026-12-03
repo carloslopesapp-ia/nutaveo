@@ -20,6 +20,7 @@ import { products } from "./routes/products";
 import { foods, foodFavorites } from "./routes/foods";
 import { interests, shopping, supermarkets } from "./routes/lists";
 import { recipeImages, recipesRoutes } from "./routes/recipes";
+import { exerciseMedia, exercisesRoutes, planRoutes } from "./routes/exercises";
 import type { ProductVision } from "./vision/products";
 import type { ProductCatalog } from "./catalog/openfoodfacts";
 
@@ -65,7 +66,7 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
   });
   // As imagens das receitas são públicas e a app (outro endereço) mostra-as com <img>: ficam fora da regra "same-origin".
   const secure = secureHeaders();
-  app.use("*", (c, next) => (c.req.path.startsWith("/recipes/") ? next() : secure(c, next)));
+  app.use("*", (c, next) => (c.req.path.startsWith("/recipes/") || c.req.path.startsWith("/exercises/") ? next() : secure(c, next)));
   app.use("/me/*", async (c, next) => {
     await next();
     c.header("Cache-Control", "no-store");
@@ -82,12 +83,15 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
   app.route("/me/interests", interests);
   app.route("/me/shopping", shopping);
   app.route("/me/recipes", recipesRoutes);
+  app.route("/me/exercises", exercisesRoutes);
+  app.route("/me/exercise-plan", planRoutes);
   app.route("/me/foods/favorites", foodFavorites);
   app.route("/me", me);
   app.route("/payments", webhooks);
   app.route("/market", market);
   app.route("/foods", foods);
   app.route("/recipes", recipeImages);
+  app.route("/exercises", exerciseMedia);
 
   app.notFound((c) => c.json({ error: "not_found" }, 404));
   app.onError((err, c) => {

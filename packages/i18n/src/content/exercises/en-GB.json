@@ -1,0 +1,400 @@
+{
+ "exercises": {
+  "wall-push-ups": {
+   "title": "Wall push-ups",
+   "summary": "A gentle push-up done standing, with your hands on a wall. A good place to start.",
+   "steps": [
+    "Stand facing a wall, about one step away.",
+    "Place your palms on the wall at shoulder height, slightly wider than your shoulders.",
+    "Bend your elbows and bring your chest towards the wall, keeping your body in a straight line.",
+    "Push the wall away to return to the start."
+   ],
+   "care": "Keep your body in a straight line and do not let your belly sag."
+  },
+  "push-ups-knees": {
+   "title": "Knee push-ups",
+   "summary": "A lighter version of the push-up, with your knees on the floor.",
+   "steps": [
+    "Start on all fours, with your hands on the floor slightly wider than your shoulders.",
+    "Take your feet back and cross them in the air so only your knees stay on the floor: your body forms a line from knees to head.",
+    "Bend your elbows and lower your chest towards the floor.",
+    "Push the floor away and straighten your arms again."
+   ],
+   "care": "Keep your neck in line with your back, looking at the floor."
+  },
+  "push-ups": {
+   "title": "Push-ups",
+   "summary": "The classic for arms, chest and shoulders, using only your body weight.",
+   "steps": [
+    "Place your hands on the floor slightly wider than your shoulders, with your legs straight and your feet together.",
+    "Tighten your belly and buttocks so your body is in a straight line from head to heels.",
+    "Bend your elbows and lower your chest until it almost touches the floor.",
+    "Push the floor away until your arms are straight."
+   ],
+   "care": "If your back starts to arch or sag, switch to knee push-ups."
+  },
+  "chair-dips": {
+   "title": "Chair dips",
+   "summary": "Works the back of your arms (triceps) with the help of a sturdy chair.",
+   "steps": [
+    "Put a sturdy chair against a wall so it cannot slide, and sit on the edge of it.",
+    "Place your hands on the edge of the seat beside your hips and slide your body forward, with your knees bent.",
+    "Bend your elbows backwards and lower your body until your elbows make a right angle.",
+    "Push with your arms to return to the start."
+   ],
+   "care": "Use a chair that will not move and keep your back close to it. Stop if you feel pain in your shoulders."
+  },
+  "band-row": {
+   "title": "Resistance band row",
+   "summary": "Pull the band back to strengthen your back and posture.",
+   "steps": [
+    "Sit on the floor with your legs straight and loop the band around your feet.",
+    "Hold the ends of the band, with your arms straight in front of you and your back upright.",
+    "Pull your elbows back, squeezing your shoulder blades together, until your hands reach your ribs.",
+    "Return slowly to the start, without letting the band pull you forward."
+   ],
+   "care": "Do not shrug your shoulders up towards your ears."
+  },
+  "band-lateral-raise": {
+   "title": "Resistance band lateral raise",
+   "summary": "Raise your arms out to the sides to work your shoulders.",
+   "steps": [
+    "Stand on the middle of the band with both feet and hold one end in each hand.",
+    "Keep your arms by your sides, with your elbows slightly bent.",
+    "Raise your arms out to the sides until they reach shoulder height.",
+    "Lower slowly back to the start."
+   ],
+   "care": "Do not swing your body to help: if you need to, use a lighter band."
+  },
+  "band-curl": {
+   "title": "Resistance band curl",
+   "summary": "Bend your elbows against the band to work the front of your arms (biceps).",
+   "steps": [
+    "Stand with both feet on the middle of the band and hold the ends, with your arms by your sides and your palms facing forward.",
+    "Keep your elbows close to your body.",
+    "Bend your elbows and bring your hands towards your shoulders.",
+    "Lower slowly until your arms are straight."
+   ],
+   "care": "Do not swing your back to help lift."
+  },
+  "broomstick-press": {
+   "title": "Broomstick overhead press",
+   "summary": "Push a broomstick overhead to move your shoulders and arms, with no extra weight.",
+   "steps": [
+    "Stand with your feet shoulder-width apart and hold the broomstick at chest height, with your hands wider than your shoulders.",
+    "Tighten your belly so your back does not arch.",
+    "Push the broomstick up until your arms are straight above your head.",
+    "Lower slowly back to your chest."
+   ],
+   "care": "If you feel pain in your shoulders, only go as high as is comfortable."
+  },
+  "chair-squat": {
+   "title": "Sit-to-stand from a chair",
+   "summary": "Rise from and sit back down on a chair: the everyday movement that keeps your legs strong.",
+   "steps": [
+    "Sit on the edge of a sturdy chair with your feet hip-width apart and your arms crossed over your chest.",
+    "Lean your upper body slightly forward.",
+    "Stand up slowly, pushing the floor away with your feet.",
+    "Sit back down slowly, without dropping into the chair."
+   ],
+   "care": "Put the chair against a wall so it cannot move. If you need to, use your hands on the arms of the chair."
+  },
+  "squat": {
+   "title": "Squat",
+   "summary": "Strengthens your legs and buttocks using only your body weight.",
+   "steps": [
+    "Stand with your feet shoulder-width apart and your toes turned slightly outwards.",
+    "Push your hips back and down, as if sitting into a chair, keeping your chest open.",
+    "Lower until your thighs are almost parallel to the floor, with your knees pointing the same way as your toes.",
+    "Push the floor away with your feet and stand back up."
+   ],
+   "care": "Keep your heels on the floor and your knees in line with your feet."
+  },
+  "lunges": {
+   "title": "Lunges",
+   "summary": "Step forward and lower your body to work your legs and buttocks.",
+   "steps": [
+    "Stand with your feet together and your hands on your hips.",
+    "Take a big step forward with one leg.",
+    "Bend both knees and lower your body straight down, without letting your back knee hit the floor.",
+    "Push through your front leg to return to the start, then repeat with the other leg."
+   ],
+   "care": "If you lose your balance, do the exercise next to a wall or a chair."
+  },
+  "glute-bridge": {
+   "title": "Glute bridge",
+   "summary": "Lift your hips while lying on your back to strengthen your buttocks and back.",
+   "steps": [
+    "Lie on your back with your knees bent and your feet flat on the floor, hip-width apart.",
+    "Rest your arms along your body with your palms on the floor.",
+    "Squeeze your buttocks and lift your hips until your body forms a line from shoulders to knees.",
+    "Lower slowly back to the floor."
+   ],
+   "care": "Do not arch your back: the movement should come from your buttocks."
+  },
+  "calf-raises": {
+   "title": "Calf raises",
+   "summary": "Rise onto your toes to strengthen your calves and improve your balance.",
+   "steps": [
+    "Stand behind a sturdy chair with your hands on the back of it to help you balance.",
+    "Place your feet hip-width apart.",
+    "Rise onto your toes as high as you can.",
+    "Lower slowly until your heels touch the floor."
+   ],
+   "care": "Use the chair back only for balance, without pulling yourself up."
+  },
+  "band-side-steps": {
+   "title": "Resistance band side steps",
+   "summary": "Step sideways with the band around your legs to work your hips and buttocks.",
+   "steps": [
+    "Put the band around your legs just above your knees and stand with your feet hip-width apart.",
+    "Bend your knees slightly and keep your chest upright.",
+    "Step to the side and bring the other foot in, without letting the band go slack.",
+    "Repeat in the same direction, then go back the other way."
+   ],
+   "care": "Keep the band taut and your knees in line with your feet."
+  },
+  "ball-wall-squat": {
+   "title": "Wall squat with a ball",
+   "summary": "A squat with a Pilates ball between your back and the wall.",
+   "steps": [
+    "Put the Pilates ball between your back and the wall and lean on it, with your feet a step forward and shoulder-width apart.",
+    "Lower slowly, rolling the ball down your back, until your knees are bent at roughly a right angle.",
+    "Hold the position for the time shown.",
+    "Rise slowly, rolling the ball up, until you are standing."
+   ],
+   "care": "Your knees should not move past your toes."
+  },
+  "crunches": {
+   "title": "Crunches",
+   "summary": "The classic movement to strengthen your tummy muscles.",
+   "steps": [
+    "Lie on your back with your knees bent and your feet flat on the floor.",
+    "Rest your hands lightly behind your head or crossed over your chest.",
+    "Tighten your belly and lift your shoulders off the floor, without pulling on your neck.",
+    "Lower slowly, without resting your head fully on the floor."
+   ],
+   "care": "If you pull your head with your hands your neck gets tired: the movement should come from your belly."
+  },
+  "plank": {
+   "title": "Plank",
+   "summary": "Hold your body straight and steady to strengthen your belly and back.",
+   "steps": [
+    "Rest your forearms on the floor with your elbows under your shoulders, and stretch your legs back, resting on your toes.",
+    "Tighten your belly and buttocks so your body forms a straight line from head to heels.",
+    "Look at the floor and breathe normally.",
+    "Hold for the time shown and lower yourself carefully."
+   ],
+   "care": "If your back sags, put your knees on the floor (knee plank)."
+  },
+  "knee-plank": {
+   "title": "Knee plank",
+   "summary": "A lighter version of the plank, with your knees on the floor.",
+   "steps": [
+    "Rest your forearms and knees on the floor, with your elbows under your shoulders.",
+    "Tighten your belly so your body forms a straight line from knees to head.",
+    "Look at the floor and breathe normally.",
+    "Hold for the time shown."
+   ],
+   "care": "If your knees hurt, put a folded towel under them."
+  },
+  "dead-bug": {
+   "title": "Dead bug",
+   "summary": "Lying on your back, move one arm and the opposite leg to train your belly and core stability.",
+   "steps": [
+    "Lie on your back with your arms stretched up to the ceiling and your knees bent at 90 degrees in the air.",
+    "Tighten your belly and press your lower back into the floor.",
+    "Slowly stretch one arm back and the opposite leg forward, without touching the floor.",
+    "Return to the start and repeat with the other arm and leg."
+   ],
+   "care": "If your lower back lifts off the floor, make the movement smaller."
+  },
+  "bird-dog": {
+   "title": "Bird dog",
+   "summary": "On all fours, stretch one arm and the opposite leg to work your balance and back.",
+   "steps": [
+    "Start on all fours, with your hands under your shoulders and your knees under your hips.",
+    "Tighten your belly and keep your back straight.",
+    "Stretch one arm forward and the opposite leg back until they are level with your back.",
+    "Return slowly to the start and repeat on the other side."
+   ],
+   "care": "Do not let your hips rotate or your back sag."
+  },
+  "ball-crunch": {
+   "title": "Crunch on a ball",
+   "summary": "A crunch done on a Pilates ball, with a slightly bigger movement.",
+   "steps": [
+    "Sit on the Pilates ball and walk your feet forward until your back rests on it, with your feet firmly on the floor.",
+    "Rest your hands lightly behind your head or crossed over your chest.",
+    "Tighten your belly and lift your shoulders, rolling over the ball.",
+    "Return slowly to the starting position."
+   ],
+   "care": "Keep your feet wide so the ball stays steady. If you feel unsteady on the ball, do your crunches on the floor."
+  },
+  "seated-knee-raise": {
+   "title": "Seated knee raise",
+   "summary": "Lift your knees while sitting on a chair: a gentle exercise for your belly and hips.",
+   "steps": [
+    "Sit on the edge of a sturdy chair with your back straight and your hands holding the seat.",
+    "Tighten your belly.",
+    "Lift one knee towards your chest, without leaning back.",
+    "Lower your foot slowly and repeat with the other leg."
+   ],
+   "care": "If it is too much, only lift your heel a few centimetres."
+  },
+  "broomstick-twist": {
+   "title": "Broomstick twists",
+   "summary": "Rotate your upper body with a broomstick to work your waist and the sides of your belly.",
+   "steps": [
+    "Stand with your feet shoulder-width apart and rest the broomstick across your shoulders behind your neck, with your hands on the ends.",
+    "Bend your knees slightly and tighten your belly.",
+    "Rotate your upper body to one side, without moving your hips.",
+    "Return to the centre and rotate to the other side."
+   ],
+   "care": "Turn slowly and only as far as your back feels comfortable."
+  },
+  "march-in-place": {
+   "title": "Marching on the spot",
+   "summary": "Walk without going anywhere: a good warm-up and gentle cardio.",
+   "steps": [
+    "Stand tall with your arms bent by your sides.",
+    "Lift one knee and then the other, as if marching.",
+    "Swing your arms in rhythm with your legs.",
+    "Keep a pace at which you can still talk."
+   ],
+   "care": "If you need to, do it next to a chair or a wall."
+  },
+  "shadow-boxing": {
+   "title": "Shadow boxing",
+   "summary": "Throw punches in the air, with no bag or gloves, to move your whole body.",
+   "steps": [
+    "Stand with your feet shoulder-width apart and your knees slightly bent.",
+    "Make fists and raise them in front of your face.",
+    "Throw punches in the air, one arm at a time, with controlled movements.",
+    "Move your feet lightly and keep a steady rhythm."
+   ],
+   "care": "Do not snap your elbows straight at the end, so you do not strain them."
+  },
+  "jumping-jacks": {
+   "title": "Jumping jacks",
+   "summary": "Jumps that open and close your arms and legs: simple cardio to warm up your body.",
+   "steps": [
+    "Stand with your feet together and your arms by your sides.",
+    "Jump, spreading your feet apart and raising your arms above your head.",
+    "Jump again, bringing your feet together and lowering your arms.",
+    "Repeat at a steady pace with soft landings."
+   ],
+   "care": "Always land with your knees slightly bent. If you have knee or back pain, do the no-jump version, stepping out one foot at a time."
+  },
+  "high-knees": {
+   "title": "High knees",
+   "summary": "Running on the spot with your knees lifted high: more intense cardio.",
+   "steps": [
+    "Stand tall with your back straight.",
+    "Run on the spot, lifting your knees as high as you can, up to hip height.",
+    "Swing your arms in rhythm with your legs.",
+    "Land softly on the front of your feet."
+   ],
+   "care": "If it is too intense, switch to marching on the spot."
+  },
+  "single-leg-stand": {
+   "title": "Single-leg balance",
+   "summary": "Stand on one foot to train your balance and help prevent falls.",
+   "steps": [
+    "Stand beside a chair and rest one hand on the back of it.",
+    "Lift one foot off the floor, bending the knee a little.",
+    "Hold your balance for the time shown, looking straight ahead.",
+    "Put your foot down and repeat with the other leg."
+   ],
+   "care": "When you feel steady, rest just one finger on the chair."
+  },
+  "heel-to-toe-walk": {
+   "title": "Heel-to-toe walk",
+   "summary": "Walk in a straight line with your heel touching the toes of your other foot.",
+   "steps": [
+    "Stand next to a wall so you can steady yourself if you need to.",
+    "Place one foot in front of the other, with your heel touching the toes of your back foot, as if walking on a line.",
+    "Take each step slowly, looking straight ahead.",
+    "Hold your arms out to the sides to help your balance."
+   ],
+   "care": "Do this in a clear space with something close by that you can hold on to."
+  },
+  "arm-circles": {
+   "title": "Arm circles",
+   "summary": "Move your shoulders with gentle circles: a good warm-up and mobility exercise.",
+   "steps": [
+    "Stand with your feet shoulder-width apart and raise your arms out to the sides at shoulder height.",
+    "Make small circles with your arms straight.",
+    "Gradually make the circles bigger.",
+    "Change direction halfway."
+   ],
+   "care": "If your shoulders hurt, make the circles smaller."
+  },
+  "cat-cow": {
+   "title": "Cat-cow",
+   "summary": "Round and arch your back on all fours to loosen your spine.",
+   "steps": [
+    "Start on all fours, with your hands under your shoulders and your knees under your hips.",
+    "Breathe out, rounding your back and lowering your head (the cat).",
+    "Breathe in, arching your back and lifting your chest and gaze (the cow).",
+    "Move slowly from one position to the other, in time with your breathing."
+   ],
+   "care": "Move gently and only as far as your back feels comfortable."
+  },
+  "hamstring-stretch-chair": {
+   "title": "Seated hamstring stretch",
+   "summary": "Stretch the back of your thigh while sitting on a chair.",
+   "steps": [
+    "Sit on the edge of a chair and stretch one leg out in front, with your heel on the floor and your toes pointing up.",
+    "Keep your back straight.",
+    "Lean your upper body slightly forward until you feel the back of your thigh stretch, without pain.",
+    "Hold the position and breathe normally; then switch legs."
+   ],
+   "care": "It should feel like a gentle stretch, never pain."
+  },
+  "broomstick-shoulder-stretch": {
+   "title": "Broomstick shoulder stretch",
+   "summary": "Pass a broomstick over your head to loosen your shoulders and chest.",
+   "steps": [
+    "Stand and hold the broomstick in front of your thighs, with your hands wide apart.",
+    "With your arms straight, raise the broomstick above your head.",
+    "If you can, move it slowly behind your head, without bending your elbows.",
+    "Return to the start the same way."
+   ],
+   "care": "Move your hands wider apart if your shoulders feel tight. Never force it."
+  },
+  "child-pose": {
+   "title": "Child's pose",
+   "summary": "A resting stretch for your back, hips and shoulders.",
+   "steps": [
+    "Kneel on the floor and sit back on your heels, with your knees slightly apart.",
+    "Lean your upper body forward and stretch your arms out in front, with your hands on the floor.",
+    "Rest your forehead on the floor, or on a cushion, and let your back relax.",
+    "Breathe slowly for the time shown."
+   ],
+   "care": "If your knees hurt, put a cushion between your thighs and calves."
+  },
+  "brisk-walk": {
+   "title": "Brisk walk",
+   "summary": "Walk outdoors at a pace where you can still talk, but not sing.",
+   "steps": [
+    "Choose a safe, flat route and wear comfortable shoes.",
+    "Start with five minutes at an easy pace to warm up.",
+    "Pick up to a brisk pace, with your back straight and your arms swinging.",
+    "Finish with a few minutes at a slow pace and take some deep breaths."
+   ],
+   "care": "Take water and dress for the weather. Later in the day, choose well-lit places."
+  },
+  "easy-run": {
+   "title": "Easy run",
+   "summary": "Alternate gentle running and walking, at your own pace, outdoors.",
+   "steps": [
+    "Choose a safe route and wear proper running shoes.",
+    "Warm up with five minutes of walking.",
+    "Run slowly for a minute or two, then walk until you get your breath back; repeat.",
+    "Finish with a few minutes of walking and some stretches."
+   ],
+   "care": "If you are not used to running, start with walking only. Stop if you feel pain, dizziness or breathlessness."
+  }
+ }
+}

@@ -21,7 +21,7 @@ import { schema } from "../db/client";
 import { decryptJson, encryptJson } from "../crypto";
 import { consentInput, healthInput, profileInput } from "../validation";
 
-const { profile, healthProfile, consent, auditLog, user, session, account, plateReading, productReading, supermarket, interestItem, shoppingItem, recipeState, foodFavorite } = schema;
+const { profile, healthProfile, consent, auditLog, user, session, account, plateReading, productReading, supermarket, interestItem, shoppingItem, recipeState, foodFavorite, exerciseFavorite, exercisePlan } = schema;
 
 export const me = new Hono<AppEnv>();
 
@@ -209,6 +209,17 @@ me.get("/export", async (c) => {
     .from(recipeState)
     .where(eq(recipeState.userId, userId))
     .orderBy(asc(recipeState.updatedAt));
+  // Módulo 9: exercícios favoritos e plano.
+  const exerciseFavoriteRows = await db
+    .select({ exercise: exerciseFavorite.slug, createdAt: exerciseFavorite.createdAt })
+    .from(exerciseFavorite)
+    .where(eq(exerciseFavorite.userId, userId))
+    .orderBy(asc(exerciseFavorite.createdAt));
+  const exercisePlanRows = await db
+    .select({ date: exercisePlan.date, exercise: exercisePlan.slug, done: exercisePlan.done })
+    .from(exercisePlan)
+    .where(eq(exercisePlan.userId, userId))
+    .orderBy(asc(exercisePlan.date), asc(exercisePlan.id));
   // Módulo 6: favoritos do dicionário.
   const favoriteRows = await db
     .select({ source: foodFavorite.source, code: foodFavorite.code, createdAt: foodFavorite.createdAt })
@@ -262,6 +273,8 @@ me.get("/export", async (c) => {
     })),
     shoppingList: shoppingRows,
     recipeMarks: recipeRows,
+    exerciseFavorites: exerciseFavoriteRows,
+    exercisePlan: exercisePlanRows,
     foodFavorites: favoriteRows,
   };
   c.header("Content-Disposition", `attachment; filename="nutaveo-dados-${new Date().toISOString().slice(0, 10)}.json"`);
