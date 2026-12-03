@@ -5,7 +5,7 @@
  * Dados de saúde (categoria especial do RGPD) vivem só em `health_profile`,
  * cifrados. Apagar um utilizador apaga tudo em cascata.
  */
-import { bigint, boolean, index, integer, pgEnum, pgTable, real, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { bigint, boolean, index, integer, pgEnum, pgTable, primaryKey, real, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
@@ -269,8 +269,28 @@ export const foodComposition = pgTable(
     name: text("name").notNull(),
     /** JSON: Nutrients por 100 g. */
     per100g: text("per100g").notNull(),
+    /** Prateleira do dicionário (Módulo 6), vinda de classifyFood(name). Um teste confirma que não se desvia. */
+    subject: text("subject").notNull().default("other"),
   },
-  (t) => [uniqueIndex("food_composition_source_code_uq").on(t.source, t.code), index("food_composition_source_idx").on(t.source)],
+  (t) => [
+    uniqueIndex("food_composition_source_code_uq").on(t.source, t.code),
+    index("food_composition_source_idx").on(t.source),
+    index("food_composition_subject_idx").on(t.subject),
+  ],
+);
+
+/** Módulo 6: alimentos que a pessoa marcou com o coração no dicionário. */
+export const foodFavorite = pgTable(
+  "food_favorite",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    source: text("source").notNull(),
+    code: text("code").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.source, t.code] })],
 );
 
 /**

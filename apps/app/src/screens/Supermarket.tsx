@@ -48,7 +48,7 @@ import {
 import { ApiError, api, apiImage, apiUpload } from "../api";
 import { useLocale, useT } from "../i18n";
 import { ProductHazards } from "../hazards/RelatedHazards";
-import { useOpenAdditive } from "../nav";
+import { useOpenAdditive, useOpenFood } from "../nav";
 import { readCode, shrink } from "../photo";
 
 type Tab = "fresh" | "packaged" | "interests" | "shopping";
@@ -557,6 +557,7 @@ function ProductResult({ reading, onChange, onSave, onDeleted, onAnother, extra 
   const locale = useLocale();
   const [photo, setPhoto] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
+  const openFood = useOpenFood();
   const n = (v: number, d = 1) => formatNumber(locale, v, d);
 
   useEffect(() => {
@@ -591,6 +592,11 @@ function ProductResult({ reading, onChange, onSave, onDeleted, onAnother, extra 
         {reading.detail && reading.kind === "packaged" && <> · {reading.detail}</>}
         {reading.barcode && <> · {reading.barcode}</>}
       </p>
+      {reading.foodCode && ["insa", "efsa", "taco", "cofid", "usda"].includes(reading.source) && (
+        <button type="button" className="link" onClick={() => openFood(reading.source, reading.foodCode!)}>
+          {t("dict.openFood")}
+        </button>
+      )}
       {reading.kind === "fresh" && (
         <button className="link" onClick={() => setChoosing(!choosing)}>
           {t("shop.notThis")}
