@@ -99,6 +99,13 @@
       "when": 1796405780390,
       "tag": "0013_descricao_e_temperos",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796406175684,
+      "tag": "0014_supermercados_e_preco_por_loja",
+      "breakpoints": true
     }
   ]
 }

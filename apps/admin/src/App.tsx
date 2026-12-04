@@ -14,6 +14,7 @@ import { NoAccess, SignIn } from "@/screens/SignIn";
 import { Soon } from "@/screens/Soon";
 import { Categories } from "@/screens/recipes/Categories";
 import { TagsManager } from "@/screens/recipes/TagsManager";
+import { SupermarketsManager } from "@/screens/recipes/SupermarketsManager";
 import { RecipeEditor } from "@/screens/recipes/RecipeEditor";
 import { RecipeList } from "@/screens/recipes/RecipeList";
 import { Loader2 } from "lucide-react";
@@ -96,6 +97,8 @@ export function App() {
             <Categories />
           ) : page?.screen === "tags" ? (
             <TagsManager />
+          ) : page?.screen === "stores" ? (
+            <SupermarketsManager />
           ) : page?.media ? (
             <Media kind={page.media} />
           ) : soon ? (

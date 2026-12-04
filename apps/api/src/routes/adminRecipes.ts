@@ -16,11 +16,12 @@
 import { Hono } from "hono";
 import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
-import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
+import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminSupermarket, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
+import { PriceNotFound } from "../ai/cost";
 import type { AppEnv } from "../context";
-import { auditLog, recipe, recipeCategory, recipeIngredient, recipeSeasoning, recipeStep, recipeTag } from "../db/schema";
+import { auditLog, recipe, recipeCategory, recipeIngredient, recipeSeasoning, recipeStep, recipeTag, priceStore } from "../db/schema";
 import { allImageKeys, candidateKeyFor, getFoodRow, imageExts, imageKeyFor, loadRecipe, loadTags, publishProblems, searchFoods } from "../services/adminRecipes";
 
 type E = AppEnv & { Variables: { adminEmail: string } };
@@ -139,6 +140,59 @@ adminRecipes.delete("/recipe-tags/:key", async (c) => {
   }
   await c.var.db.delete(recipeTag).where(eq(recipeTag.key, key));
   await audit(c, `admin.tag.delete:${key}`);
+  return c.json({ ok: true });
+});
+
+// ---------- Supermercados ----------
+
+/** "https://www.Continente.pt/loja" → "continente.pt" (só o site, sem www nem caminho). */
+function cleanDomain(v: string): string {
+  return v.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0] ?? "";
+}
+const supermarketInput = z.object({
+  country: z.enum(countries),
+  name: z.string().trim().min(1).max(60),
+  domain: z.string().max(120).transform(cleanDomain).refine((d) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)),
+  position: z.number().int().min(0).max(999).optional(),
+});
+
+adminRecipes.get("/supermarkets", async (c) => {
+  const country = c.req.query("country");
+  const where = country && (countries as readonly string[]).includes(country) ? eq(priceStore.country, country) : undefined;
+  const rows = await c.var.db.select().from(priceStore).where(where).orderBy(asc(priceStore.country), asc(priceStore.position), asc(priceStore.name));
+  const out: AdminSupermarket[] = rows.map((x) => ({ id: x.id, country: x.country as Country, name: x.name, domain: x.domain, position: x.position }));
+  return c.json({ supermarkets: out });
+});
+
+adminRecipes.post("/supermarkets", async (c) => {
+  const p = supermarketInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [dup] = await c.var.db.select({ id: priceStore.id }).from(priceStore).where(and(eq(priceStore.country, p.data.country), eq(priceStore.domain, p.data.domain)));
+  if (dup) return c.json({ error: "store_taken" }, 409);
+  const id = newId("sup");
+  await c.var.db.insert(priceStore).values({ id, ...p.data, position: p.data.position ?? 999 });
+  await audit(c, `admin.supermarket.create:${p.data.country}:${p.data.domain}`);
+  return c.json({ ok: true, id });
+});
+
+adminRecipes.put("/supermarkets/:id", async (c) => {
+  const id = c.req.param("id");
+  const p = supermarketInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [cur] = await c.var.db.select().from(priceStore).where(eq(priceStore.id, id));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  const [dup] = await c.var.db.select({ id: priceStore.id }).from(priceStore).where(and(eq(priceStore.country, p.data.country), eq(priceStore.domain, p.data.domain)));
+  if (dup && dup.id !== id) return c.json({ error: "store_taken" }, 409);
+  await c.var.db.update(priceStore).set({ ...p.data, position: p.data.position ?? cur.position, updatedAt: new Date() }).where(eq(priceStore.id, id));
+  await audit(c, `admin.supermarket.update:${id}`);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/supermarkets/:id", async (c) => {
+  const id = c.req.param("id");
+  const res = await c.var.db.delete(priceStore).where(eq(priceStore.id, id)).returning({ id: priceStore.id });
+  if (res.length === 0) return c.json({ error: "not_found" }, 404);
+  await audit(c, `admin.supermarket.delete:${id}`);
   return c.json({ ok: true });
 });
 
@@ -540,16 +594,27 @@ adminRecipes.delete("/recipes/:id/image/candidate", async (c) => {
 adminRecipes.post("/recipes/:id/cost", async (c) => {
   const id = c.req.param("id");
   if (!c.var.costEstimator) return c.json({ error: "ai_unavailable" }, 503);
+  const body = z.object({ supermarketId: z.string().min(1).optional() }).safeParse(await c.req.json().catch(() => ({})));
+  if (!body.success) return bad(c);
   const r = await loadRecipe(c.var.db, c.var.photos, id);
   if (!r) return c.json({ error: "not_found" }, 404);
   if (r.ingredients.length === 0) return c.json({ error: "no_ingredients" }, 422);
+  // Supermercado escolhido: tem de ser do país da receita; a IA só procura no site dele.
+  let store: { name: string; domain: string } | undefined;
+  if (body.data.supermarketId) {
+    const [s] = await c.var.db.select().from(priceStore).where(and(eq(priceStore.id, body.data.supermarketId), eq(priceStore.country, r.country)));
+    if (!s) return bad(c, "supermarket");
+    store = { name: s.name, domain: s.domain };
+  }
   try {
-    const est = await c.var.costEstimator.estimate({ country: r.country, title: r.title, servings: r.servings, ingredients: r.ingredients.map((i) => ({ name: i.name, grams: i.grams })) });
+    const est = await c.var.costEstimator.estimate({ country: r.country, title: r.title, servings: r.servings, ingredients: r.ingredients.map((i) => ({ name: i.name, grams: i.grams })), ...(store ? { supermarket: store } : {}) });
     await c.var.db
       .update(recipe)
-      .set({ costMinMinor: est.minMinor, costMaxMinor: est.maxMinor, costCurrency: est.currency, costSources: JSON.stringify(est.sources), costNote: est.note, costCheckedAt: new Date(), updatedAt: new Date() })
+      .set({ costMinMinor: est.minMinor, costMaxMinor: est.maxMinor, costCurrency: est.currency, costSources: JSON.stringify(est.sources), costNote: est.note, costSupermarket: est.supermarket ?? null, costCheckedAt: new Date(), updatedAt: new Date() })
       .where(eq(recipe.id, id));
   } catch (err) {
+    // O supermercado não mostra preços: o painel pergunta se quer procurar noutro.
+    if (err instanceof PriceNotFound) return c.json({ error: "price_not_found", supermarket: err.supermarket }, 422);
     console.error("recipe cost", err);
     return c.json({ error: "ai_failed", detail: aiDetail(err) }, 502);
   }
@@ -559,7 +624,7 @@ adminRecipes.post("/recipes/:id/cost", async (c) => {
 
 adminRecipes.delete("/recipes/:id/cost", async (c) => {
   const id = c.req.param("id");
-  await c.var.db.update(recipe).set({ costMinMinor: null, costMaxMinor: null, costCurrency: null, costSources: null, costNote: null, costCheckedAt: null }).where(eq(recipe.id, id));
+  await c.var.db.update(recipe).set({ costMinMinor: null, costMaxMinor: null, costCurrency: null, costSources: null, costNote: null, costSupermarket: null, costCheckedAt: null }).where(eq(recipe.id, id));
   return c.json({ ok: true });
 });
 

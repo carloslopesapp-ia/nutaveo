@@ -275,7 +275,12 @@ export type CostEstimate = {
   currency: string;
   sources: CostSource[];
   note: string;
+  /** Supermercado escolhido para a pesquisa (vazio = qualquer cadeia do país). */
+  supermarket?: string;
 };
+
+/** Supermercado do país onde a IA pode procurar preços (o domínio limita a pesquisa a esse site). */
+export type AdminSupermarket = { id: string; country: Country; name: string; domain: string; position: number };
 
 // ---------- O que a API devolve ao painel ----------
 
