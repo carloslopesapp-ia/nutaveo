@@ -30,6 +30,14 @@ KEYS = ["energyKcal", "proteinG", "carbsG", "sugarsG", "fatG", "saturatedFatG", 
         "calciumMg", "ironMg", "potassiumMg", "magnesiumMg"]
 
 
+# Nutrientes alargados (vitaminas, gorduras, minerais...). Ficam na coluna "ext" (JSON) de food_composition;
+# só entram os que a tabela do país mede (o resto não existe no JSON: "a tabela não tem este valor").
+EXT = ["cholesterolMg", "monoFatG", "polyFatG", "transFatG", "starchG", "waterG", "vitaminAUg", "vitaminDUg",
+       "vitaminEMg", "vitaminKUg", "vitaminCMg", "thiaminMg", "riboflavinMg", "niacinMg", "vitaminB6Mg",
+       "vitaminB12Ug", "folateUg", "phosphorusMg", "zincMg", "copperMg", "seleniumUg", "iodineUg", "manganeseMg",
+       "sodiumMg"]
+
+
 def num(v):
     """Números das tabelas: 'Tr' (vestígios) e 'N' (não medido) contam como 0."""
     if v is None:
@@ -37,7 +45,7 @@ def num(v):
     if isinstance(v, (int, float)):
         return float(v)
     s = str(v).strip().replace(",", ".")
-    m = re.match(r"^[\d.]+", s)
+    m = re.match(r"^\d*\.?\d+", s)
     return float(m.group(0)) if m else 0.0
 
 
@@ -47,9 +55,12 @@ def finish(d, gaps=False):
         d["fiberG"] = d["nspG"]  # CoFID: sem fibra AOAC, usa a NSP (método antigo, dá valores um pouco mais baixos)
     if d.get("sodiumMg") is not None and not d.get("saltG"):
         d["saltG"] = d["sodiumMg"] * 2.5 / 1000
+    ext = {k: round(d[k], 3) for k in EXT if d.get(k) is not None}
     if gaps:
-        return {k: (round(d[k], 2) if d.get(k) is not None else None) for k in KEYS}
-    return {k: round(d.get(k) or 0.0, 2) for k in KEYS}
+        core = {k: (round(d[k], 2) if d.get(k) is not None else None) for k in KEYS}
+    else:
+        core = {k: round(d.get(k) or 0.0, 2) for k in KEYS}
+    return core, ext
 
 
 def num_or_none(v):
@@ -61,7 +72,7 @@ def num_or_none(v):
     s = str(v).strip().replace(",", ".")
     if s.lower().startswith("tr"):
         return 0.0
-    m = re.match(r"^[\d.]+", s)
+    m = re.match(r"^\d*\.?\d+", s)
     return float(m.group(0)) if m else None
 
 
@@ -82,6 +93,15 @@ COFID_COLS = {
     "potassiumMg": r"^potassium \(mg\)",
     "magnesiumMg": r"^magnesium \(mg\)",
 }
+COFID_EXT = {
+    "cholesterolMg": r"^cholesterol \(mg\)", "monoFatG": r"^mono fa /100g food", "polyFatG": r"^poly fa /100g food",
+    "transFatG": r"^trans fas /100g food", "starchG": r"^starch \(g\)", "waterG": r"^water \(g\)",
+    "vitaminAUg": r"^retinol equivalent", "vitaminDUg": r"^vitamin d \(", "vitaminEMg": r"^vitamin e \(",
+    "vitaminKUg": r"^vitamin k1", "vitaminCMg": r"^vitamin c", "thiaminMg": r"^thiamin \(", "riboflavinMg": r"^riboflavin \(",
+    "niacinMg": r"^niacin \(", "vitaminB6Mg": r"^vitamin b6", "vitaminB12Ug": r"^vitamin b12", "folateUg": r"^folate \(",
+    "phosphorusMg": r"^phosphorus", "zincMg": r"^zinc", "copperMg": r"^copper", "seleniumUg": r"^selenium",
+    "iodineUg": r"^iodine", "manganeseMg": r"^manganese",
+}
 
 
 def read_cofid(path):
@@ -100,6 +120,7 @@ def read_cofid(path):
                     idx_name = cells.index("food name")
                     idx_code = cells.index("food code") if "food code" in cells else 0
                     cols = {k: i for k, rx in COFID_COLS.items() for i, h in enumerate(cells) if re.search(rx, h)}
+                    ecols = {k: i for k, rx in COFID_EXT.items() for i, h in enumerate(cells) if re.search(rx, h)}
                 continue
             code = row[idx_code]
             if not code or not re.match(r"^\d", str(code)):
@@ -108,7 +129,12 @@ def read_cofid(path):
             for k, i in cols.items():
                 if i < len(row) and k not in f["n"]:
                     f["n"][k] = num(row[i])
-    return [("cofid", code, f["name"], finish(f["n"])) for code, f in foods.items()]
+            for k, i in ecols.items():
+                if i < len(row) and k not in f["n"]:
+                    v = num_or_none(row[i])
+                    if v is not None:
+                        f["n"][k] = v
+    return [("cofid", code, f["name"], *finish(f["n"])) for code, f in foods.items()]
 
 
 # ---------- INSA (Portugal): Excel com uma linha por alimento ----------
@@ -128,6 +154,13 @@ INSA_COLS = {
     "potassiumMg": r"^pot[aá]ssio",
     "magnesiumMg": r"^magn[eé]sio",
 }
+INSA_EXT = {
+    "cholesterolMg": r"^colesterol", "monoFatG": r"^[aá]cidos gordos monoinsat", "polyFatG": r"^[aá]cidos gordos polinsat",
+    "transFatG": r"^[aá]cidos gordos trans", "starchG": r"^amido", "waterG": r"^[aá]gua", "vitaminAUg": r"^vitamina a\b",
+    "vitaminDUg": r"^vitamina d\b", "vitaminEMg": r"^α-tocoferol", "vitaminCMg": r"^vitamina c\b", "thiaminMg": r"^tiamina",
+    "riboflavinMg": r"^riboflavina", "niacinMg": r"^niacina \[", "vitaminB6Mg": r"^vitamina b6", "vitaminB12Ug": r"^vitamina b12",
+    "folateUg": r"^folatos", "phosphorusMg": r"^f[oó]sforo", "zincMg": r"^zinco", "seleniumUg": r"^sel[eé]nio", "iodineUg": r"^iodo",
+}
 
 
 def read_insa(path):
@@ -140,11 +173,16 @@ def read_insa(path):
         if cols is None:
             if cells and cells[0] == "cod":
                 cols = {k: i for k, rx in INSA_COLS.items() for i, h in enumerate(cells) if re.search(rx, h)}
+                ecols = {k: i for k, rx in INSA_EXT.items() for i, h in enumerate(cells) if re.search(rx, h)}
             continue
         if not row[0] or not row[1]:
             continue
         n = {k: num(row[i]) for k, i in cols.items() if i < len(row)}
-        out.append(("insa", str(row[0]).strip(), str(row[1]).strip(), finish(n)))
+        for k, i in ecols.items():
+            v = num_or_none(row[i]) if i < len(row) else None
+            if v is not None:
+                n[k] = v
+        out.append(("insa", str(row[0]).strip(), str(row[1]).strip(), *finish(n)))
     return out
 
 
@@ -155,22 +193,29 @@ def read_taco(path):
     import openpyxl
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     main, fats = wb.worksheets[0], wb.worksheets[1]
-    sat = {}
+    sat, fat_ext = {}, {}
     for row in fats.iter_rows(values_only=True):
         if isinstance(row[0], (int, float)):
             sat[int(row[0])] = num_or_none(row[2])
+            tr = [num_or_none(row[i]) for i in (23, 24) if i < len(row)]
+            tr = [t for t in tr if t is not None]
+            fat_ext[int(row[0])] = {"monoFatG": num_or_none(row[3]), "polyFatG": num_or_none(row[4]), "transFatG": sum(tr) if tr else None}
     cols = {"energyKcal": 3, "proteinG": 5, "fatG": 6, "carbsG": 8, "fiberG": 9, "calciumMg": 11, "magnesiumMg": 12,
             "ironMg": 16, "sodiumMg": 17, "potassiumMg": 18}
+    ecols = {"waterG": 2, "cholesterolMg": 7, "manganeseMg": 14, "phosphorusMg": 15, "copperMg": 19, "zincMg": 20,
+             "vitaminAUg": 23, "thiaminMg": 24, "riboflavinMg": 25, "vitaminB6Mg": 26, "niacinMg": 27, "vitaminCMg": 28}
     out = []
     for row in main.iter_rows(values_only=True):
         if not isinstance(row[0], (int, float)) or not row[1]:
             continue
         n = {k: num_or_none(row[i]) for k, i in cols.items()}
+        n.update({k: num_or_none(row[i]) for k, i in ecols.items()})
+        n.update(fat_ext.get(int(row[0]), {}))
         n["saturatedFatG"] = sat.get(int(row[0]))
         n["sugarsG"] = None
         if n["energyKcal"] is None:
             continue
-        out.append(("taco", str(int(row[0])), re.sub(r"\s+", " ", str(row[1])).strip(), finish(n, gaps=True)))
+        out.append(("taco", str(int(row[0])), re.sub(r"\s+", " ", str(row[1])).strip(), *finish(n, gaps=True)))
     return out
 
 
@@ -179,7 +224,25 @@ def read_taco(path):
 
 EFSA_CODES = {"ENERC": "energyKcal", "PROT": "proteinG", "CHO": "carbsG", "SUGAR": "sugarsG", "FAT": "fatG",
               "FASAT": "saturatedFatG", "FIBT": "fiberG", "NA": "sodiumMg", "CA": "calciumMg", "FE": "ironMg",
-              "K": "potassiumMg", "MG": "magnesiumMg"}
+              "K": "potassiumMg", "MG": "magnesiumMg",
+              "CHORL": "cholesterolMg", "FAMS": "monoFatG", "FAPU": "polyFatG", "FATRS": "transFatG", "STARCH": "starchG",
+              "WATER": "waterG", "VITA": "vitaminAUg", "VITD": "vitaminDUg", "VITE": "vitaminEMg", "VITC": "vitaminCMg",
+              "THIA": "thiaminMg", "RIBF": "riboflavinMg", "NIAEQ": "niacinMg", "VITB6": "vitaminB6Mg",
+              "VITB12": "vitaminB12Ug", "FOL": "folateUg", "P": "phosphorusMg", "ZN": "zincMg", "CU": "copperMg",
+              "SE": "seleniumUg", "ID": "iodineUg", "MN": "manganeseMg"}
+
+
+def to_unit(v, unit, key):
+    """Converte "Milligram/kilogram", "Gram/100 gram"... para a unidade da chave (G, Mg ou Ug) por 100 g."""
+    mass = {"gram": 1.0, "milligram": 1e-3, "microgram": 1e-6}
+    want = 1.0 if key.endswith("G") else (1e-3 if key.endswith("Mg") else 1e-6)
+    m = re.match(r"^(gram|milligram|microgram)/(.+)$", unit.strip().lower())
+    if not m:
+        return v
+    per = {"100 gram": 100.0, "kilogram": 1000.0, "100 millilitre": 100.0, "millilitre": 1.0}.get(m.group(2))
+    if per is None:
+        return v
+    return v * mass[m.group(1)] / want * (100.0 / per)
 
 
 def read_efsa(path, prefix):
@@ -191,8 +254,11 @@ def read_efsa(path, prefix):
             if not key or v is None:
                 continue
             unit = r["Value unit"].lower()
-            if key == "energyKcal" and unit.startswith("kilojoule"):
-                v = v / 4.184
+            if key == "energyKcal":
+                if unit.startswith("kilojoule"):
+                    v = v / 4.184
+            else:
+                v = to_unit(v, r["Value unit"], key)
             code = r["FoodEx2 code"].strip()
             foods[code] = r["FoodEx2 name"].strip()
             vals.setdefault(code, {}).setdefault(key, []).append(v)
@@ -201,7 +267,7 @@ def read_efsa(path, prefix):
         n = {k: sum(v) / len(v) for k, v in vals[code].items()}
         if n.get("energyKcal") is None:
             continue
-        out.append(("efsa", f"{prefix}-{code}", name, finish(n, gaps=True)))
+        out.append(("efsa", f"{prefix}-{code}", name, *finish(n, gaps=True)))
     return out
 
 
@@ -212,6 +278,11 @@ USDA_IDS = {
     "1003": "proteinG", "1005": "carbsG", "2000": "sugarsG", "1063": "sugarsG", "1004": "fatG",
     "1258": "saturatedFatG", "1079": "fiberG", "1093": "sodiumMg", "1087": "calciumMg",
     "1089": "ironMg", "1092": "potassiumMg", "1090": "magnesiumMg",
+    "1253": "cholesterolMg", "1292": "monoFatG", "1293": "polyFatG", "1257": "transFatG", "1009": "starchG",
+    "1051": "waterG", "1106": "vitaminAUg", "1114": "vitaminDUg", "1109": "vitaminEMg", "1185": "vitaminKUg",
+    "1162": "vitaminCMg", "1165": "thiaminMg", "1166": "riboflavinMg", "1167": "niacinMg", "1175": "vitaminB6Mg",
+    "1178": "vitaminB12Ug", "1177": "folateUg", "1091": "phosphorusMg", "1095": "zincMg", "1098": "copperMg",
+    "1103": "seleniumUg", "1100": "iodineUg", "1101": "manganeseMg",
 }
 
 
@@ -235,7 +306,7 @@ def read_usda(folder):
                 d = nut.setdefault(fid, {})
                 if key not in d or r["nutrient_id"] == "1008":  # kcal direto tem prioridade
                     d[key] = num(r["amount"])
-    return [("usda", fid, names[fid], finish(nut[fid])) for fid in names if fid in nut and nut[fid].get("energyKcal") is not None]
+    return [("usda", fid, names[fid], *finish(nut[fid])) for fid in names if fid in nut and nut[fid].get("energyKcal") is not None]
 
 
 def sql_str(s):
@@ -250,6 +321,8 @@ def main():
     ap.add_argument("--efsa-es", dest="efsa_es")
     ap.add_argument("--usda", nargs="*", default=[])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--ext-only", dest="ext_only", action="store_true",
+                    help="Só escreve a coluna ext (nutrientes alargados) com UPDATE: migração 0009.")
     a = ap.parse_args()
     rows = []
     if a.cofid:
@@ -264,6 +337,19 @@ def main():
         rows += read_usda(folder)
     if not rows:
         sys.exit("Nada para importar.")
+    if a.ext_only:
+        with open(a.out, "w", encoding="utf-8") as out:
+            out.write("-- Nutrientes alargados por alimento (gerado por scripts/import_foods.py --ext-only). Não editar à mão.\n")
+            out.write('ALTER TABLE "food_composition" ADD COLUMN IF NOT EXISTS "ext" text;\n')
+            todo = [(s_, c, e) for s_, c, _n, _core, e in rows if e]
+            for i in range(0, len(todo), 400):
+                out.write("--> statement-breakpoint\n")
+                values = ",".join(f"({sql_str(s_)},{sql_str(c)},{sql_str(json.dumps(e, separators=(',', ':')))})" for s_, c, e in todo[i:i + 400])
+                out.write('UPDATE "food_composition" AS f SET "ext" = v.ext FROM (VALUES ' + values +
+                          ') AS v(source, code, ext) WHERE f.source = v.source AND f.code = v.code;\n')
+        print("Ext:", len(todo), "alimentos →", a.out)
+        return
+    rows = [(s_, c, n, core) for s_, c, n, core, _e in rows]
     with open(a.out, "w", encoding="utf-8") as out:
         out.write("-- Tabelas oficiais de composição de alimentos (gerado por scripts/import_foods.py). Não editar à mão.\n")
         out.write("-- CoFID: Contains public sector information licensed under the Open Government Licence v3.0.\n")

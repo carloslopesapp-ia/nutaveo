@@ -50,6 +50,7 @@ export function NavMain({ path }: { path: string }) {
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                     ))}
+                    {s.pages.some((p) => p.screen) ? null : (
                     <SidebarMenuSubItem>
                       <SidebarMenuSubButton asChild isActive={path === s.key}>
                         <a href={`#/${s.key}`} className="text-muted-foreground">
@@ -59,6 +60,7 @@ export function NavMain({ path }: { path: string }) {
                         </a>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
+                    )}
                   </SidebarMenuSub>
                 </CollapsibleContent>
               </SidebarMenuItem>

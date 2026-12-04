@@ -64,6 +64,20 @@
       "when": 1796296583360,
       "tag": "0008_modulo7_desperdicio",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796376852404,
+      "tag": "0009_alimentos_nutrientes_alargados",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796376978457,
+      "tag": "0010_receitas_na_base_de_dados",
+      "breakpoints": true
     }
   ]
 }

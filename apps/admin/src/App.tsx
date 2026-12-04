@@ -12,6 +12,9 @@ import { Home } from "@/screens/Home";
 import { Media } from "@/screens/Media";
 import { NoAccess, SignIn } from "@/screens/SignIn";
 import { Soon } from "@/screens/Soon";
+import { Categories } from "@/screens/recipes/Categories";
+import { RecipeEditor } from "@/screens/recipes/RecipeEditor";
+import { RecipeList } from "@/screens/recipes/RecipeList";
 import { Loader2 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -52,6 +55,7 @@ export function App() {
   if (state.status === "forbidden") return <NoAccess onSignOut={signOut} />;
 
   const { section, page, soon } = resolve(path);
+  const editId = path.match(/^recipes\/edit\/(.+)$/)?.[1];
   return (
     <SidebarProvider>
       <AppSidebar path={path} user={state.me} onSignOut={signOut} />
@@ -83,7 +87,19 @@ export function App() {
           <ThemeToggle className="ml-auto mr-4" />
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-          {page?.media ? <Media kind={page.media} /> : soon ? <Soon title={soon} /> : <Home />}
+          {editId ? (
+            <RecipeEditor id={editId} />
+          ) : page?.screen === "recipes" ? (
+            <RecipeList />
+          ) : page?.screen === "categories" ? (
+            <Categories />
+          ) : page?.media ? (
+            <Media kind={page.media} />
+          ) : soon ? (
+            <Soon title={soon} />
+          ) : (
+            <Home />
+          )}
         </div>
       </SidebarInset>
     </SidebarProvider>

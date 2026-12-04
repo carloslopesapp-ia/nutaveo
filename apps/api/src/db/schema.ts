@@ -5,7 +5,7 @@
  * Dados de saúde (categoria especial do RGPD) vivem só em `health_profile`,
  * cifrados. Apagar um utilizador apaga tudo em cascata.
  */
-import { bigint, boolean, index, integer, pgEnum, pgTable, primaryKey, real, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { bigint, boolean, foreignKey, index, integer, pgEnum, pgTable, primaryKey, real, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
@@ -271,6 +271,11 @@ export const foodComposition = pgTable(
     per100g: text("per100g").notNull(),
     /** Prateleira do dicionário (Módulo 6), vinda de classifyFood(name). Um teste confirma que não se desvia. */
     subject: text("subject").notNull().default("other"),
+    /**
+     * Nutrientes alargados por 100 g (vitaminas, gorduras mono/poli/trans, minerais...), JSON { chave: valor }.
+     * Só tem as chaves que a tabela do país mede; chave em falta = "esta tabela não mede" (não é zero).
+     */
+    ext: text("ext"),
   },
   (t) => [
     uniqueIndex("food_composition_source_code_uq").on(t.source, t.code),
@@ -474,4 +479,94 @@ export const wasteScan = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("waste_scan_user_created_idx").on(t.userId, t.createdAt)],
+);
+
+// ---------- Painel admin: receitas na base de dados ----------
+
+/**
+ * Categorias de receitas (tradicional, vegana, vegetariana...), editáveis no painel.
+ * `names` é um JSON { "pt-PT": "...", "pt-BR": "...", ... } com o nome nos 5 idiomas.
+ */
+export const recipeCategory = pgTable("recipe_category", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  names: text("names").notNull(),
+  position: integer("position").notNull().default(0),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+/**
+ * Uma receita pertence a UM país e é escrita no idioma desse país. Os ingredientes só podem vir da
+ * tabela oficial desse país (regra aplicada na API e também pela chave estrangeira de recipe_ingredient).
+ */
+export const recipe = pgTable(
+  "recipe",
+  {
+    id: text("id").primaryKey(),
+    country: text("country").notNull(),
+    categoryId: text("category_id")
+      .notNull()
+      .references(() => recipeCategory.id, { onDelete: "restrict" }),
+    title: text("title").notNull(),
+    status: text("status").notNull().default("draft"),
+    servings: integer("servings").notNull().default(2),
+    /** 1 (muito fácil) a 5 (difícil). */
+    difficulty: integer("difficulty").notNull().default(1),
+    prepMin: integer("prep_min").notNull().default(0),
+    cookMin: integer("cook_min").notNull().default(0),
+    /** Chave da imagem aceite no R2 (recipe-db/<id>.png|webp|jpg) e o pedido que a gerou. */
+    imageKey: text("image_key"),
+    imagePrompt: text("image_prompt").notNull().default(""),
+    /** JSON: etiquetas juntadas e tiradas à mão por cima das calculadas. */
+    tagsAdd: text("tags_add").notNull().default("[]"),
+    tagsRemove: text("tags_remove").notNull().default("[]"),
+    /** Custo aproximado pesquisado pela IA (cêntimos da moeda do país), com as fontes. */
+    costMinMinor: integer("cost_min_minor"),
+    costMaxMinor: integer("cost_max_minor"),
+    costCurrency: text("cost_currency"),
+    /** JSON: CostSource[] */
+    costSources: text("cost_sources"),
+    costNote: text("cost_note"),
+    costCheckedAt: timestamp("cost_checked_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("recipe_country_status_idx").on(t.country, t.status), index("recipe_category_idx").on(t.categoryId)],
+);
+
+/**
+ * Ingrediente = uma linha da tabela oficial (source + code) e os gramas. A chave estrangeira obriga a que
+ * o alimento exista; a API obriga a que a tabela seja a do país da receita.
+ */
+export const recipeIngredient = pgTable(
+  "recipe_ingredient",
+  {
+    id: text("id").primaryKey(),
+    recipeId: text("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    foodSource: text("food_source").notNull(),
+    foodCode: text("food_code").notNull(),
+    grams: real("grams").notNull(),
+    note: text("note").notNull().default(""),
+  },
+  (t) => [
+    index("recipe_ingredient_recipe_idx").on(t.recipeId, t.position),
+    foreignKey({ columns: [t.foodSource, t.foodCode], foreignColumns: [foodComposition.source, foodComposition.code] }),
+  ],
+);
+
+export const recipeStep = pgTable(
+  "recipe_step",
+  {
+    id: text("id").primaryKey(),
+    recipeId: text("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    text: text("text").notNull(),
+  },
+  (t) => [index("recipe_step_recipe_idx").on(t.recipeId, t.position)],
 );

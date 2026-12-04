@@ -18,7 +18,7 @@ const catalog = memoryCatalog([
     allergens: ["gluten", "soy"], additives: ["E500", "E322", "E129"], nutriScore: "e",
   },
 ]);
-const { app, outbox, payments, db } = await setup({ catalog });
+const { app, outbox, payments, db } = await setup({ catalog, adminEmails: (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean) });
 // REAL_FOODS=1 mantém as tabelas oficiais (para ver as receitas com os valores verdadeiros).
 if (!process.env.REAL_FOODS) await db.delete(schema.foodComposition);
 if (!process.env.REAL_FOODS) await db.insert(schema.foodComposition).values([

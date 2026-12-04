@@ -5,6 +5,8 @@ import type { PlateVision } from "./vision/types";
 import type { PhotoStore } from "./storage/photos";
 import type { ProductVision } from "./vision/products";
 import type { ProductCatalog } from "./catalog/openfoodfacts";
+import type { ImageGenerator } from "./ai/images";
+import type { CostEstimator } from "./ai/cost";
 
 /** O que cada pedido tem disponível (preparado em app.ts). */
 export type AppEnv = {
@@ -27,5 +29,9 @@ export type AppEnv = {
     catalog: ProductCatalog;
     /** Emails com acesso ao painel admin (segredo ADMIN_EMAILS). */
     adminEmails: string[];
+    /** Painel: IA que gera fotos de receitas (null sem OPENAI_API_KEY). */
+    imageGen: ImageGenerator | null;
+    /** Painel: IA que pesquisa o custo das receitas no país (null sem ANTHROPIC_API_KEY). */
+    costEstimator: CostEstimator | null;
   };
 };
