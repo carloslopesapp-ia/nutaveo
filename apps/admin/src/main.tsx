@@ -1,24 +1,34 @@
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { isLocale, matchLocale, type Locale } from "@nutaveo/i18n";
+import { App } from "./App";
+import { LocaleContext } from "./i18n";
+import { applyTheme, initialDark } from "./components/theme-toggle";
+import "./index.css";
 
-const sections = ["Utilizadores", "Receitas", "Exercícios", "Dicionário de alimentos", "Aditivos", "Perigos alimentares", "Dicas", "Pagamentos e créditos"];
+applyTheme(initialDark());
 
-function Admin() {
+function initialLocale(): Locale {
+  const saved = localStorage.getItem("nutaveo.admin.locale");
+  return saved && isLocale(saved) ? saved : matchLocale(navigator.languages);
+}
+
+function Root() {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const setLocale = (l: Locale) => {
+    localStorage.setItem("nutaveo.admin.locale", l);
+    document.documentElement.lang = l;
+    setLocaleState(l);
+  };
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", maxWidth: 720, margin: "0 auto", padding: 16 }}>
-      <h1 style={{ color: "#2e7d4f" }}>Nutaveo Admin</h1>
-      <p>Backoffice do utilizador master. As secções ficam ativas a partir da Fase 1.</p>
-      <ul>
-        {sections.map((s) => (
-          <li key={s}>{s}</li>
-        ))}
-      </ul>
-    </main>
+    <LocaleContext.Provider value={{ locale, setLocale }}>
+      <App />
+    </LocaleContext.Provider>
   );
 }
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Admin />
+    <Root />
   </StrictMode>,
 );

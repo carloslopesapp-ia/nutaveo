@@ -17,7 +17,7 @@ import { memoryCatalog, type ProductCatalog } from "../src/catalog/openfoodfacts
 export const ORIGIN = "http://localhost:5173";
 export const HEALTH_KEY = btoa(String.fromCharCode(...new Uint8Array(32).map((_, i) => i + 1)));
 
-export async function setup(opts: { vision?: PlateVision | null; productVision?: ProductVision | null; catalog?: ProductCatalog } = {}) {
+export async function setup(opts: { vision?: PlateVision | null; productVision?: ProductVision | null; catalog?: ProductCatalog; adminEmails?: string[] } = {}) {
   const client = new PGlite();
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: new URL("../migrations", import.meta.url).pathname });
@@ -49,6 +49,7 @@ export async function setup(opts: { vision?: PlateVision | null; productVision?:
     photos,
     productVision,
     catalog,
+    adminEmails: opts.adminEmails ?? [],
   }));
   const env = {};
 

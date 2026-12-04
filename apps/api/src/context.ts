@@ -25,5 +25,7 @@ export type AppEnv = {
     productVision: ProductVision | null;
     /** Módulo 4: catálogo de embalados pelo código de barras (Open Food Facts). */
     catalog: ProductCatalog;
+    /** Emails com acesso ao painel admin (segredo ADMIN_EMAILS). */
+    adminEmails: string[];
   };
 };

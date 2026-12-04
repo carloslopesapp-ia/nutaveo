@@ -11,6 +11,7 @@ import { claudeProductVision } from "./vision/products";
 import { openFoodFacts } from "./catalog/openfoodfacts";
 import { claudeVision } from "./vision/claude";
 import { r2Store } from "./storage/photos";
+import { parseAdminEmails } from "./admin";
 
 type Env = {
   APP_ORIGIN: string;
@@ -30,6 +31,8 @@ type Env = {
   EUPAGO_API_KEY?: string;
   EUPAGO_WEBHOOK_SECRET?: string;
   ANTHROPIC_API_KEY?: string;
+  /** Emails com acesso ao painel admin, separados por vírgulas (segredo). */
+  ADMIN_EMAILS?: string;
   /** Fotos dos pratos (R2, jurisdição UE). */
   PLATES: R2Bucket;
   /** Ligação ao serviço de email da Cloudflare (opcional em desenvolvimento). */
@@ -56,6 +59,7 @@ function depsFor(env: Env) {
       ? claudeProductVision({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL, fastModel: env.AI_MODEL_FAST })
       : null,
     catalog: openFoodFacts(),
+    adminEmails: parseAdminEmails(env.ADMIN_EMAILS),
     auth: createAuth({
       db,
       secret: env.BETTER_AUTH_SECRET,
