@@ -1,5 +1,5 @@
 /** Editor de uma receita: país → categoria → título → porções → ingredientes → nutrientes → passos → foto → custo → etiquetas. */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, FileDown, Loader2, Trash2 } from "lucide-react";
 import { RECIPE_LIMITS_ADMIN, type AdminRecipe, type Country } from "@nutaveo/domain";
 import { api } from "@/api";
@@ -21,6 +21,13 @@ import { Tags } from "./Tags";
 
 export type EditorApi = { recipe: AdminRecipe; reload: () => Promise<void>; run: (fn: () => Promise<unknown>) => Promise<boolean>; error: string | null };
 
+type BasicsForm = { country: Country; categoryId: string; title: string; description: string; servings: number; difficulty: number; prepMin: number; cookMin: number };
+const formFrom = (r: AdminRecipe): BasicsForm => ({ country: r.country, categoryId: r.categoryId, title: r.title, description: r.description, servings: r.servings, difficulty: r.difficulty, prepMin: r.prepMin, cookMin: r.cookMin });
+const formDiffers = (f: BasicsForm, r: AdminRecipe) => {
+  const b = formFrom(r);
+  return (Object.keys(b) as (keyof BasicsForm)[]).some((k) => f[k] !== b[k]);
+};
+
 export function RecipeEditor({ id }: { id: string }) {
   const t = useT();
   const { locale } = useLocale();
@@ -32,19 +39,47 @@ export function RecipeEditor({ id }: { id: string }) {
   const [form, setForm] = useState({ country: "PT" as Country, categoryId: "", title: "", description: "", servings: 2, difficulty: 1, prepMin: 0, cookMin: 0 });
   const [saved, setSaved] = useState(false);
 
+  const recipeRef = useRef<AdminRecipe | null>(null);
+
   const reload = useCallback(async () => {
     try {
       const r = await api<AdminRecipe>("GET", `/admin/recipes/${id}`);
+      const prev = recipeRef.current;
+      recipeRef.current = r;
       setRecipe(r);
-      setForm({ country: r.country, categoryId: r.categoryId, title: r.title, description: r.description, servings: r.servings, difficulty: r.difficulty, prepMin: r.prepMin, cookMin: r.cookMin });
+      // Não apaga o que a pessoa escreveu e ainda não ficou guardado (ex.: tempos) quando outra ação recarrega a receita.
+      setForm((f) => (prev && formDiffers(f, prev) ? f : formFrom(r)));
     } catch {
       setMissing(true);
     }
   }, [id]);
   useEffect(() => {
+    recipeRef.current = null;
     setRecipe(null);
     reload();
   }, [reload]);
+
+  // Guarda sozinho 1 segundo depois de parares de escrever (tempos, dificuldade, porções, título...).
+  useEffect(() => {
+    const cur = recipeRef.current;
+    if (!cur || !form.title.trim() || !formDiffers(form, cur)) return;
+    const snapshot = form;
+    const timer = setTimeout(async () => {
+      try {
+        await api("PUT", `/admin/recipes/${id}`, snapshot);
+        const r = await api<AdminRecipe>("GET", `/admin/recipes/${id}`);
+        recipeRef.current = r;
+        setRecipe(r);
+        setError(null);
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2000);
+      } catch (e) {
+        setError(errText(e));
+      }
+    }, 1000);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, id]);
 
   /** Corre uma ação, mostra o erro em palavras e volta a ler a receita. */
   const run = useCallback(
@@ -65,7 +100,7 @@ export function RecipeEditor({ id }: { id: string }) {
   if (missing) return <p className="text-sm text-destructive">{t("admin.rb.notFound")}</p>;
   if (!recipe) return <Loader2 className="mx-auto mt-10 size-6 animate-spin text-primary" />;
 
-  const dirty = form.country !== recipe.country || form.categoryId !== recipe.categoryId || form.title !== recipe.title || form.description !== recipe.description || form.servings !== recipe.servings || form.difficulty !== recipe.difficulty || form.prepMin !== recipe.prepMin || form.cookMin !== recipe.cookMin;
+  const dirty = formDiffers(form, recipe);
   const countryLocked = recipe.ingredients.length > 0;
   const ctx: EditorApi = { recipe, reload, run, error };
   const num = (v: string, max: number) => Math.min(max, Math.max(0, Math.floor(Number(v) || 0)));
