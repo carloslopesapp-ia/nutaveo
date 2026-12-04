@@ -1,10 +1,11 @@
 /** Custo aproximado: a IA pesquisa preços de supermercado no país da receita e mostra as fontes e a data. */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ExternalLink, Loader2, Pencil, Search, Trash2, X } from "lucide-react";
-import { api } from "@/api";
+import type { AdminSupermarket } from "@nutaveo/domain";
+import { ApiError, api } from "@/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/form";
+import { Card, Select } from "@/components/form";
 import { useLocale, useT } from "@/i18n";
 import { countryKey, money, useErrorText } from "./shared";
 import type { EditorApi } from "./RecipeEditor";
@@ -18,16 +19,25 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
   const [err, setErr] = useState<string | null>(null);
   const [editing, setEditing] = useState<number | null>(null);
   const [link, setLink] = useState("");
+  const [stores, setStores] = useState<AdminSupermarket[]>([]);
+  const [storeId, setStoreId] = useState("");
+  const [missing, setMissing] = useState<string | null>(null);
   const cost = recipe.cost;
 
-  async function estimate() {
+  useEffect(() => {
+    api<{ supermarkets: AdminSupermarket[] }>("GET", `/admin/supermarkets?country=${recipe.country}`).then((r) => setStores(r.supermarkets), () => setStores([]));
+  }, [recipe.country]);
+
+  async function estimate(id = storeId) {
     setBusy(true);
     setErr(null);
+    setMissing(null);
     try {
-      await api("POST", `/admin/recipes/${recipe.id}/cost`);
+      await api("POST", `/admin/recipes/${recipe.id}/cost`, id ? { supermarketId: id } : {});
       await ctx.reload();
     } catch (e) {
-      setErr(errText(e));
+      if (e instanceof ApiError && e.code === "price_not_found") setMissing(stores.find((s) => s.id === id)?.name ?? "");
+      else setErr(errText(e));
     } finally {
       setBusy(false);
     }
@@ -38,11 +48,36 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
       title={t("admin.rb.cost")}
       hint={t("admin.rb.costHint", { country: t(countryKey(recipe.country)) })}
       actions={
-        <Button size="sm" onClick={estimate} disabled={busy || recipe.ingredients.length === 0}>
-          {busy ? <Loader2 className="animate-spin" /> : <Search />} {cost ? t("admin.rb.costRedo") : t("admin.rb.costRun")}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Select value={storeId} onChange={(e) => setStoreId(e.target.value)} aria-label={t("admin.rb.costStore")} className="w-auto">
+            <option value="">{t("admin.rb.costStoreAny")}</option>
+            {stores.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </Select>
+          <Button size="sm" onClick={() => estimate()} disabled={busy || recipe.ingredients.length === 0}>
+            {busy ? <Loader2 className="animate-spin" /> : <Search />} {cost ? t("admin.rb.costRedo") : t("admin.rb.costRun")}
+          </Button>
+        </div>
       }
     >
+      {missing !== null ? (
+        <div role="alert" className="flex flex-col gap-2 rounded-2xl bg-muted p-3 text-sm">
+          <p>{t("admin.rb.costNotFound", { store: missing })}</p>
+          <p className="font-medium">{t("admin.rb.costAsk")}</p>
+          <div className="flex flex-wrap gap-2">
+            {stores
+              .filter((s) => s.name !== missing)
+              .map((s) => (
+                <Button key={s.id} size="sm" variant="outline" disabled={busy} onClick={() => (setStoreId(s.id), estimate(s.id))}>
+                  {t("admin.rb.costTryOther")}: {s.name}
+                </Button>
+              ))}
+          </div>
+        </div>
+      ) : null}
       {err ? (
         <p role="alert" className="text-sm text-destructive">
           {err}
@@ -54,6 +89,7 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
             {money(cost.minMinor, cost.currency, locale)} – {money(cost.maxMinor, cost.currency, locale)}
             <span className="ml-2 text-sm font-normal text-muted-foreground">{t("admin.rb.costPer", { price: money(Math.round(cost.maxMinor / Math.max(1, recipe.servings)), cost.currency, locale) })}</span>
           </p>
+          {cost.supermarket ? <p className="text-sm font-medium">{t("admin.rb.costFrom", { store: cost.supermarket })}</p> : null}
           <p className="text-xs text-muted-foreground">{t("admin.rb.costChecked", { date: new Date(cost.checkedAt).toLocaleDateString(locale), currency: cost.currency })}</p>
           <ul className="divide-y divide-border rounded-2xl ring-1 ring-border">
             {cost.sources.map((s, i) => (
