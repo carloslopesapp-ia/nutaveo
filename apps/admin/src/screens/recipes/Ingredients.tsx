@@ -1,32 +1,18 @@
 /** Ingredientes: pesquisa só na tabela oficial do país da receita; quantidade + unidade; nome editável. */
 import { useEffect, useState } from "react";
 import { Loader2, Plus, RotateCcw, Trash2 } from "lucide-react";
-import { densityOf, isLiquidUnit, preferredUnits, recipeFoodTable, suggestedUnitGrams, toGrams, type AdminFoodHit, type FoodTableSource, type IngredientUnit } from "@nutaveo/domain";
-import type { MessageKey } from "@nutaveo/i18n";
+import { densityOf, isCountUnit, isLiquidUnit, recipeFoodTable, suggestedUnitGrams, toGrams, type AdminFoodHit, type FoodTableSource, type IngredientUnit } from "@nutaveo/domain";
 import { api } from "@/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, Field, Select } from "@/components/form";
+import { Card, Field } from "@/components/form";
 import { useT } from "@/i18n";
 import { countryKey } from "./shared";
 import type { EditorApi } from "./RecipeEditor";
+import { UnitSelect } from "./UnitSelect";
 
 const tableName: Partial<Record<FoodTableSource, string>> = { insa: "INSA", efsa: "EFSA", taco: "TACO", cofid: "CoFID", usda: "USDA" };
-const unitKey = (u: IngredientUnit) => `admin.rb.unit.${u}` as MessageKey;
 const num = (v: string) => Number(v.replace(",", "."));
-
-function UnitSelect({ country, value, onChange, label }: { country: EditorApi["recipe"]["country"]; value: IngredientUnit; onChange: (u: IngredientUnit) => void; label: string }) {
-  const t = useT();
-  return (
-    <Select aria-label={label} value={value} onChange={(e) => onChange(e.target.value as IngredientUnit)}>
-      {preferredUnits(country).map((u) => (
-        <option key={u} value={u}>
-          {t(unitKey(u))}
-        </option>
-      ))}
-    </Select>
-  );
-}
 
 export function Ingredients({ ctx, servings }: { ctx: EditorApi; servings: number }) {
   const t = useT();
@@ -60,14 +46,14 @@ export function Ingredients({ ctx, servings }: { ctx: EditorApi; servings: numbe
     setPicked(h);
     setName(h.name);
     // Óleos e azeites medem-se em líquido por defeito; o resto em gramas.
-    const sug = suggestedUnitGrams(h.name);
+    const sug = suggestedUnitGrams(h.name, "un");
     setUnit(sug > 0 ? "un" : densityOf(h.name, h.subject) < 1 ? "ml" : "g");
     setUnitG(sug > 0 ? String(sug) : "");
   }
 
   async function add() {
-    if (!picked || !(num(qty) > 0) || (unit === "un" && !(num(unitG) > 0))) return;
-    const body = { code: picked.code, qty: num(qty), unit, ...(unit === "un" ? { unitGrams: num(unitG) } : {}), label: name.trim() === picked.name ? "" : name.trim() };
+    if (!picked || !(num(qty) > 0) || (isCountUnit(unit) && !(num(unitG) > 0))) return;
+    const body = { code: picked.code, qty: num(qty), unit, ...(isCountUnit(unit) ? { unitGrams: num(unitG) } : {}), label: name.trim() === picked.name ? "" : name.trim() };
     if (await run(() => api("POST", `/admin/recipes/${recipe.id}/ingredients`, body))) {
       setPicked(null);
       setName("");
@@ -96,13 +82,13 @@ export function Ingredients({ ctx, servings }: { ctx: EditorApi; servings: numbe
               <Input inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} autoFocus />
             </Field>
             <Field label={t("admin.rb.unit")}>
-              <UnitSelect country={recipe.country} value={unit} onChange={setUnit} label={t("admin.rb.unit")} />
+              <UnitSelect country={recipe.country} value={unit} onChange={(u) => { setUnit(u); setUnitG(String(suggestedUnitGrams(picked?.name ?? "", u) || unitG)); }} label={t("admin.rb.unit")} />
             </Field>
-            <Button onClick={add} disabled={!(num(qty) > 0) || !name.trim() || (unit === "un" && !(num(unitG) > 0))}>
+            <Button onClick={add} disabled={!(num(qty) > 0) || !name.trim() || (isCountUnit(unit) && !(num(unitG) > 0))}>
               <Plus /> {t("admin.rb.add")}
             </Button>
           </div>
-          {unit === "un" ? (
+          {isCountUnit(unit) ? (
             <Field label={t("admin.rb.unitGrams")}>
               <Input className="w-32" inputMode="decimal" value={unitG} onChange={(e) => setUnitG(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
               <span className="text-xs text-muted-foreground">{t("admin.rb.unitGramsHint")}</span>
@@ -163,10 +149,10 @@ function IngredientRow({ ctx, servings, ing }: { ctx: EditorApi; servings: numbe
     await ctx.run(() => api("PUT", `/admin/recipes/${ctx.recipe.id}/ingredients/${ing.id}`, patch));
     setBusy(false);
   }
-  // Ao passar para "un" é preciso um peso por unidade: usa o sugerido (ex.: ovo) ou 100 g, e fica visível para corrigir.
+  // Ao passar para "un", dente ou folha é preciso um peso por unidade: usa o sugerido (ex.: ovo) ou 100 g, e fica visível para corrigir.
   const changeUnit = (u: IngredientUnit) => {
-    if (u !== "un") return void save({ unit: u });
-    const w = ing.unitGrams > 0 ? ing.unitGrams : suggestedUnitGrams(ing.foodName) || 100;
+    if (!isCountUnit(u)) return void save({ unit: u });
+    const w = ing.unitGrams > 0 ? ing.unitGrams : suggestedUnitGrams(ing.foodName, u) || 100;
     setUg(String(w));
     void save({ unit: u, unitGrams: w });
   };
@@ -195,7 +181,7 @@ function IngredientRow({ ctx, servings, ing }: { ctx: EditorApi; servings: numbe
       <div className="flex items-center gap-1">
         <Input className="h-8 w-20 text-right" inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} onBlur={commitQty} onKeyDown={blurOnEnter} aria-label={t("admin.rb.qty")} />
         <UnitSelect country={ctx.recipe.country} value={ing.unit} onChange={changeUnit} label={t("admin.rb.unit")} />
-        {ing.unit === "un" ? <Input className="h-8 w-20 text-right" inputMode="decimal" value={ug} onChange={(e) => setUg(e.target.value)} onBlur={() => num(ug) > 0 && num(ug) !== ing.unitGrams ? void save({ unitGrams: num(ug) }) : setUg(String(ing.unitGrams))} onKeyDown={blurOnEnter} aria-label={t("admin.rb.unitGrams")} title={t("admin.rb.unitGrams")} /> : null}
+        {isCountUnit(ing.unit) ? <Input className="h-8 w-20 text-right" inputMode="decimal" value={ug} onChange={(e) => setUg(e.target.value)} onBlur={() => num(ug) > 0 && num(ug) !== ing.unitGrams ? void save({ unitGrams: num(ug) }) : setUg(String(ing.unitGrams))} onKeyDown={blurOnEnter} aria-label={t("admin.rb.unitGrams")} title={t("admin.rb.unitGrams")} /> : null}
         {busy ? <Loader2 className="size-4 animate-spin" /> : null}
       </div>
       <Button variant="ghost" size="icon-sm" aria-label={t("admin.remove")} onClick={() => ctx.run(() => api("DELETE", `/admin/recipes/${ctx.recipe.id}/ingredients/${ing.id}`))}>

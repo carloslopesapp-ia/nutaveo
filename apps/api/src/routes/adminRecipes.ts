@@ -16,11 +16,11 @@
 import { Hono } from "hono";
 import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
-import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
+import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
 import type { AppEnv } from "../context";
-import { auditLog, recipe, recipeCategory, recipeIngredient, recipeStep, recipeTag } from "../db/schema";
+import { auditLog, recipe, recipeCategory, recipeIngredient, recipeSeasoning, recipeStep, recipeTag } from "../db/schema";
 import { allImageKeys, candidateKeyFor, getFoodRow, imageExts, imageKeyFor, loadRecipe, loadTags, publishProblems, searchFoods } from "../services/adminRecipes";
 
 type E = AppEnv & { Variables: { adminEmail: string } };
@@ -210,6 +210,7 @@ const updateInput = z.object({
   country: z.enum(countries).optional(),
   categoryId: z.string().min(1).optional(),
   title: z.string().trim().min(1).max(L.titleMax).optional(),
+  description: z.string().trim().max(L.descriptionMax).optional(),
   servings: z.number().int().min(1).max(L.servingsMax).optional(),
   difficulty: z.number().int().refine((v) => (difficultyLevels as readonly number[]).includes(v)).optional(),
   prepMin: z.number().int().min(0).max(L.minutesMax).optional(),
@@ -293,9 +294,9 @@ adminRecipes.post("/recipes/:id/ingredients", async (c) => {
   const [{ n }] = await c.var.db.select({ n: count() }).from(recipeIngredient).where(eq(recipeIngredient.recipeId, id));
   if (Number(n) >= L.ingredientsMax) return c.json({ error: "too_many" }, 422);
   const [{ max }] = await c.var.db.select({ max: sql<number>`coalesce(max(${recipeIngredient.position}), -1)` }).from(recipeIngredient).where(eq(recipeIngredient.recipeId, id));
-  // Em "un" (ex.: 2 ovos) é preciso saber quanto pesa 1 unidade.
-  const unitGrams = p.data.unit === "un" ? (p.data.unitGrams ?? 0) : 0;
-  if (p.data.unit === "un" && !(unitGrams > 0)) return bad(c);
+  // Em "un", dente ou folha (ex.: 2 ovos) é preciso saber quanto pesa 1 unidade.
+  const unitGrams = isCountUnit(p.data.unit) ? (p.data.unitGrams ?? 0) : 0;
+  if (isCountUnit(p.data.unit) && !(unitGrams > 0)) return bad(c);
   const grams = toGrams(p.data.qty, p.data.unit, densityOf(food.name, food.subject), unitGrams);
   if (grams > L.gramsMax || grams <= 0) return bad(c);
   const ingId = newId("ing");
@@ -316,8 +317,8 @@ adminRecipes.put("/recipes/:id/ingredients/:ingId", async (c) => {
   const food = await getFoodRow(c.var.db, cur.foodSource as FoodTableSource, cur.foodCode);
   const qty = p.data.qty ?? cur.qty;
   const unit = p.data.unit ?? (isIngredientUnit(cur.unit) ? cur.unit : "g");
-  const unitGrams = unit === "un" ? (p.data.unitGrams ?? cur.unitGrams) : 0;
-  if (unit === "un" && !(unitGrams > 0)) return bad(c);
+  const unitGrams = isCountUnit(unit) ? (p.data.unitGrams ?? cur.unitGrams) : 0;
+  if (isCountUnit(unit) && !(unitGrams > 0)) return bad(c);
   const grams = toGrams(qty, unit, densityOf(food?.name ?? "", food?.subject ?? "other"), unitGrams);
   if (grams > L.gramsMax || grams <= 0) return bad(c);
   // Nome igual ao da tabela = sem texto à mão.
@@ -333,6 +334,54 @@ adminRecipes.put("/recipes/:id/ingredients/:ingId", async (c) => {
 adminRecipes.delete("/recipes/:id/ingredients/:ingId", async (c) => {
   const { id, ingId } = c.req.param();
   const res = await c.var.db.delete(recipeIngredient).where(and(eq(recipeIngredient.id, ingId), eq(recipeIngredient.recipeId, id))).returning({ id: recipeIngredient.id });
+  if (res.length === 0) return c.json({ error: "not_found" }, 404);
+  await touch(c, id);
+  return c.json({ ok: true });
+});
+
+// ---------- Temperos ----------
+
+const seasoningInput = z.object({
+  name: z.string().trim().min(1).max(L.seasoningNameMax),
+  qty: z.number().min(0).max(L.gramsMax).default(0),
+  unit: unitSchema.default("qb"),
+});
+const seasoningPatch = seasoningInput.partial();
+
+adminRecipes.post("/recipes/:id/seasonings", async (c) => {
+  const id = c.req.param("id");
+  const p = seasoningInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  // Com medida que não seja q.b. é preciso uma quantidade.
+  if (p.data.unit !== "qb" && !(p.data.qty > 0)) return bad(c);
+  const [r] = await c.var.db.select({ id: recipe.id }).from(recipe).where(eq(recipe.id, id));
+  if (!r) return c.json({ error: "not_found" }, 404);
+  const [{ n }] = await c.var.db.select({ n: count() }).from(recipeSeasoning).where(eq(recipeSeasoning.recipeId, id));
+  if (Number(n) >= L.seasoningsMax) return c.json({ error: "too_many" }, 422);
+  const [{ max }] = await c.var.db.select({ max: sql<number>`coalesce(max(${recipeSeasoning.position}), -1)` }).from(recipeSeasoning).where(eq(recipeSeasoning.recipeId, id));
+  const sid = newId("sea");
+  await c.var.db.insert(recipeSeasoning).values({ id: sid, recipeId: id, position: Number(max) + 1, name: p.data.name, qty: p.data.unit === "qb" ? 0 : p.data.qty, unit: p.data.unit });
+  await touch(c, id);
+  return c.json({ ok: true, id: sid });
+});
+
+adminRecipes.put("/recipes/:id/seasonings/:sid", async (c) => {
+  const { id, sid } = c.req.param();
+  const p = seasoningPatch.safeParse(await c.req.json().catch(() => null));
+  if (!p.success || Object.keys(p.data).length === 0) return bad(c);
+  const [cur] = await c.var.db.select().from(recipeSeasoning).where(and(eq(recipeSeasoning.id, sid), eq(recipeSeasoning.recipeId, id)));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  const unit = p.data.unit ?? cur.unit;
+  const qty = unit === "qb" ? 0 : (p.data.qty ?? cur.qty);
+  if (unit !== "qb" && !(qty > 0)) return bad(c);
+  await c.var.db.update(recipeSeasoning).set({ name: p.data.name ?? cur.name, qty, unit }).where(eq(recipeSeasoning.id, sid));
+  await touch(c, id);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipes/:id/seasonings/:sid", async (c) => {
+  const { id, sid } = c.req.param();
+  const res = await c.var.db.delete(recipeSeasoning).where(and(eq(recipeSeasoning.id, sid), eq(recipeSeasoning.recipeId, id))).returning({ id: recipeSeasoning.id });
   if (res.length === 0) return c.json({ error: "not_found" }, 404);
   await touch(c, id);
   return c.json({ ok: true });

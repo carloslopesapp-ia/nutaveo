@@ -1165,5 +1165,18 @@
   "admin.rb.tagBuiltin": "built-in",
   "admin.rb.tagCount": "{n} recipes",
   "admin.rb.tagDeleteConfirm": "Delete the tag “{name}”? It is removed from every recipe that uses it.",
-  "admin.rb.err.builtin": "Built-in tags cannot be deleted. You can change their name and words."
+  "admin.rb.err.builtin": "Built-in tags cannot be deleted. You can change their name and words.",
+  "admin.rb.description": "Description",
+  "admin.rb.descriptionPh": "One or two sentences introducing the dish (shown under the title).",
+  "admin.rb.highlights": "Dish totals",
+  "admin.rb.hlTotal": "Dish total",
+  "admin.rb.hlPerServing": "per serving",
+  "admin.rb.seasonings": "Seasonings",
+  "admin.rb.seasoningsHint": "Salt, garlic, bay… Write the seasoning and its amount next to it. They are not part of the nutrition sums.",
+  "admin.rb.seasoningName": "Seasoning",
+  "admin.rb.seasoningPh": "E.g. salt, pepper, bay leaves",
+  "admin.rb.noSeasonings": "No seasonings yet.",
+  "admin.rb.unit.clove": "clove(s)",
+  "admin.rb.unit.leaf": "leaf / leaves",
+  "admin.rb.unit.qb": "to taste"
 }

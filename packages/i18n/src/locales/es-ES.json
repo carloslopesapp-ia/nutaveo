@@ -1165,5 +1165,18 @@
   "admin.rb.tagBuiltin": "de origen",
   "admin.rb.tagCount": "{n} recetas",
   "admin.rb.tagDeleteConfirm": "¿Borrar la etiqueta «{name}»? Sale de todas las recetas que la usan.",
-  "admin.rb.err.builtin": "Las etiquetas de origen no se borran. Puedes cambiar el nombre y las palabras."
+  "admin.rb.err.builtin": "Las etiquetas de origen no se borran. Puedes cambiar el nombre y las palabras.",
+  "admin.rb.description": "Descripción",
+  "admin.rb.descriptionPh": "Una o dos frases que presentan el plato (aparece debajo del título).",
+  "admin.rb.highlights": "Totales del plato",
+  "admin.rb.hlTotal": "Total del plato",
+  "admin.rb.hlPerServing": "por ración",
+  "admin.rb.seasonings": "Condimentos",
+  "admin.rb.seasoningsHint": "Sal, ajo, laurel… Escribe el condimento y la medida al lado. No entran en los cálculos nutricionales.",
+  "admin.rb.seasoningName": "Condimento",
+  "admin.rb.seasoningPh": "Ej.: sal, pimienta, hojas de laurel",
+  "admin.rb.noSeasonings": "Aún sin condimentos.",
+  "admin.rb.unit.clove": "diente(s)",
+  "admin.rb.unit.leaf": "hoja(s)",
+  "admin.rb.unit.qb": "al gusto"
 }
