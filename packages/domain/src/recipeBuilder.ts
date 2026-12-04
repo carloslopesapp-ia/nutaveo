@@ -176,8 +176,10 @@ export function foodNutrients(core: Record<string, number | null> | null, ext: R
 // ---------- Etiquetas (tags) ----------
 
 export const recipeTagKeys = ["lactose", "gluten", "egg", "fish", "seafood", "nuts", "peanut", "soy", "sesame", "celery", "mustard", "meat", "animal"] as const;
-export type RecipeTag = (typeof recipeTagKeys)[number];
-export const isRecipeTag = (v: string): v is RecipeTag => (recipeTagKeys as readonly string[]).includes(v);
+/** As 13 etiquetas de origem (a API calcula-as). O painel pode criar mais (tabela recipe_tag), por isso a chave é texto livre. */
+export const builtinTagKeys: readonly string[] = recipeTagKeys;
+export type RecipeTag = string;
+export const isTagKey = (v: string) => /^[a-z0-9_-]{2,40}$/.test(v);
 
 /**
  * Palavras (sem acentos, em PT, ES e EN) que denunciam um alergénio no nome do alimento.
@@ -192,13 +194,28 @@ const tagWords: Partial<Record<RecipeTag, string>> = {
   peanut: "peanut peanuts amendoim amendoins cacahuete cacahuetes cacahuate groundnut",
 };
 
-/** Etiquetas que a receita merece, a partir dos alimentos (nome + prateleira do dicionário). */
-export function tagsFromFoods(foods: { name: string; subject: string }[]): RecipeTag[] {
+/** Palavras escritas pelo Carlos (separadas por espaços, vírgulas ou linhas) → lista sem acentos e em minúsculas. */
+export function tagWordList(text: string): string[] {
+  return plainFoodText(text).split(/[\s,;]+/).filter((w) => w.length >= 2);
+}
+
+/**
+ * Etiquetas que a receita merece, a partir dos alimentos (nome + prateleira do dicionário).
+ * `extra` = palavras-chave juntadas no painel (para etiquetas novas ou para reforçar as de origem).
+ * `order` = ordem das etiquetas no painel (se faltar, as de origem e depois as novas).
+ */
+export function tagsFromFoods(foods: { name: string; subject: string }[], extra: { key: string; words: string }[] = [], order?: string[]): RecipeTag[] {
   const found = new Set<RecipeTag>();
+  const extraWords = extra.map((e) => ({ key: e.key, list: tagWordList(e.words) }));
   for (const f of foods) {
     const subject = (f.subject in groupOfSubject ? f.subject : classifyFood(f.name).subject) as FoodSubject;
     const group = groupOfSubject[subject];
     const words = new Set(plainFoodText(f.name).split(" "));
+    // "lulas" conta como "lula": também se comparam as palavras sem o s/es do fim.
+    for (const w of [...words]) {
+      if (w.length > 3 && w.endsWith("s")) words.add(w.slice(0, -1));
+      if (w.length > 4 && w.endsWith("es")) words.add(w.slice(0, -2));
+    }
     if (group === "dairy") found.add("lactose");
     if (group === "eggs") found.add("egg");
     if (group === "fish") found.add("fish");
@@ -209,16 +226,33 @@ export function tagsFromFoods(foods: { name: string; subject: string }[]): Recip
     for (const [tag, list] of Object.entries(tagWords) as [RecipeTag, string][]) {
       if (list.split(" ").some((w) => words.has(w))) found.add(tag);
     }
+    for (const e of extraWords) if (e.list.some((w) => words.has(w))) found.add(e.key);
   }
-  return recipeTagKeys.filter((k) => found.has(k));
+  return sortTags([...found], order);
+}
+
+function sortTags(keys: string[], order?: string[]): string[] {
+  const rank = new Map((order ?? [...recipeTagKeys]).map((k, i) => [k, i]));
+  return [...new Set(keys)].sort((a, b) => (rank.get(a) ?? 9999) - (rank.get(b) ?? 9999) || a.localeCompare(b));
 }
 
 /** Etiquetas finais = calculadas + juntadas à mão − tiradas à mão. */
-export function finalTags(auto: RecipeTag[], add: RecipeTag[], remove: RecipeTag[]): RecipeTag[] {
+export function finalTags(auto: RecipeTag[], add: RecipeTag[], remove: RecipeTag[], order?: string[]): RecipeTag[] {
   const set = new Set<RecipeTag>([...auto, ...add]);
   for (const r of remove) set.delete(r);
-  return recipeTagKeys.filter((k) => set.has(k));
+  return sortTags([...set], order);
 }
+
+/** Etiqueta no painel (as de origem não se apagam; os nomes existem nos 5 idiomas). */
+export type AdminTag = {
+  key: string;
+  names: Record<MarketLocale, string>;
+  /** Palavras que, aparecendo no nome de um ingrediente, juntam a etiqueta sozinha. */
+  words: string;
+  builtin: boolean;
+  position: number;
+  recipeCount: number;
+};
 
 // ---------- Custo ----------
 
@@ -287,7 +321,7 @@ export type AdminRecipe = AdminRecipeListItem & {
   ingredients: AdminRecipeIngredient[];
   steps: AdminRecipeStep[];
   nutrition: NutritionResult;
-  tags: { auto: RecipeTag[]; add: RecipeTag[]; remove: RecipeTag[]; final: RecipeTag[] };
+  tags: { auto: RecipeTag[]; add: RecipeTag[]; remove: RecipeTag[]; final: RecipeTag[]; catalog: { key: string; names: Record<MarketLocale, string> }[] };
   cost: (CostEstimate & { checkedAt: string }) | null;
   /** O que a IA de imagem recebe: ajuda a perceber o que foi pedido. */
   imageBrief: string;

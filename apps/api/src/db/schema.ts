@@ -497,6 +497,20 @@ export const recipeCategory = pgTable("recipe_category", {
 });
 
 /**
+ * Etiquetas das receitas (lactose, glúten, vegano...). As 13 de origem não se apagam (a API calcula-as);
+ * o Carlos pode criar mais e juntar palavras-chave que as aplicam sozinhas.
+ */
+export const recipeTag = pgTable("recipe_tag", {
+  key: text("key").primaryKey(),
+  names: text("names").notNull(),
+  words: text("words").notNull().default(""),
+  builtin: boolean("builtin").notNull().default(false),
+  position: integer("position").notNull().default(0),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+/**
  * Uma receita pertence a UM país e é escrita no idioma desse país. Os ingredientes só podem vir da
  * tabela oficial desse país (regra aplicada na API e também pela chave estrangeira de recipe_ingredient).
  */

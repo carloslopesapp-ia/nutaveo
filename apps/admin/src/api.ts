@@ -6,6 +6,7 @@ export class ApiError extends Error {
   constructor(
     public status: number,
     public code: string,
+    public detail?: string,
   ) {
     super(code);
   }
@@ -18,8 +19,8 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const data = (await res.json().catch(() => null)) as { code?: string; error?: string } | null;
-  if (!res.ok) throw new ApiError(res.status, data?.code ?? data?.error ?? "unknown");
+  const data = (await res.json().catch(() => null)) as { code?: string; error?: string; detail?: string } | null;
+  if (!res.ok) throw new ApiError(res.status, data?.code ?? data?.error ?? "unknown", data?.detail);
   return data as T;
 }
 

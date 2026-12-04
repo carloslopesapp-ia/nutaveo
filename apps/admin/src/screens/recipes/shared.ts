@@ -27,7 +27,8 @@ export function useErrorText() {
     const key = `admin.rb.err.${code}` as MessageKey;
     try {
       const text = t(key);
-      return text && text !== key ? text : t("error.generic");
+      const base = text && text !== key ? text : t("error.generic");
+      return e instanceof ApiError && e.detail ? `${base} (${e.detail})` : base;
     } catch {
       return t("error.generic");
     }

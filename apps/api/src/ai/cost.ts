@@ -16,7 +16,7 @@ Rules:
 - Work out the cost of the quantity actually used of each ingredient (price per kg or per litre x grams used), not the whole pack.
 - Add the ingredients up to a total for the whole recipe, then give a range: min = cheapest chain or own-brand price, max = a mid-range brand.
 - Amounts are in the MINOR unit of the local currency (cents, pence, centavos), integers.
-- sources: one entry per main ingredient you actually priced, with the real store name and the real URL of the page you used. Never invent a URL. If you could not find a price for an ingredient, say so in note and leave it out of sources.
+- sources: one entry per main ingredient you actually priced, with the real store name and the real URL of the product page you used. The URL must open THAT exact product (for example the ham page for ham, never a page for another product or a general category like meat); if you did not see the exact product page, leave that ingredient out of sources and say so in note. Smoked and cured products (presunto, chourico, bacon) are their own products, not fresh meat. Never invent a URL. If you could not find a price for an ingredient, say so in note and leave it out of sources.
 - Reply with ONE JSON object only, no markdown: {"minMinor":int,"maxMinor":int,"sources":[{"item":str,"price":str,"store":str,"url":str}],"note":str}
 - note: one short sentence in English with the date range of the prices and any ingredient you could not price.`;
 

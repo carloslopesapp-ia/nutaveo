@@ -13,6 +13,7 @@ import { Media } from "@/screens/Media";
 import { NoAccess, SignIn } from "@/screens/SignIn";
 import { Soon } from "@/screens/Soon";
 import { Categories } from "@/screens/recipes/Categories";
+import { TagsManager } from "@/screens/recipes/TagsManager";
 import { RecipeEditor } from "@/screens/recipes/RecipeEditor";
 import { RecipeList } from "@/screens/recipes/RecipeList";
 import { Loader2 } from "lucide-react";
@@ -93,6 +94,8 @@ export function App() {
             <RecipeList />
           ) : page?.screen === "categories" ? (
             <Categories />
+          ) : page?.screen === "tags" ? (
+            <TagsManager />
           ) : page?.media ? (
             <Media kind={page.media} />
           ) : soon ? (
