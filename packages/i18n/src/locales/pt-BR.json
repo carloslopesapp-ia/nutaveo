@@ -1199,9 +1199,17 @@
   "admin.rb.err.price_not_found": "Não encontrei preços nesse supermercado.",
   "admin.rb.pdf": "Gerar PDF (A4)",
   "admin.rb.pdfHint": "Abre a impressão: escolha «Salvar como PDF».",
-  "admin.rb.pdfServings": "{n} porções",
-  "admin.rb.pdfPrep": "Preparo {n} min",
-  "admin.rb.pdfCook": "Cozimento {n} min",
-  "admin.rb.pdfCost": "Custo aprox. {min} – {max}",
-  "admin.rb.pdfDisclaimer": "Informação educativa. Não substitui o médico nem o nutricionista."
+  "admin.rb.pdfDisclaimer": "Informação educativa. Não substitui o médico nem o nutricionista.",
+  "admin.rb.pdfLblServings": "Porções",
+  "admin.rb.pdfLblPrep": "Preparo",
+  "admin.rb.pdfLblCook": "Cozimento",
+  "admin.rb.pdfLblDifficulty": "Dificuldade",
+  "admin.rb.pdfLblPrice": "Preço",
+  "admin.rb.pdfMin": "{n} min",
+  "admin.rb.pdfPriceLow": "econômico",
+  "admin.rb.pdfPriceMid": "moderado",
+  "admin.rb.pdfPriceHigh": "caro",
+  "admin.rb.pdfPriceTop": "muito caro",
+  "admin.rb.pdfVitamins": "Vitaminas",
+  "admin.rb.pdfMinerals": "Minerais"
 }
