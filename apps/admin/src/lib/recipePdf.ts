@@ -53,8 +53,8 @@ export function recipeSheetHtml(recipe: AdminRecipe, t: T, locale: string, photo
   const bars = Array.from({ length: 5 }, (_, i) => `<u class="${i < recipe.difficulty ? "on" : ""}" style="height:${6 + i * 3}px"></u>`).join("");
   const chips = [
     chip(icons.servings, t("admin.rb.pdfLblServings"), String(recipe.servings)),
-    recipe.prepMin ? chip(icons.prep, t("admin.rb.pdfLblPrep"), esc(t("admin.rb.pdfMin", { n: recipe.prepMin }))) : "",
-    recipe.cookMin ? chip(icons.cook, t("admin.rb.pdfLblCook"), esc(t("admin.rb.pdfMin", { n: recipe.cookMin }))) : "",
+    chip(icons.prep, t("admin.rb.pdfLblPrep"), recipe.prepMin ? esc(t("admin.rb.pdfMin", { n: recipe.prepMin })) : "–"),
+    chip(icons.cook, t("admin.rb.pdfLblCook"), recipe.cookMin ? esc(t("admin.rb.pdfMin", { n: recipe.cookMin })) : "–"),
     chip(icons.level, t("admin.rb.pdfLblDifficulty"), `<span class="bars" title="${esc(t("admin.rb.difficulty", { n: recipe.difficulty }))}">${bars}</span>`),
   ];
   if (recipe.cost) {
