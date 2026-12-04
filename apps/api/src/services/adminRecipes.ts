@@ -10,7 +10,6 @@ import {
   imageBrief,
   isCountry,
   isIngredientUnit,
-  isRecipeTag,
   plainFoodText,
   recipeFoodTable,
   tagsFromFoods,
@@ -18,6 +17,7 @@ import {
   type AdminRecipe,
   type AdminRecipeIngredient,
   type Country,
+  type MarketLocale,
   type DifficultyLevel,
   type FoodTableSource,
   type IngredientUnit,
@@ -28,7 +28,7 @@ import type { Db } from "../db/client";
 import { schema } from "../db/client";
 import type { PhotoStore } from "../storage/photos";
 
-const { recipe, recipeIngredient, recipeStep, foodComposition } = schema;
+const { recipe, recipeIngredient, recipeStep, recipeTag, foodComposition } = schema;
 
 export const imageExts: Record<string, string> = { "image/png": "png", "image/webp": "webp", "image/jpeg": "jpg" };
 export const imageKeyFor = (id: string, ext: string) => `recipe-db/${id}.${ext}`;
@@ -42,7 +42,13 @@ const parseJson = <T>(s: string | null | undefined, fallback: T): T => {
     return fallback;
   }
 };
-const tagList = (s: string): RecipeTag[] => parseJson<string[]>(s, []).filter(isRecipeTag);
+const tagList = (s: string, known: Set<string>): RecipeTag[] => parseJson<string[]>(s, []).filter((k) => known.has(k));
+
+/** Etiquetas do painel por ordem (as de origem primeiro, depois as criadas). */
+export async function loadTags(db: Db) {
+  const rows = await db.select().from(recipeTag).orderBy(asc(recipeTag.position), asc(recipeTag.key));
+  return rows.map((t) => ({ key: t.key, names: parseJson<Record<MarketLocale, string>>(t.names, {} as Record<MarketLocale, string>), words: t.words, builtin: t.builtin, position: t.position }));
+}
 
 /** "lulas" também encontra "lula" e "potatoes" também "potatoe": tira o s ou o es do fim (plural simples). */
 export function wordForms(w: string): string[] {
@@ -118,9 +124,16 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
   });
 
   const nutrition = computeNutrition(lines.map((l) => ({ grams: l.grams, per100g: nutrientsOf(l.foodCode) })), r.servings);
-  const auto = tagsFromFoods(lines.map((l) => ({ name: byCode.get(l.foodCode)?.name ?? "", subject: byCode.get(l.foodCode)?.subject ?? "other" })));
-  const add = tagList(r.tagsAdd);
-  const remove = tagList(r.tagsRemove);
+  const catalog = await loadTags(db);
+  const known = new Set(catalog.map((t) => t.key));
+  const order = catalog.map((t) => t.key);
+  const auto = tagsFromFoods(
+    lines.map((l) => ({ name: byCode.get(l.foodCode)?.name ?? "", subject: byCode.get(l.foodCode)?.subject ?? "other" })),
+    catalog.filter((t) => t.words.trim()).map((t) => ({ key: t.key, words: t.words })),
+    order,
+  ).filter((k) => known.has(k));
+  const add = tagList(r.tagsAdd, known);
+  const remove = tagList(r.tagsRemove, known);
 
   const hasImage = r.imageKey ? await photos.exists(r.imageKey) : false;
   const hasCandidate = await photos.exists(candidateKeyFor(id));
@@ -143,7 +156,7 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
     ingredients,
     steps: steps.map((s) => ({ id: s.id, position: s.position, text: s.text })),
     nutrition,
-    tags: { auto, add, remove, final: finalTags(auto, add, remove) },
+    tags: { auto, add, remove, final: finalTags(auto, add, remove, order), catalog: catalog.map((t) => ({ key: t.key, names: t.names })) },
     cost:
       r.costMinMinor != null && r.costMaxMinor != null && r.costCurrency && r.costCheckedAt
         ? { minMinor: r.costMinMinor, maxMinor: r.costMaxMinor, currency: r.costCurrency, sources: parseJson(r.costSources, []), note: r.costNote ?? "", checkedAt: r.costCheckedAt.toISOString() }

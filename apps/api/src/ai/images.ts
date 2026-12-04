@@ -10,6 +10,13 @@ export type ImageGenerator = {
   generate(prompt: string): Promise<GeneratedImage>;
 };
 
+/** Texto curto do erro do fornecedor (para o admin perceber a causa). Nunca leva chaves. */
+export async function providerError(prefix: string, res: Response): Promise<Error> {
+  const data = (await res.json().catch(() => null)) as { error?: { message?: string; code?: string } } | null;
+  const msg = (data?.error?.message ?? data?.error?.code ?? "").replace(/sk-[\w*-]+/g, "[chave]").slice(0, 300);
+  return new Error(`${prefix} ${res.status}${msg ? `: ${msg}` : ""}`);
+}
+
 export function openaiImages(opts: { apiKey: string; model: string }): ImageGenerator {
   return {
     model: opts.model,
@@ -20,7 +27,7 @@ export function openaiImages(opts: { apiKey: string; model: string }): ImageGene
         body: JSON.stringify({ model: opts.model, prompt, n: 1, size: "1024x1024", quality: "medium", background: "transparent", output_format: "png" }),
         signal: AbortSignal.timeout(110_000),
       });
-      if (!res.ok) throw new Error(`images: ${res.status}`);
+      if (!res.ok) throw await providerError("OpenAI imagens", res);
       const data = (await res.json()) as { data?: { b64_json?: string }[] };
       const b64 = data.data?.[0]?.b64_json;
       if (!b64) throw new Error("images: sem imagem");

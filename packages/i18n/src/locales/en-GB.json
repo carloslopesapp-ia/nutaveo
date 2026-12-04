@@ -1151,5 +1151,19 @@
   "admin.rb.unit": "Unit",
   "admin.rb.unit.un": "each (unit)",
   "admin.rb.unitGrams": "Weight of 1 unit (g)",
-  "admin.rb.unitGramsHint": "How much does 1 unit weigh? E.g. one egg ≈ 50 g. Used to work out the nutrition."
+  "admin.rb.unitGramsHint": "How much does 1 unit weigh? E.g. one egg ≈ 50 g. Used to work out the nutrition.",
+  "admin.rb.costFixLink": "Fix link",
+  "admin.rb.costFixLinkHint": "Paste the link (https) of the right product page.",
+  "admin.rb.costRemoveSource": "Remove this source",
+  "admin.rb.menuTags": "Tags",
+  "admin.rb.tagIntro": "Contains lactose, gluten, vegan… Built-in tags cannot be deleted, but you can change their name and words. Your new tags apply themselves from their keywords.",
+  "admin.rb.tagNew": "New tag",
+  "admin.rb.tagEdit": "Edit tag",
+  "admin.rb.tagKey": "Code (lowercase letters, cannot change later)",
+  "admin.rb.tagWords": "Keywords (optional)",
+  "admin.rb.tagWordsHint": "If an ingredient name contains one of these words, the tag is added automatically. Separate with spaces or commas; you can use all 5 languages (porco, pork, cerdo).",
+  "admin.rb.tagBuiltin": "built-in",
+  "admin.rb.tagCount": "{n} recipes",
+  "admin.rb.tagDeleteConfirm": "Delete the tag “{name}”? It is removed from every recipe that uses it.",
+  "admin.rb.err.builtin": "Built-in tags cannot be deleted. You can change their name and words."
 }

@@ -1,6 +1,7 @@
 /** Painel admin: receitas por país. Regra de ouro: ingredientes só da tabela do país da receita. */
 import { describe, expect, it } from "vitest";
 import type { AdminCategory, AdminFoodHit, AdminRecipe } from "@nutaveo/domain";
+import { fakeCost } from "../src/ai/cost";
 import { fakeImages } from "../src/ai/images";
 import { linkFrom, setup } from "./helpers";
 
@@ -243,6 +244,64 @@ describe("receitas no painel: foto e custo", () => {
     expect(shown.headers.get("Cross-Origin-Resource-Policy")).toBe("cross-origin");
     expect((await a.json("DELETE", `/admin/recipes/${id}/image`)).status).toBe(200);
     expect(a.ctx.photos.files.has(`recipe-db/${id}.png`)).toBe(false);
+  });
+
+  it("IA falha: o painel recebe a causa técnica (sem chaves)", async () => {
+    const failing = { model: "fake", generate: async () => { throw new Error("OpenAI imagens 403: organization must be verified (sk-proj-abc123)"); } };
+    const a = await admin({ imageGen: failing });
+    const id = await newRecipe(a, "PT");
+    const food = (await find(a, "PT", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, qty: 100 });
+    const res = await a.json<{ error: string; detail: string }>("POST", `/admin/recipes/${id}/image/generate`, {});
+    expect(res.status).toBe(502);
+    expect(res.body.error).toBe("ai_failed");
+    expect(res.body.detail).toContain("403");
+    expect(res.body.detail).not.toContain("sk-proj");
+  });
+
+  it("etiquetas: as de origem não se apagam; as novas aplicam-se por palavras-chave e saem das receitas ao apagar", async () => {
+    const a = await admin();
+    const list = (await a.json<{ tags: { key: string; builtin: boolean; names: Record<string, string> }[] }>("GET", "/admin/recipe-tags")).body.tags;
+    expect(list.filter((t) => t.builtin).map((t) => t.key)).toEqual(["lactose", "gluten", "egg", "fish", "seafood", "nuts", "peanut", "soy", "sesame", "celery", "mustard", "meat", "animal"]);
+    expect((await a.json("DELETE", "/admin/recipe-tags/lactose")).status).toBe(409);
+    const names = { "pt-PT": "Contém porco", "pt-BR": "Contém porco", "es-ES": "Contiene cerdo", "en-GB": "Contains pork", "en-US": "Contains pork" };
+    expect((await a.json("POST", "/admin/recipe-tags", { key: "Porco!", names })).status).toBe(400);
+    expect((await a.json("POST", "/admin/recipe-tags", { key: "lactose", names })).status).toBe(409);
+    expect((await a.json("POST", "/admin/recipe-tags", { key: "pork", names, words: "porco, pork cerdo" })).status).toBe(200);
+    const id = await newRecipe(a, "PT");
+    const pork = (await find(a, "PT", "porco"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: pork.code, qty: 200 });
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.tags.auto).toContain("pork");
+    expect(r.tags.catalog.some((t) => t.key === "pork")).toBe(true);
+    // Juntada à mão e depois apagada a etiqueta: desaparece da receita.
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { tagsAdd: ["pork", "gluten"] })).status).toBe(200);
+    expect((await a.json("PUT", "/admin/recipe-tags/pork", { names: { ...names, "pt-PT": "Tem porco" }, words: "porco" })).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.tags.catalog.find((t) => t.key === "pork")!.names["pt-PT"]).toBe("Tem porco");
+    expect((await a.json("DELETE", "/admin/recipe-tags/pork")).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.tags.final).not.toContain("pork");
+    expect(r.tags.add).toEqual(["gluten"]);
+    expect((await a.json("PUT", "/admin/recipe-tags/pork", { names, words: "" })).status).toBe(404);
+  });
+
+  it("custo: corrigir a ligação de uma fonte ou tirá-la (os totais não mudam)", async () => {
+    const a = await admin({ costEstimator: fakeCost() });
+    const id = await newRecipe(a, "PT");
+    const food = (await find(a, "PT", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, qty: 300 });
+    expect((await a.json("POST", `/admin/recipes/${id}/cost`)).status).toBe(200);
+    expect((await a.json("PUT", `/admin/recipes/${id}/cost/sources/0`, { url: "http://inseguro.pt/x" })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/recipes/${id}/cost/sources/5`, { url: "https://www.pingodoce.pt/presunto" })).status).toBe(404);
+    expect((await a.json("PUT", `/admin/recipes/${id}/cost/sources/0`, { url: "https://www.pingodoce.pt/presunto" })).status).toBe(200);
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.cost!.sources[0]!.url).toBe("https://www.pingodoce.pt/presunto");
+    expect(r.cost!.minMinor).toBe(300);
+    expect((await a.json("DELETE", `/admin/recipes/${id}/cost/sources/0`)).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.cost!.sources).toHaveLength(0);
+    expect(r.cost!.maxMinor).toBe(450);
   });
 
   it("IA: o pedido leva UMA porção (300 g de arroz para 2 = 150 g); só entra depois de aceite", async () => {

@@ -1151,5 +1151,19 @@
   "admin.rb.unit": "Unidade",
   "admin.rb.unit.un": "un (unidade)",
   "admin.rb.unitGrams": "Peso de 1 un (g)",
-  "admin.rb.unitGramsHint": "Quanto pesa 1 unidade? Ex.: um ovo ≈ 50 g. Serve para calcular os nutrientes."
+  "admin.rb.unitGramsHint": "Quanto pesa 1 unidade? Ex.: um ovo ≈ 50 g. Serve para calcular os nutrientes.",
+  "admin.rb.costFixLink": "Corrigir ligação",
+  "admin.rb.costFixLinkHint": "Cola a ligação (https) da página do produto certo.",
+  "admin.rb.costRemoveSource": "Tirar esta fonte",
+  "admin.rb.menuTags": "Etiquetas",
+  "admin.rb.tagIntro": "Contém lactose, glúten, vegano… As de origem não se apagam, mas podes mudar o nome e as palavras. As tuas novas aplicam-se sozinhas pelas palavras-chave.",
+  "admin.rb.tagNew": "Nova etiqueta",
+  "admin.rb.tagEdit": "Editar etiqueta",
+  "admin.rb.tagKey": "Código (letras minúsculas, sem mudar depois)",
+  "admin.rb.tagWords": "Palavras-chave (opcional)",
+  "admin.rb.tagWordsHint": "Se o nome de um ingrediente tiver uma destas palavras, a etiqueta junta-se sozinha. Separa por espaços ou vírgulas; podes pôr os 5 idiomas (porco, pork, cerdo).",
+  "admin.rb.tagBuiltin": "de origem",
+  "admin.rb.tagCount": "{n} receitas",
+  "admin.rb.tagDeleteConfirm": "Apagar a etiqueta «{name}»? Sai de todas as receitas que a usam.",
+  "admin.rb.err.builtin": "As etiquetas de origem não se apagam. Podes mudar o nome e as palavras."
 }

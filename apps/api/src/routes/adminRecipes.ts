@@ -16,12 +16,12 @@
 import { Hono } from "hono";
 import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
-import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isIngredientUnit, isRecipeTag, recipeFoodTable, recipeStatuses, recipeTagKeys, toGrams, type AdminCategory, type AdminRecipeListItem, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
+import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
 import type { AppEnv } from "../context";
-import { auditLog, recipe, recipeCategory, recipeIngredient, recipeStep } from "../db/schema";
-import { allImageKeys, candidateKeyFor, getFoodRow, imageExts, imageKeyFor, loadRecipe, publishProblems, searchFoods } from "../services/adminRecipes";
+import { auditLog, recipe, recipeCategory, recipeIngredient, recipeStep, recipeTag } from "../db/schema";
+import { allImageKeys, candidateKeyFor, getFoodRow, imageExts, imageKeyFor, loadRecipe, loadTags, publishProblems, searchFoods } from "../services/adminRecipes";
 
 type E = AppEnv & { Variables: { adminEmail: string } };
 export const adminRecipes = new Hono<E>();
@@ -82,6 +82,63 @@ adminRecipes.delete("/recipe-categories/:id", async (c) => {
   if (Number(n) > 0) return c.json({ error: "in_use", recipes: Number(n) }, 409);
   await c.var.db.delete(recipeCategory).where(eq(recipeCategory.id, id));
   await audit(c, `admin.category.delete:${cur.slug}`);
+  return c.json({ ok: true });
+});
+
+// ---------- Etiquetas ----------
+
+const wordsSchema = z.string().max(600);
+const tagInput = z.object({ names: namesSchema, words: wordsSchema.default(""), position: z.number().int().min(0).max(999).optional() });
+
+async function tagList(c: { var: AppEnv["Variables"] }): Promise<AdminTag[]> {
+  const [tags, recipes] = await Promise.all([loadTags(c.var.db), c.var.db.select({ add: recipe.tagsAdd }).from(recipe)]);
+  const used = new Map<string, number>();
+  for (const r of recipes) for (const k of JSON.parse(r.add || "[]") as string[]) used.set(k, (used.get(k) ?? 0) + 1);
+  return tags.map((t) => ({ ...t, recipeCount: used.get(t.key) ?? 0 }));
+}
+
+adminRecipes.get("/recipe-tags", async (c) => c.json({ tags: await tagList(c) }));
+
+adminRecipes.post("/recipe-tags", async (c) => {
+  const body = (await c.req.json().catch(() => null)) as { key?: unknown } | null;
+  const p = tagInput.safeParse(body);
+  const key = typeof body?.key === "string" ? body.key : "";
+  if (!p.success || !isTagKey(key)) return bad(c);
+  const [dup] = await c.var.db.select({ key: recipeTag.key }).from(recipeTag).where(eq(recipeTag.key, key));
+  if (dup) return c.json({ error: "slug_taken" }, 409);
+  await c.var.db.insert(recipeTag).values({ key, names: JSON.stringify(p.data.names), words: p.data.words.trim(), builtin: false, position: p.data.position ?? 999 });
+  await audit(c, `admin.tag.create:${key}`);
+  return c.json({ ok: true, key });
+});
+
+adminRecipes.put("/recipe-tags/:key", async (c) => {
+  const key = c.req.param("key");
+  const p = tagInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [cur] = await c.var.db.select().from(recipeTag).where(eq(recipeTag.key, key));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  await c.var.db.update(recipeTag).set({ names: JSON.stringify(p.data.names), words: p.data.words.trim(), position: p.data.position ?? cur.position, updatedAt: new Date() }).where(eq(recipeTag.key, key));
+  await audit(c, `admin.tag.update:${key}`);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipe-tags/:key", async (c) => {
+  const key = c.req.param("key");
+  const [cur] = await c.var.db.select().from(recipeTag).where(eq(recipeTag.key, key));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  // As de origem são calculadas pela API: não se apagam (podes mudar o nome e as palavras).
+  if (cur.builtin) return c.json({ error: "builtin" }, 409);
+  // Tira a etiqueta das receitas que a usavam.
+  const rows = await c.var.db.select({ id: recipe.id, add: recipe.tagsAdd, remove: recipe.tagsRemove }).from(recipe);
+  for (const r of rows) {
+    const add = (JSON.parse(r.add || "[]") as string[]).filter((k) => k !== key);
+    const remove = (JSON.parse(r.remove || "[]") as string[]).filter((k) => k !== key);
+    if (add.length !== JSON.parse(r.add || "[]").length || remove.length !== JSON.parse(r.remove || "[]").length) {
+      await c.var.db.update(recipe).set({ tagsAdd: JSON.stringify(add), tagsRemove: JSON.stringify(remove) }).where(eq(recipe.id, r.id));
+    }
+  }
+  await c.var.db.delete(recipeTag).where(eq(recipeTag.key, key));
+  await audit(c, `admin.tag.delete:${key}`);
   return c.json({ ok: true });
 });
 
@@ -148,7 +205,7 @@ adminRecipes.get("/recipes/:id", async (c) => {
   return r ? c.json(r) : c.json({ error: "not_found" }, 404);
 });
 
-const tagArray = z.array(z.string()).transform((a) => [...new Set(a.filter(isRecipeTag))]);
+const tagArray = z.array(z.string().max(40)).max(60).transform((a) => [...new Set(a.filter(isTagKey))]);
 const updateInput = z.object({
   country: z.enum(countries).optional(),
   categoryId: z.string().min(1).optional(),
@@ -390,6 +447,9 @@ adminRecipes.get("/recipes/:id/image", async (c) => {
   return new Response(file.body as BodyInit, { headers: { "Content-Type": file.type, "Cache-Control": "no-store", "Cross-Origin-Resource-Policy": "cross-origin" } });
 });
 
+/** Causa técnica da falha da IA para o admin (sem chaves): ex. "OpenAI imagens 403: organização por verificar". */
+const aiDetail = (err: unknown) => (err instanceof Error ? err.message : String(err)).replace(/sk-[\w*-]+/g, "[chave]").slice(0, 300);
+
 adminRecipes.post("/recipes/:id/image/generate", async (c) => {
   const id = c.req.param("id");
   if (!c.var.imageGen) return c.json({ error: "ai_unavailable" }, 503);
@@ -404,7 +464,7 @@ adminRecipes.post("/recipes/:id/image/generate", async (c) => {
     await c.var.photos.put(candidateKeyFor(id), img.bytes, img.type);
   } catch (err) {
     console.error("recipe image", err);
-    return c.json({ error: "ai_failed" }, 502);
+    return c.json({ error: "ai_failed", detail: aiDetail(err) }, 502);
   }
   await audit(c, `admin.recipe.image.generate:${id}`);
   return c.json({ ok: true, model: c.var.imageGen.model });
@@ -442,7 +502,7 @@ adminRecipes.post("/recipes/:id/cost", async (c) => {
       .where(eq(recipe.id, id));
   } catch (err) {
     console.error("recipe cost", err);
-    return c.json({ error: "ai_failed" }, 502);
+    return c.json({ error: "ai_failed", detail: aiDetail(err) }, 502);
   }
   await audit(c, `admin.recipe.cost:${id}`);
   return c.json({ ok: true });
@@ -454,4 +514,34 @@ adminRecipes.delete("/recipes/:id/cost", async (c) => {
   return c.json({ ok: true });
 });
 
-void recipeTagKeys;
+/** Corrigir ou tirar UMA fonte de preço (ex.: a ligação do supermercado aponta para outro produto). Os totais não mudam. */
+const sourcePatch = z.object({ url: z.string().url().max(500).refine((u) => u.startsWith("https://")).optional(), store: z.string().trim().min(1).max(80).optional() });
+async function costSourcesOf(c: { var: AppEnv["Variables"] }, id: string) {
+  const [r] = await c.var.db.select({ s: recipe.costSources }).from(recipe).where(eq(recipe.id, id));
+  return r?.s ? (JSON.parse(r.s) as CostSource[]) : null;
+}
+
+adminRecipes.put("/recipes/:id/cost/sources/:index", async (c) => {
+  const id = c.req.param("id");
+  const i = Number(c.req.param("index"));
+  const p = sourcePatch.safeParse(await c.req.json().catch(() => null));
+  if (!p.success || Object.keys(p.data).length === 0) return bad(c);
+  const list = await costSourcesOf(c, id);
+  if (!list || !Number.isInteger(i) || !list[i]) return c.json({ error: "not_found" }, 404);
+  list[i] = { ...list[i]!, ...p.data };
+  await c.var.db.update(recipe).set({ costSources: JSON.stringify(list), updatedAt: new Date() }).where(eq(recipe.id, id));
+  await audit(c, `admin.recipe.cost.source.edit:${id}:${i}`);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipes/:id/cost/sources/:index", async (c) => {
+  const id = c.req.param("id");
+  const i = Number(c.req.param("index"));
+  const list = await costSourcesOf(c, id);
+  if (!list || !Number.isInteger(i) || !list[i]) return c.json({ error: "not_found" }, 404);
+  list.splice(i, 1);
+  await c.var.db.update(recipe).set({ costSources: JSON.stringify(list), updatedAt: new Date() }).where(eq(recipe.id, id));
+  await audit(c, `admin.recipe.cost.source.remove:${id}:${i}`);
+  return c.json({ ok: true });
+});
+

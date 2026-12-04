@@ -1,8 +1,9 @@
 /** Custo aproximado: a IA pesquisa preços de supermercado no país da receita e mostra as fontes e a data. */
 import { useState } from "react";
-import { ExternalLink, Loader2, Search, Trash2 } from "lucide-react";
+import { ExternalLink, Loader2, Pencil, Search, Trash2, X } from "lucide-react";
 import { api } from "@/api";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Card } from "@/components/form";
 import { useLocale, useT } from "@/i18n";
 import { countryKey, money, useErrorText } from "./shared";
@@ -15,6 +16,8 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
   const { recipe, run } = ctx;
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [editing, setEditing] = useState<number | null>(null);
+  const [link, setLink] = useState("");
   const cost = recipe.cost;
 
   async function estimate() {
@@ -54,13 +57,43 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
           <p className="text-xs text-muted-foreground">{t("admin.rb.costChecked", { date: new Date(cost.checkedAt).toLocaleDateString(locale), currency: cost.currency })}</p>
           <ul className="divide-y divide-border rounded-2xl ring-1 ring-border">
             {cost.sources.map((s, i) => (
-              <li key={i} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
-                <span>
-                  {s.item} <span className="text-muted-foreground">· {s.price}</span>
-                </span>
-                <a href={s.url} target="_blank" rel="noreferrer noopener" className="flex shrink-0 items-center gap-1 text-xs text-primary hover:underline">
-                  {s.store} <ExternalLink className="size-3" />
-                </a>
+              <li key={`${i}:${s.url}`} className="flex flex-col gap-2 px-3 py-2 text-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <span>
+                    {s.item} <span className="text-muted-foreground">· {s.price}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    <a href={s.url} target="_blank" rel="noreferrer noopener" className="flex items-center gap-1 text-xs text-primary hover:underline">
+                      {s.store} <ExternalLink className="size-3" />
+                    </a>
+                    <Button variant="ghost" size="icon-sm" aria-label={t("admin.rb.costFixLink")} title={t("admin.rb.costFixLink")} onClick={() => (setEditing(i), setLink(s.url))}>
+                      <Pencil />
+                    </Button>
+                    <Button variant="ghost" size="icon-sm" aria-label={t("admin.rb.costRemoveSource")} title={t("admin.rb.costRemoveSource")} onClick={() => run(() => api("DELETE", `/admin/recipes/${recipe.id}/cost/sources/${i}`))}>
+                      <Trash2 />
+                    </Button>
+                  </span>
+                </div>
+                {editing === i ? (
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-2">
+                      <Input value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://" aria-label={t("admin.rb.costFixLink")} />
+                      <Button
+                        size="sm"
+                        disabled={!/^https:\/\/\S+$/.test(link.trim())}
+                        onClick={async () => {
+                          if (await run(() => api("PUT", `/admin/recipes/${recipe.id}/cost/sources/${i}`, { url: link.trim() }))) setEditing(null);
+                        }}
+                      >
+                        {t("admin.rb.save")}
+                      </Button>
+                      <Button variant="ghost" size="icon-sm" aria-label={t("admin.rb.cancel")} onClick={() => setEditing(null)}>
+                        <X />
+                      </Button>
+                    </div>
+                    <span className="text-xs text-muted-foreground">{t("admin.rb.costFixLinkHint")}</span>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
