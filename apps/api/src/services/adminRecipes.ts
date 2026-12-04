@@ -2,13 +2,14 @@
  * Painel admin: receitas na base de dados (por país, só com ingredientes da tabela desse país).
  * Lê tudo o que o painel precisa numa só chamada: dados, ingredientes, passos, nutrientes, etiquetas e custo.
  */
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, or, sql } from "drizzle-orm";
 import {
   computeNutrition,
   finalTags,
   foodNutrients,
   imageBrief,
   isCountry,
+  isIngredientUnit,
   isRecipeTag,
   plainFoodText,
   recipeFoodTable,
@@ -19,6 +20,7 @@ import {
   type Country,
   type DifficultyLevel,
   type FoodTableSource,
+  type IngredientUnit,
   type RecipeStatus,
   type RecipeTag,
 } from "@nutaveo/domain";
@@ -42,6 +44,14 @@ const parseJson = <T>(s: string | null | undefined, fallback: T): T => {
 };
 const tagList = (s: string): RecipeTag[] => parseJson<string[]>(s, []).filter(isRecipeTag);
 
+/** "lulas" também encontra "lula" e "potatoes" também "potatoe": tira o s ou o es do fim (plural simples). */
+export function wordForms(w: string): string[] {
+  const forms = [w];
+  if (w.length > 3 && w.endsWith("s")) forms.push(w.slice(0, -1));
+  if (w.length > 4 && w.endsWith("es")) forms.push(w.slice(0, -2));
+  return forms;
+}
+
 /** Pesquisa na tabela do país (e só nela). Palavras soltas, sem acentos nem maiúsculas. */
 export async function searchFoods(db: Db, country: Country, query: string, limit = 30): Promise<AdminFoodHit[]> {
   const source = recipeFoodTable(country);
@@ -50,7 +60,7 @@ export async function searchFoods(db: Db, country: Country, query: string, limit
   const rows = await db
     .select({ source: foodComposition.source, code: foodComposition.code, name: foodComposition.name, subject: foodComposition.subject, per100g: foodComposition.per100g })
     .from(foodComposition)
-    .where(and(eq(foodComposition.source, source), ...words.map((w) => sql`${plain} like ${"%" + w + "%"}`)))
+    .where(and(eq(foodComposition.source, source), ...words.map((w) => or(...wordForms(w).map((f) => sql`${plain} like ${"%" + f + "%"}`))!)))
     // Primeiro os que começam pela 1.ª palavra ("arroz, cozido" antes de "pudim de arroz"), depois os de nome mais curto.
     .orderBy(sql`case when ${plain} like ${(words[0] ?? "") + "%"} then 0 else 1 end`, sql`length(${foodComposition.name})`, asc(foodComposition.name))
     .limit(limit);
@@ -63,9 +73,9 @@ export async function searchFoods(db: Db, country: Country, query: string, limit
   }));
 }
 
-export async function foodExists(db: Db, source: FoodTableSource, code: string) {
-  const [f] = await db.select({ code: foodComposition.code }).from(foodComposition).where(and(eq(foodComposition.source, source), eq(foodComposition.code, code)));
-  return !!f;
+export async function getFoodRow(db: Db, source: FoodTableSource, code: string) {
+  const [f] = await db.select({ name: foodComposition.name, subject: foodComposition.subject }).from(foodComposition).where(and(eq(foodComposition.source, source), eq(foodComposition.code, code)));
+  return f ?? null;
 }
 
 /** A receita completa, como o painel a mostra. null se não existir. */
@@ -89,12 +99,18 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
 
   const ingredients: AdminRecipeIngredient[] = lines.map((l) => {
     const e = nutrientsOf(l.foodCode).energyKcal;
+    const foodName = byCode.get(l.foodCode)?.name ?? l.foodCode;
     return {
       id: l.id,
       position: l.position,
       source: l.foodSource as FoodTableSource,
       code: l.foodCode,
-      name: byCode.get(l.foodCode)?.name ?? l.foodCode,
+      name: l.label.trim() || foodName,
+      foodName,
+      label: l.label,
+      qty: l.qty,
+      unitGrams: l.unitGrams,
+      unit: (isIngredientUnit(l.unit) ? l.unit : "g") as IngredientUnit,
       grams: l.grams,
       note: l.note,
       energyKcal: typeof e === "number" ? Math.round((e * l.grams) / 100) : null,
