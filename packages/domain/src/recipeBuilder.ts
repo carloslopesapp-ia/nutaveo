@@ -20,6 +20,62 @@ export const recipeFoodTable = (country: Country): FoodTableSource => officialFo
 /** Idioma em que a receita é escrita (o do país). */
 export const recipeLocale = (country: Country): MarketLocale => markets[country].locale;
 
+
+// ---------- Unidades dos ingredientes ----------
+
+/** Unidades que se podem usar numa receita. As contas nutricionais usam sempre gramas (ver toGrams). */
+export const ingredientUnits = ["g", "un", "kg", "oz", "lb", "ml", "cl", "dl", "l", "floz", "tsp", "tbsp", "cup"] as const;
+export type IngredientUnit = (typeof ingredientUnits)[number];
+export const isIngredientUnit = (v: string): v is IngredientUnit => (ingredientUnits as readonly string[]).includes(v);
+
+/** Unidades de líquidos (mostram-se juntas no seletor). */
+export const liquidUnits: IngredientUnit[] = ["ml", "cl", "dl", "l", "floz", "tsp", "tbsp", "cup"];
+export const isLiquidUnit = (u: IngredientUnit) => liquidUnits.includes(u);
+
+/** Gramas (massa) ou mililitros (volume) que vale 1 unidade. */
+const unitSize: Record<IngredientUnit, { kind: "mass" | "volume"; size: number }> = {
+  g: { kind: "mass", size: 1 },
+  un: { kind: "mass", size: 0 }, // peso de 1 unidade vem do ingrediente (unitGrams)
+  kg: { kind: "mass", size: 1000 },
+  oz: { kind: "mass", size: 28.3495 },
+  lb: { kind: "mass", size: 453.592 },
+  ml: { kind: "volume", size: 1 },
+  cl: { kind: "volume", size: 10 },
+  dl: { kind: "volume", size: 100 },
+  l: { kind: "volume", size: 1000 },
+  floz: { kind: "volume", size: 29.5735 },
+  tsp: { kind: "volume", size: 5 },
+  tbsp: { kind: "volume", size: 15 },
+  cup: { kind: "volume", size: 240 },
+};
+
+/** Unidades mais usadas por país (a primeira de cada tipo fica à cabeça do seletor). */
+export const preferredUnits = (country: Country): IngredientUnit[] =>
+  country === "US" ? ["g", "un", "oz", "lb", "cup", "tbsp", "tsp", "floz", "ml", "kg", "cl", "dl", "l"] : ["g", "un", "kg", "ml", "dl", "cl", "l", "tbsp", "tsp", "cup", "oz", "lb", "floz"];
+
+/**
+ * Densidade (g por ml) para passar volume a gramas: óleos e azeites pesam menos que a água (≈0,92);
+ * o resto conta como água (1,0). É uma estimativa: para ser exato, usa gramas.
+ */
+export function densityOf(name: string, subject: string): number {
+  return subject === "fats" && /azeite|[oó]leo|aceite|\boil\b/i.test(name) ? 0.92 : 1;
+}
+
+/** Peso sugerido de 1 unidade (g) para alimentos que se contam, como o ovo. 0 = sem sugestão. */
+export function suggestedUnitGrams(name: string): number {
+  return /\bovos?\b|\beggs?\b|\bhuevos?\b/i.test(name) ? 50 : 0;
+}
+
+/**
+ * Quantidade e unidade → gramas (arredondado a 0,1 g).
+ * Em "un" (unidade, ex.: 2 ovos) conta o peso de 1 unidade (unitGrams).
+ */
+export function toGrams(qty: number, unit: IngredientUnit, density = 1, unitGrams = 0): number {
+  if (unit === "un") return Math.round(qty * unitGrams * 10) / 10;
+  const u = unitSize[unit];
+  return Math.round(qty * u.size * (u.kind === "volume" ? density : 1) * 10) / 10;
+}
+
 // ---------- Estado, dificuldade ----------
 
 export const recipeStatuses = ["draft", "published"] as const;
@@ -192,7 +248,17 @@ export type AdminRecipeIngredient = {
   position: number;
   source: FoodTableSource;
   code: string;
+  /** Nome que a receita mostra (o texto editado, ou o da tabela se não foi mudado). */
   name: string;
+  /** Nome na tabela oficial do país. */
+  foodName: string;
+  /** Texto escrito à mão ("" = usa o da tabela). */
+  label: string;
+  qty: number;
+  unit: IngredientUnit;
+  /** Peso de 1 unidade em gramas (só quando a unidade é "un"). */
+  unitGrams: number;
+  /** Gramas usadas nas contas (qty × unidade; volume × densidade). */
   grams: number;
   note: string;
   /** Energia desta quantidade (para o painel mostrar a contribuição). */

@@ -16,12 +16,12 @@
 import { Hono } from "hono";
 import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
-import { RECIPE_LIMITS_ADMIN, countries, difficultyLevels, isRecipeTag, recipeFoodTable, recipeStatuses, recipeTagKeys, type AdminCategory, type AdminRecipeListItem, type Country, type DifficultyLevel, type RecipeStatus } from "@nutaveo/domain";
+import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isIngredientUnit, isRecipeTag, recipeFoodTable, recipeStatuses, recipeTagKeys, toGrams, type AdminCategory, type AdminRecipeListItem, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
 import type { AppEnv } from "../context";
 import { auditLog, recipe, recipeCategory, recipeIngredient, recipeStep } from "../db/schema";
-import { allImageKeys, candidateKeyFor, foodExists, imageExts, imageKeyFor, loadRecipe, publishProblems, searchFoods } from "../services/adminRecipes";
+import { allImageKeys, candidateKeyFor, getFoodRow, imageExts, imageKeyFor, loadRecipe, publishProblems, searchFoods } from "../services/adminRecipes";
 
 type E = AppEnv & { Variables: { adminEmail: string } };
 export const adminRecipes = new Hono<E>();
@@ -91,7 +91,7 @@ adminRecipes.get("/foods", async (c) => {
   const country = c.req.query("country") ?? "";
   if (!(countries as readonly string[]).includes(country)) return bad(c, "country");
   const q = (c.req.query("q") ?? "").trim();
-  if (q.length < 2) return c.json({ source: recipeFoodTable(country as Country), foods: [] });
+  if (q.length < 1) return c.json({ source: recipeFoodTable(country as Country), foods: [] });
   return c.json({ source: recipeFoodTable(country as Country), foods: await searchFoods(c.var.db, country as Country, q) });
 });
 
@@ -209,8 +209,18 @@ async function touch(c: { var: AppEnv["Variables"] }, id: string) {
 
 // ---------- Ingredientes ----------
 
-const gramsSchema = z.number().positive().max(L.gramsMax);
-const ingredientInput = z.object({ source: z.string().optional(), code: z.string().min(1).max(40), grams: gramsSchema, note: z.string().trim().max(120).optional() });
+const qtySchema = z.number().positive().max(L.gramsMax);
+const unitSchema = z.enum(ingredientUnits);
+const labelSchema = z.string().trim().max(120);
+const ingredientInput = z.object({
+  source: z.string().optional(),
+  code: z.string().min(1).max(40),
+  qty: qtySchema,
+  unit: unitSchema.default("g"),
+  unitGrams: z.number().positive().max(L.gramsMax).optional(),
+  label: labelSchema.optional(),
+  note: z.string().trim().max(120).optional(),
+});
 
 adminRecipes.post("/recipes/:id/ingredients", async (c) => {
   const id = c.req.param("id");
@@ -221,26 +231,46 @@ adminRecipes.post("/recipes/:id/ingredients", async (c) => {
   const table = recipeFoodTable(r.country as Country);
   // Mesmo que o painel enviasse outra tabela, a API só aceita a do país da receita.
   if (p.data.source && p.data.source !== table) return c.json({ error: "wrong_table", expected: table }, 422);
-  if (!(await foodExists(c.var.db, table, p.data.code))) return c.json({ error: "food_not_in_country" }, 422);
+  const food = await getFoodRow(c.var.db, table, p.data.code);
+  if (!food) return c.json({ error: "food_not_in_country" }, 422);
   const [{ n }] = await c.var.db.select({ n: count() }).from(recipeIngredient).where(eq(recipeIngredient.recipeId, id));
   if (Number(n) >= L.ingredientsMax) return c.json({ error: "too_many" }, 422);
   const [{ max }] = await c.var.db.select({ max: sql<number>`coalesce(max(${recipeIngredient.position}), -1)` }).from(recipeIngredient).where(eq(recipeIngredient.recipeId, id));
+  // Em "un" (ex.: 2 ovos) é preciso saber quanto pesa 1 unidade.
+  const unitGrams = p.data.unit === "un" ? (p.data.unitGrams ?? 0) : 0;
+  if (p.data.unit === "un" && !(unitGrams > 0)) return bad(c);
+  const grams = toGrams(p.data.qty, p.data.unit, densityOf(food.name, food.subject), unitGrams);
+  if (grams > L.gramsMax || grams <= 0) return bad(c);
   const ingId = newId("ing");
-  await c.var.db.insert(recipeIngredient).values({ id: ingId, recipeId: id, position: Number(max) + 1, foodSource: table, foodCode: p.data.code, grams: p.data.grams, note: p.data.note ?? "" });
+  const label = p.data.label && p.data.label !== food.name ? p.data.label : "";
+  await c.var.db.insert(recipeIngredient).values({ id: ingId, recipeId: id, position: Number(max) + 1, foodSource: table, foodCode: p.data.code, grams, qty: p.data.qty, unit: p.data.unit, unitGrams, label, note: p.data.note ?? "" });
   await touch(c, id);
-  return c.json({ ok: true, id: ingId });
+  return c.json({ ok: true, id: ingId, grams });
 });
 
-const ingredientPatch = z.object({ grams: gramsSchema.optional(), note: z.string().trim().max(120).optional() });
+const ingredientPatch = z.object({ qty: qtySchema.optional(), unit: unitSchema.optional(), unitGrams: z.number().positive().max(L.gramsMax).optional(), label: labelSchema.optional(), note: z.string().trim().max(120).optional() });
 
 adminRecipes.put("/recipes/:id/ingredients/:ingId", async (c) => {
   const { id, ingId } = c.req.param();
   const p = ingredientPatch.safeParse(await c.req.json().catch(() => null));
   if (!p.success || Object.keys(p.data).length === 0) return bad(c);
-  const res = await c.var.db.update(recipeIngredient).set(p.data).where(and(eq(recipeIngredient.id, ingId), eq(recipeIngredient.recipeId, id))).returning({ id: recipeIngredient.id });
-  if (res.length === 0) return c.json({ error: "not_found" }, 404);
+  const [cur] = await c.var.db.select().from(recipeIngredient).where(and(eq(recipeIngredient.id, ingId), eq(recipeIngredient.recipeId, id)));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  const food = await getFoodRow(c.var.db, cur.foodSource as FoodTableSource, cur.foodCode);
+  const qty = p.data.qty ?? cur.qty;
+  const unit = p.data.unit ?? (isIngredientUnit(cur.unit) ? cur.unit : "g");
+  const unitGrams = unit === "un" ? (p.data.unitGrams ?? cur.unitGrams) : 0;
+  if (unit === "un" && !(unitGrams > 0)) return bad(c);
+  const grams = toGrams(qty, unit, densityOf(food?.name ?? "", food?.subject ?? "other"), unitGrams);
+  if (grams > L.gramsMax || grams <= 0) return bad(c);
+  // Nome igual ao da tabela = sem texto à mão.
+  const label = p.data.label === undefined ? undefined : p.data.label === food?.name ? "" : p.data.label;
+  await c.var.db
+    .update(recipeIngredient)
+    .set({ qty, unit, unitGrams, grams, ...(label !== undefined ? { label } : {}), ...(p.data.note !== undefined ? { note: p.data.note } : {}) })
+    .where(eq(recipeIngredient.id, ingId));
   await touch(c, id);
-  return c.json({ ok: true });
+  return c.json({ ok: true, grams });
 });
 
 adminRecipes.delete("/recipes/:id/ingredients/:ingId", async (c) => {

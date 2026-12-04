@@ -549,7 +549,15 @@ export const recipeIngredient = pgTable(
     position: integer("position").notNull(),
     foodSource: text("food_source").notNull(),
     foodCode: text("food_code").notNull(),
+    /** Gramas usadas nas contas (calculadas de qty + unit). */
     grams: real("grams").notNull(),
+    /** Quantidade e unidade como a pessoa as escreveu (ex.: 1 dl, 2 tbsp, 300 g). */
+    qty: real("qty").notNull().default(0),
+    unit: text("unit").notNull().default("g"),
+    /** Peso de 1 unidade em gramas (só se a unidade for "un", ex.: 1 ovo = 50 g). */
+    unitGrams: real("unit_grams").notNull().default(0),
+    /** Nome escrito à mão ("" = usa o nome da tabela do país). */
+    label: text("label").notNull().default(""),
     note: text("note").notNull().default(""),
   },
   (t) => [
