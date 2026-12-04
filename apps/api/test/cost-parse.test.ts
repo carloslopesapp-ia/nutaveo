@@ -1,5 +1,6 @@
 /** Leitura da resposta da IA de preços: com supermercado escolhido, só valem ligações do site dele. */
 import { describe, expect, it } from "vitest";
+import { matchCostLines, sameIngredientName, unpricedIngredients } from "@nutaveo/domain";
 import { PriceNotFound, parseCost, parseItem } from "../src/ai/cost";
 
 const store = { name: "Pingo Doce", domain: "pingodoce.pt" };
@@ -58,5 +59,22 @@ describe("preço por linha", () => {
     expect(() => parseItem(JSON.stringify({ notFound: true }), { name: "Arroz", grams: 200 }, store)).toThrow(PriceNotFound);
     expect(() => parseItem(JSON.stringify({ minMinor: 25, maxMinor: 30, url: "https://www.continente.pt/arroz" }), { name: "Arroz", grams: 200 }, store)).toThrow(PriceNotFound);
     expect(() => parseItem(JSON.stringify({ minMinor: 30, maxMinor: 25, url: "https://www.pingodoce.pt/arroz" }), { name: "Arroz", grams: 200 }, store)).toThrow(PriceNotFound);
+  });
+});
+
+describe("que linha de preço pertence a que ingrediente", () => {
+  const ingredients = [{ name: "Cherne cru" }, { name: "Batata crua" }, { name: "Azeite (4 marcas)" }, { name: "Vinho branco" }, { name: "Cebola crua" }, { name: "Sal" }];
+  const line = (item: string, ingredient?: string) => ({ item, ...(ingredient ? { ingredient } : {}), price: "x", store: "Continente", url: "https://www.continente.pt/x", minMinor: 1, maxMinor: 2 });
+
+  it("nomes parecidos (como os que a IA escreve) contam como o mesmo ingrediente", () => {
+    const sources = [line("Posta de cherne"), line("Batata Branca"), line("Azeite virgem extra (73,6 g ≈ 80 ml)"), line("Vinho branco (100 g ≈ 100 ml)"), line("Cebola crua")];
+    expect(unpricedIngredients(ingredients, sources).map((x) => x.name)).toEqual(["Sal"]);
+  });
+
+  it("o nome que a IA copia do pedido vale mais do que a semelhança", () => {
+    const sources = [line("Qualquer coisa", "Vinho branco")];
+    expect(matchCostLines(ingredients, sources)).toEqual([3]);
+    expect(sameIngredientName("Vinho branco", "Vinho tinto")).toBe(true); // mesma família: aceitável dentro da mesma receita
+    expect(sameIngredientName("Sal", "Açúcar")).toBe(false);
   });
 });

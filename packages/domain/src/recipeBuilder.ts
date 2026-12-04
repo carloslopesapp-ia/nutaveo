@@ -278,7 +278,51 @@ export type CostSource = {
   /** Custo da quantidade usada, em cêntimos (faixa: marca mais barata a marca média). Sem isto, o custo é antigo e não se recalcula item a item. */
   minMinor?: number;
   maxMinor?: number;
+  /** Nome do ingrediente da receita a que esta linha corresponde (a IA copia-o do pedido). */
+  ingredient?: string;
 };
+
+const MATCH_STOP = new Set(["cru", "crua", "crus", "cruas", "cozido", "cozida", "fresco", "fresca", "de", "da", "do", "das", "dos", "em", "com", "e", "raw", "fresh", "cooked", "crudo", "cruda", "el", "la", "los", "las", "y", "con"]);
+const nameTokens = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\(.*?\)/g, " ")
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length > 1 && !MATCH_STOP.has(w));
+
+/** Os dois nomes falam do mesmo produto? ("Azeite (4 marcas)" ~ "Azeite virgem extra (73,6 g ≈ 80 ml)"; "Cherne cru" ~ "Posta de cherne"). */
+export function sameIngredientName(a: string, b: string): boolean {
+  const ta = nameTokens(a);
+  const tb = nameTokens(b);
+  if (ta.length === 0 || tb.length === 0) return false;
+  const [short, long] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
+  return short.every((w) => long.includes(w)) || ta[0] === tb[0];
+}
+
+/** Para cada linha de preço, o ingrediente da receita a que pertence (cada ingrediente só uma vez). */
+export function matchCostLines(ingredients: { name: string }[], sources: CostSource[]): (number | null)[] {
+  const taken = new Set<number>();
+  const out: (number | null)[] = sources.map(() => null);
+  const pick = (si: number, test: (ing: string) => boolean) => {
+    const idx = ingredients.findIndex((x, k) => !taken.has(k) && test(x.name));
+    if (idx >= 0) {
+      taken.add(idx);
+      out[si] = idx;
+    }
+  };
+  // 1.º os nomes exatos, depois os parecidos.
+  sources.forEach((x, si) => pick(si, (n) => n.trim().toLowerCase() === (x.ingredient ?? x.item).trim().toLowerCase()));
+  sources.forEach((x, si) => out[si] === null && pick(si, (n) => sameIngredientName(n, x.ingredient ?? x.item) || sameIngredientName(n, x.item)));
+  return out;
+}
+
+/** Ingredientes da receita que não têm nenhuma linha de preço. */
+export function unpricedIngredients<T extends { name: string }>(ingredients: T[], sources: CostSource[]): T[] {
+  const used = new Set(matchCostLines(ingredients, sources).filter((x): x is number => x !== null));
+  return ingredients.filter((_, k) => !used.has(k));
+}
 
 /** Totais da receita = soma das linhas. Só existem se TODAS as linhas têm valores (custos antigos não têm). */
 export function costTotals(sources: CostSource[]): { minMinor: number; maxMinor: number } | null {

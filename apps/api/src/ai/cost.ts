@@ -16,6 +16,7 @@ export class PriceNotFound extends Error {
 export type ItemPriceRequest = { country: Country; item: { name: string; grams: number }; supermarket: { name: string; domain: string } };
 export type CostEstimator = { model: string; estimate(req: CostRequest): Promise<CostEstimate>; priceItem(req: ItemPriceRequest): Promise<CostSource> };
 
+const noteLanguage: Record<string, string> = { "pt-PT": "European Portuguese", "pt-BR": "Brazilian Portuguese", "es-ES": "Spanish", "en-GB": "English", "en-US": "English" };
 const countryName: Record<Country, string> = { PT: "Portugal", ES: "Spain", BR: "Brazil", GB: "the United Kingdom", US: "the United States" };
 
 const SYSTEM = `You estimate the grocery cost of a recipe for Nutaveo, a food-education app.
@@ -24,9 +25,9 @@ Rules:
 - Work out the cost of the quantity actually used of each ingredient (price per kg or per litre x grams used), not the whole pack.
 - Add the ingredients up to a total for the whole recipe, then give a range: min = cheapest chain or own-brand price, max = a mid-range brand. The totals must equal the sum of the sources.
 - Amounts are in the MINOR unit of the local currency (cents, pence, centavos), integers.
-- sources: one entry per ingredient you actually priced, with "grams" (the grams used), "minMinor"/"maxMinor" (the cost of THAT quantity only: min = cheapest or own-brand, max = mid-range brand; integers in minor units), the real store name and the real URL of the product page you used. The URL must open THAT exact product (for example the ham page for ham, never a page for another product or a general category like meat); if you did not see the exact product page, leave that ingredient out of sources and say so in note. Smoked and cured products (presunto, chourico, bacon) are their own products, not fresh meat. Never invent a URL. If you could not find a price for an ingredient, say so in note and leave it out of sources.
-- Reply with ONE JSON object only, no markdown: {"minMinor":int,"maxMinor":int,"sources":[{"item":str,"grams":number,"minMinor":int,"maxMinor":int,"price":str,"store":str,"url":str}],"note":str}
-- note: one short sentence in English with the date range of the prices and any ingredient you could not price.`;
+- sources: one entry per ingredient you actually priced, with "ingredient" (the ingredient name copied EXACTLY as listed in the request), "item" (the product you priced), "grams" (the grams used), "minMinor"/"maxMinor" (the cost of THAT quantity only: min = cheapest or own-brand, max = mid-range brand; integers in minor units), the real store name and the real URL of the product page you used. The URL must open THAT exact product (for example the ham page for ham, never a page for another product or a general category like meat); if you did not see the exact product page, leave that ingredient out of sources and say so in note. Smoked and cured products (presunto, chourico, bacon) are their own products, not fresh meat. Never invent a URL. If you could not find a price for an ingredient, say so in note and leave it out of sources.
+- Reply with ONE JSON object only, no markdown: {"minMinor":int,"maxMinor":int,"sources":[{"ingredient":str,"item":str,"grams":number,"minMinor":int,"maxMinor":int,"price":str,"store":str,"url":str}],"note":str}
+- note: one short sentence in the language requested by the user message, with the date range of the prices and any ingredient you could not price.`;
 
 export function claudeCost(opts: { apiKey: string; model: string }): CostEstimator {
   const client = new Anthropic({ apiKey: opts.apiKey, maxRetries: 1, timeout: 110_000 });
@@ -53,7 +54,7 @@ export function claudeCost(opts: { apiKey: string; model: string }): CostEstimat
         messages: [
           {
             role: "user",
-            content: `${store ? `ONLY use the supermarket "${store.name}" (site ${store.domain}); use no other store. If that site does not show prices (many need a login or a chosen store), reply with exactly {"notFound":true,"note":"why"} and nothing else.\n` : ""}Country: ${countryName[req.country]}. Currency: ${market.currency}.\nRecipe: ${req.title} (${req.servings} servings). Quantities for the whole recipe:\n${list}`,
+            content: `${store ? `ONLY use the supermarket "${store.name}" (site ${store.domain}); use no other store. If that site does not show prices (many need a login or a chosen store), reply with exactly {"notFound":true,"note":"why"} and nothing else.\n` : ""}Country: ${countryName[req.country]}. Currency: ${market.currency}. Write "note" in ${noteLanguage[market.locale]}.\nRecipe: ${req.title} (${req.servings} servings). Quantities for the whole recipe:\n${list}`,
           },
         ],
       });
@@ -107,7 +108,8 @@ export function parseCost(text: string, currency: string, store?: { name: string
       const max = Number(s.maxMinor);
       const grams = Number(s.grams);
       return {
-        item: String(s.item ?? "").slice(0, 120),
+        item: String(s.item ?? s.ingredient ?? "").slice(0, 120),
+        ...(s.ingredient ? { ingredient: String(s.ingredient).slice(0, 120) } : {}),
         price: String(s.price ?? "").slice(0, 60),
         store: String(s.store ?? "").slice(0, 80),
         url: String(s.url ?? ""),
@@ -159,7 +161,7 @@ export function parseItem(text: string, item: { name: string; grams: number }, s
   }
   const ownSite = host === store.domain || host.endsWith(`.${store.domain}`);
   if (!/^https:\/\//.test(url) || !ownSite || !Number.isFinite(min) || !Number.isFinite(max) || min < 0 || max < min || max > 10_000_000) throw new PriceNotFound(store.name);
-  return { item: item.name, grams: item.grams, price: String(raw.price ?? "").slice(0, 60), store: store.name, url, minMinor: Math.round(min), maxMinor: Math.round(max) };
+  return { item: item.name, ingredient: item.name, grams: item.grams, price: String(raw.price ?? "").slice(0, 60), store: store.name, url, minMinor: Math.round(min), maxMinor: Math.round(max) };
 }
 
 /** Para os testes. `missing` = domínios onde "não há preços" (como muitos supermercados reais). */
@@ -174,7 +176,7 @@ export function fakeCost(opts: { missing?: string[] } = {}): CostEstimator {
         minMinor: req.ingredients.length * 100,
         maxMinor: req.ingredients.length * 150,
         currency,
-        sources: req.ingredients.map((i) => ({ item: i.name, grams: i.grams, price: "1.00", store: store?.name ?? "Loja de teste", url: store ? `https://www.${store.domain}/preco` : "https://example.com/preco", minMinor: 100, maxMinor: 150 })),
+        sources: req.ingredients.map((i) => ({ item: i.name, ingredient: i.name, grams: i.grams, price: "1.00", store: store?.name ?? "Loja de teste", url: store ? `https://www.${store.domain}/preco` : "https://example.com/preco", minMinor: 100, maxMinor: 150 })),
         note: "Teste.",
         ...(store ? { supermarket: store.name } : {}),
       };
@@ -183,7 +185,7 @@ export function fakeCost(opts: { missing?: string[] } = {}): CostEstimator {
       if (opts.missing?.includes(req.supermarket.domain)) throw new PriceNotFound(req.supermarket.name);
       // Preço de teste que depende da loja, para os testes verem a diferença.
       const base = 50 + req.supermarket.domain.length * 10;
-      return { item: req.item.name, grams: req.item.grams, price: "0.50", store: req.supermarket.name, url: `https://www.${req.supermarket.domain}/item`, minMinor: base, maxMinor: base + 20 };
+      return { item: req.item.name, ingredient: req.item.name, grams: req.item.grams, price: "0.50", store: req.supermarket.name, url: `https://www.${req.supermarket.domain}/item`, minMinor: base, maxMinor: base + 20 };
     },
   };
 }

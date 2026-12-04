@@ -16,7 +16,7 @@
 import { Hono } from "hono";
 import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
-import { RECIPE_LIMITS_ADMIN, costTotals, countries, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminSupermarket, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
+import { RECIPE_LIMITS_ADMIN, costTotals, countries, matchCostLines, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminSupermarket, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
 import { PriceNotFound } from "../ai/cost";
@@ -664,13 +664,14 @@ adminRecipes.post("/recipes/:id/cost/sources/:index/reprice", async (c) => {
   if (!list || !Number.isInteger(i) || !list[i]) return c.json({ error: "not_found" }, 404);
   if (!costTotals(list)) return c.json({ error: "recalc_needed" }, 409);
   const line = list[i]!;
-  const grams = line.grams ?? r.ingredients.find((x) => x.name.trim().toLowerCase() === line.item.trim().toLowerCase())?.grams;
+  const matched = matchCostLines(r.ingredients, list)[i];
+  const grams = line.grams ?? (matched != null ? r.ingredients[matched]?.grams : undefined);
   if (!grams) return c.json({ error: "no_grams" }, 422);
   const [s] = await c.var.db.select().from(priceStore).where(and(eq(priceStore.id, body.data.supermarketId), eq(priceStore.country, r.country)));
   if (!s) return bad(c, "supermarket");
   const before = { minMinor: r.cost.minMinor, maxMinor: r.cost.maxMinor };
   try {
-    list[i] = await c.var.costEstimator.priceItem({ country: r.country, item: { name: line.item, grams }, supermarket: { name: s.name, domain: s.domain } });
+    list[i] = await c.var.costEstimator.priceItem({ country: r.country, item: { name: line.ingredient ?? (matched != null ? r.ingredients[matched]!.name : line.item), grams }, supermarket: { name: s.name, domain: s.domain } });
   } catch (err) {
     if (err instanceof PriceNotFound) return c.json({ error: "price_not_found", supermarket: err.supermarket }, 422);
     console.error("recipe item price", err);
