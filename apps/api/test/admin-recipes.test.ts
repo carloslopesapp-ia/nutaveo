@@ -318,6 +318,45 @@ describe("receitas no painel: foto e custo", () => {
     expect((await a.json("DELETE", `/admin/recipes/${id}/seasonings/nao-existe`)).status).toBe(404);
   });
 
+  it("supermercados: CRUD por país e preços só no supermercado escolhido (ou 'não encontro')", async () => {
+    const a = await admin({ costEstimator: fakeCost({ missing: ["lidl.pt"] }) });
+    const list = (await a.json<{ supermarkets: { id: string; country: string; name: string; domain: string }[] }>("GET", "/admin/supermarkets?country=PT")).body.supermarkets;
+    expect(list.length).toBeGreaterThan(2);
+    expect(list.every((x) => x.country === "PT")).toBe(true);
+    // Criar: o endereço é limpo (sem https, www nem caminho); repetido no mesmo país é recusado.
+    const made = await a.json<{ id: string }>("POST", "/admin/supermarkets", { country: "PT", name: "Minipreço", domain: "https://www.Minipreco.pt/loja?x=1" });
+    expect(made.status).toBe(200);
+    const all = (await a.json<{ supermarkets: { id: string; domain: string }[] }>("GET", "/admin/supermarkets?country=PT")).body.supermarkets;
+    expect(all.find((x) => x.id === made.body.id)!.domain).toBe("minipreco.pt");
+    expect((await a.json("POST", "/admin/supermarkets", { country: "PT", name: "Outro", domain: "minipreco.pt" })).status).toBe(409);
+    expect((await a.json("POST", "/admin/supermarkets", { country: "PT", name: "X", domain: "sem ponto" })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/supermarkets/${made.body.id}`, { country: "PT", name: "Minipreço Lda", domain: "minipreco.pt" })).status).toBe(200);
+    // Preço num supermercado
+    const id = await newRecipe(a, "PT");
+    const food = (await find(a, "PT", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, qty: 300 });
+    const pingo = list.find((x) => x.domain === "pingodoce.pt")!;
+    expect((await a.json("POST", `/admin/recipes/${id}/cost`, { supermarketId: pingo.id })).status).toBe(200);
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.cost!.supermarket).toBe("Pingo Doce");
+    expect(r.cost!.sources[0]!.url).toContain("pingodoce.pt");
+    // Supermercado sem preços: erro próprio, e o custo anterior fica como estava
+    const lidl = list.find((x) => x.domain === "lidl.pt")!;
+    const nf = await a.json<{ error: string; supermarket: string }>("POST", `/admin/recipes/${id}/cost`, { supermarketId: lidl.id });
+    expect(nf.status).toBe(422);
+    expect(nf.body).toMatchObject({ error: "price_not_found", supermarket: "Lidl" });
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.cost!.supermarket).toBe("Pingo Doce");
+    // Supermercado de outro país é recusado; sem escolha = qualquer cadeia
+    const uk = (await a.json<{ supermarkets: { id: string }[] }>("GET", "/admin/supermarkets?country=GB")).body.supermarkets[0]!;
+    expect((await a.json("POST", `/admin/recipes/${id}/cost`, { supermarketId: uk.id })).status).toBe(400);
+    expect((await a.json("POST", `/admin/recipes/${id}/cost`, {})).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.cost!.supermarket).toBeUndefined();
+    expect((await a.json("DELETE", `/admin/supermarkets/${made.body.id}`)).status).toBe(200);
+    expect((await a.json("DELETE", `/admin/supermarkets/${made.body.id}`)).status).toBe(404);
+  });
+
   it("custo: corrigir a ligação de uma fonte ou tirá-la (os totais não mudam)", async () => {
     const a = await admin({ costEstimator: fakeCost() });
     const id = await newRecipe(a, "PT");

@@ -544,6 +544,8 @@ export const recipe = pgTable(
     /** JSON: CostSource[] */
     costSources: text("cost_sources"),
     costNote: text("cost_note"),
+    /** Supermercado escolhido para a pesquisa de preços (nome); vazio = qualquer. */
+    costSupermarket: text("cost_supermarket"),
     costCheckedAt: timestamp("cost_checked_at", { withTimezone: true }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
@@ -609,4 +611,19 @@ export const recipeSeasoning = pgTable(
     unit: text("unit").notNull().default("qb"),
   },
   (t) => [index("recipe_seasoning_recipe_idx").on(t.recipeId, t.position)],
+);
+
+/** Supermercados onde a IA pode procurar preços (o domínio limita a pesquisa ao site dele). */
+export const priceStore = pgTable(
+  "price_store",
+  {
+    id: text("id").primaryKey(),
+    country: text("country").notNull(),
+    name: text("name").notNull(),
+    domain: text("domain").notNull(),
+    position: integer("position").notNull().default(0),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("price_store_country_domain_idx").on(t.country, t.domain)],
 );
