@@ -1,6 +1,6 @@
 /** Leitura da resposta da IA de preços: com supermercado escolhido, só valem ligações do site dele. */
 import { describe, expect, it } from "vitest";
-import { PriceNotFound, parseCost } from "../src/ai/cost";
+import { PriceNotFound, parseCost, parseItem } from "../src/ai/cost";
 
 const store = { name: "Pingo Doce", domain: "pingodoce.pt" };
 const reply = (sources: unknown[], extra = {}) => JSON.stringify({ minMinor: 300, maxMinor: 450, sources, note: "ok", ...extra });
@@ -25,5 +25,38 @@ describe("parseCost com supermercado", () => {
     const r = parseCost(reply([src("https://www.continente.pt/x")]), "EUR");
     expect(r.sources).toHaveLength(1);
     expect(r.supermarket).toBeUndefined();
+  });
+});
+
+describe("preço por linha", () => {
+  const store = { name: "Pingo Doce", domain: "pingodoce.pt" };
+  it("com valores em todas as linhas, o total é a soma delas (e não o que a IA disse)", () => {
+    const text = JSON.stringify({
+      minMinor: 9999,
+      maxMinor: 99999,
+      sources: [
+        { item: "Arroz", grams: 200, minMinor: 30, maxMinor: 40, price: "1,50 €/kg", store: "x", url: "https://www.pingodoce.pt/arroz" },
+        { item: "Alho", grams: 8, minMinor: 10, maxMinor: 12, price: "9 €/kg", store: "x", url: "https://www.pingodoce.pt/alho" },
+      ],
+      note: "",
+    });
+    const c = parseCost(text, "EUR", store);
+    expect([c.minMinor, c.maxMinor]).toEqual([40, 52]);
+    expect(c.sources[0]).toMatchObject({ grams: 200, minMinor: 30, maxMinor: 40 });
+  });
+
+  it("custos antigos (sem valor por linha) continuam a valer o total da IA", () => {
+    const text = JSON.stringify({ minMinor: 500, maxMinor: 700, sources: [{ item: "Arroz", price: "1", store: "x", url: "https://www.continente.pt/arroz" }], note: "" });
+    const c = parseCost(text, "EUR");
+    expect([c.minMinor, c.maxMinor]).toEqual([500, 700]);
+    expect(c.sources[0]!.minMinor).toBeUndefined();
+  });
+
+  it("parseItem: só vale com valores e ligação do site da loja", () => {
+    const ok = parseItem(JSON.stringify({ minMinor: 25, maxMinor: 30, price: "1,25 €/kg", url: "https://www.pingodoce.pt/arroz" }), { name: "Arroz", grams: 200 }, store);
+    expect(ok).toMatchObject({ item: "Arroz", grams: 200, store: "Pingo Doce", minMinor: 25, maxMinor: 30 });
+    expect(() => parseItem(JSON.stringify({ notFound: true }), { name: "Arroz", grams: 200 }, store)).toThrow(PriceNotFound);
+    expect(() => parseItem(JSON.stringify({ minMinor: 25, maxMinor: 30, url: "https://www.continente.pt/arroz" }), { name: "Arroz", grams: 200 }, store)).toThrow(PriceNotFound);
+    expect(() => parseItem(JSON.stringify({ minMinor: 30, maxMinor: 25, url: "https://www.pingodoce.pt/arroz" }), { name: "Arroz", grams: 200 }, store)).toThrow(PriceNotFound);
   });
 });

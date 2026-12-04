@@ -2,7 +2,7 @@
  * Ficha A4 da receita. Monta uma página só (cabeçalho, foto, 5 caixas, ingredientes, temperos, passos)
  * e abre a janela de impressão: aí escolhe-se "Guardar como PDF". O tamanho encolhe sozinho para caber numa folha.
  */
-import { nutrientLayout, nutrientUnit, type AdminRecipe, type AnyNutrientKey } from "@nutaveo/domain";
+import { costTotals, nutrientLayout, nutrientUnit, type AdminRecipe, type AnyNutrientKey } from "@nutaveo/domain";
 import type { MessageKey } from "@nutaveo/i18n";
 import { API_URL } from "@/api";
 
@@ -89,6 +89,34 @@ export function recipeSheetHtml(recipe: AdminRecipe, t: T, locale: string, photo
   const steps = recipe.steps.map((s) => `<li>${esc(s.text)}</li>`).join("");
   const tags = recipe.tags.final.map((k) => `<i>${esc(tagName(k))}</i>`).join("");
 
+  // ---- Página 2: lista de compras (produto, quantidade, preço, supermercado) ----
+  const range = (min: number, max: number, cur: string) => (min === max ? money(min, cur) : `${money(min, cur)} – ${money(max, cur)}`);
+  let shopping = "";
+  if (recipe.cost) {
+    const cost = recipe.cost;
+    const groups = new Map<string, typeof cost.sources>();
+    for (const x of cost.sources) groups.set(x.store, [...(groups.get(x.store) ?? []), x]);
+    const priced = new Set(cost.sources.map((x) => x.item.trim().toLowerCase()));
+    const rows = (list: typeof cost.sources) =>
+      list.map((x) => `<tr><td class="ck"></td><td>${esc(x.item)}</td><td>${x.grams ? esc(`${nf(x.grams)} g`) : ""}</td><td class="r">${esc(x.minMinor != null && x.maxMinor != null ? range(x.minMinor, x.maxMinor, cost.currency) : x.price)}</td></tr>`).join("");
+    const blocks = [...groups.entries()]
+      .map(([store, list]) => {
+        const sub = costTotals(list);
+        return `<h3>${esc(store)}</h3><table class="shop"><tbody>${rows(list)}${sub ? `<tr class="sub"><td></td><td colspan="2">${esc(t("admin.rb.pdfSubtotal"))}</td><td class="r">${esc(range(sub.minMinor, sub.maxMinor, cost.currency))}</td></tr>` : ""}</tbody></table>`;
+      })
+      .join("");
+    const extra = [
+      ...recipe.ingredients.filter((i) => !priced.has(i.name.trim().toLowerCase())).map((i) => `<tr><td class="ck"></td><td>${esc(i.name)}</td><td>${esc(measure(i.qty, i.unit))}</td><td class="r"></td></tr>`),
+      ...recipe.seasonings.map((x) => `<tr><td class="ck"></td><td>${esc(x.name)}</td><td>${esc(measure(x.qty, x.unit))}</td><td class="r"></td></tr>`),
+    ].join("");
+    shopping = `<div id="list"><h1>${esc(t("admin.rb.pdfShoppingList"))}</h1><p class="desc">${esc(recipe.title)} · ${esc(t("admin.rb.pdfLblServings"))}: ${recipe.servings}</p>
+<table class="shop head"><thead><tr><th class="ck"></th><th>${esc(t("admin.rb.pdfColProduct"))}</th><th>${esc(t("admin.rb.pdfColQty"))}</th><th class="r">${esc(t("admin.rb.pdfColPrice"))}</th></tr></thead></table>
+${blocks}${extra ? `<h3>${esc(t("admin.rb.pdfNoPrice"))}</h3><table class="shop"><tbody>${extra}</tbody></table>` : ""}
+<div class="total"><span>${esc(t("admin.rb.pdfTotalEst"))}</span><strong>${esc(range(cost.minMinor, cost.maxMinor, cost.currency))}</strong></div>
+<p class="note">${esc(t("admin.rb.pdfPricesAt", { date: new Date(cost.checkedAt).toLocaleDateString(locale) }))}${cost.note ? ` · ${esc(cost.note)}` : ""}</p>
+<footer><span>${esc(t("admin.rb.pdfDisclaimer"))}</span><span>Nutaveo</span></footer></div>`;
+  }
+
   return `<!doctype html><html lang="${esc(locale)}"><head><meta charset="utf-8"><title>${esc(recipe.title)}</title><style>
 @page{size:A4;margin:10mm}
 *{box-sizing:border-box}
@@ -137,6 +165,21 @@ em{color:#6a786f}
 .box strong{font-size:18px}
 .box small{font-size:10px;color:#5b6b62}
 footer{margin-top:10px;padding-top:6px;border-top:1px solid #d6dfd9;font-size:10px;color:#6a786f;display:flex;justify-content:space-between;gap:10px}
+#list{width:190mm;margin:0 auto;break-before:page;page-break-before:always}
+#list h3{font-size:13px;margin:14px 0 4px;color:#1d6b42}
+table.shop{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px}
+table.shop th:nth-child(1),table.shop td:nth-child(1){width:22px}
+table.shop th:nth-child(3),table.shop td:nth-child(3){width:34mm}
+table.shop th:nth-child(4),table.shop td:nth-child(4){width:36mm}
+table.shop th{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:#5b6b62;text-align:left;padding:0 0 4px;border-bottom:2px solid #2f8f5b}
+table.shop td{padding:4px 0;border-bottom:1px solid #e3eae6}
+table.shop .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.shop .ck{width:22px}
+table.shop td.ck::before{content:"";display:inline-block;width:11px;height:11px;border:1.5px solid #2f8f5b;border-radius:3px;vertical-align:middle}
+table.shop tr.sub td{font-weight:700;border-bottom:none;padding-top:6px}
+#list .total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:10px 12px;border:1px solid #bfe0cd;background:#eef8f2;border-radius:10px}
+#list .total strong{font-size:18px}
+#list .note{font-size:10px;color:#6a786f;margin:6px 0 0}
 @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><div id="sheet"><div id="main">
 <header><div class="txt"><h1>${esc(recipe.title)}</h1>${recipe.description ? `<p class="desc">${esc(recipe.description)}</p>` : ""}${tags ? `<div class="tags">${tags}</div>` : ""}</div>${photo ? `<img class="photo" src="${esc(photo)}" alt="">` : ""}</header>
@@ -146,7 +189,7 @@ ${vitamins || minerals ? `<div class="micros">${vitamins}${minerals}</div>` : ""
 </div>
 <div class="boxes">${boxes}</div>
 <footer><span>${esc(t("admin.rb.pdfDisclaimer"))}</span><span>Nutaveo</span></footer>
-</div></body></html>`;
+</div>${shopping}</body></html>`;
 }
 
 /**
