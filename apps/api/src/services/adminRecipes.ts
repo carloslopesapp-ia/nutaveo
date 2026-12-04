@@ -162,7 +162,7 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
     tags: { auto, add, remove, final: finalTags(auto, add, remove, order), catalog: catalog.map((t) => ({ key: t.key, names: t.names })) },
     cost:
       r.costMinMinor != null && r.costMaxMinor != null && r.costCurrency && r.costCheckedAt
-        ? { minMinor: r.costMinMinor, maxMinor: r.costMaxMinor, currency: r.costCurrency, sources: parseJson(r.costSources, []), note: r.costNote ?? "", checkedAt: r.costCheckedAt.toISOString() }
+        ? { minMinor: r.costMinMinor, maxMinor: r.costMaxMinor, currency: r.costCurrency, sources: parseJson(r.costSources, []), note: r.costNote ?? "", ...(r.costSupermarket ? { supermarket: r.costSupermarket } : {}), checkedAt: r.costCheckedAt.toISOString() }
         : null,
     imageBrief: imageBrief({
       title: r.title,
