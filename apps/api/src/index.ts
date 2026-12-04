@@ -66,7 +66,7 @@ function depsFor(env: Env) {
       : null,
     catalog: openFoodFacts(),
     adminEmails: parseAdminEmails(env.ADMIN_EMAILS),
-    imageGen: env.OPENAI_API_KEY ? openaiImages({ apiKey: env.OPENAI_API_KEY, model: env.AI_IMAGE_MODEL ?? "gpt-image-1" }) : null,
+    imageGen: env.OPENAI_API_KEY ? openaiImages({ apiKey: env.OPENAI_API_KEY, model: env.AI_IMAGE_MODEL ?? "gpt-image-2.5-flare" }) : null,
     costEstimator: env.ANTHROPIC_API_KEY ? claudeCost({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL }) : null,
     auth: createAuth({
       db,

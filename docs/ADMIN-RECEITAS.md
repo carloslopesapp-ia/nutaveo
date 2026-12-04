@@ -24,7 +24,7 @@ Analogia: cada país tem a sua despensa (a tabela oficial). Uma receita só abre
 7. **Custo**: Claude (com pesquisa na web) procura preços de supermercado no país, devolve intervalo, moeda do país, fontes (links) e data. Sem fontes https não guarda nada.
 
 ## Para ligar em produção (Carlos)
-1. Segredo `OPENAI_API_KEY` na API (Cloudflare → Workers → nutaveo-api → Variables and Secrets). Sem ele, "Gerar foto" responde "IA ainda não ligada". O modelo está em `AI_IMAGE_MODEL` (`wrangler.jsonc`); `gpt-image-1` aceita fundo transparente.
+1. Segredo `OPENAI_API_KEY` na API (Cloudflare → Workers → nutaveo-api → Variables and Secrets). Sem ele, "Gerar foto" responde "IA ainda não ligada". O modelo está em `AI_IMAGE_MODEL` (`wrangler.jsonc`); o modelo `gpt-image-1` foi desligado pela OpenAI em 23-10-2026; usamos `gpt-image-2.5-flare`, que aceita fundo transparente (PNG).
 2. O custo usa o `ANTHROPIC_API_KEY` que já existe (precisa da pesquisa na web ativa na conta Anthropic).
 3. Correr as migrações 0009 e 0010 no Neon.
 4. Custos: cada foto e cada pesquisa de custo gasta créditos das contas OpenAI e Anthropic.
