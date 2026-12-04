@@ -1196,5 +1196,12 @@
   "admin.rb.costAsk": "¿Quieres buscar en otro supermercado?",
   "admin.rb.costTryOther": "Buscar en este",
   "admin.rb.err.store_taken": "Ya existe este supermercado en este país.",
-  "admin.rb.err.price_not_found": "No he encontrado precios en ese supermercado."
+  "admin.rb.err.price_not_found": "No he encontrado precios en ese supermercado.",
+  "admin.rb.pdf": "Generar PDF (A4)",
+  "admin.rb.pdfHint": "Abre la impresión: elige «Guardar como PDF».",
+  "admin.rb.pdfServings": "{n} raciones",
+  "admin.rb.pdfPrep": "Preparación {n} min",
+  "admin.rb.pdfCook": "Cocción {n} min",
+  "admin.rb.pdfCost": "Coste aprox. {min} – {max}",
+  "admin.rb.pdfDisclaimer": "Información educativa. No sustituye al médico ni al nutricionista."
 }

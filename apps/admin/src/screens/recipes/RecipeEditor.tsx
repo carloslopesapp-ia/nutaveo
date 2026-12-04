@@ -1,12 +1,13 @@
 /** Editor de uma receita: país → categoria → título → porções → ingredientes → nutrientes → passos → foto → custo → etiquetas. */
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Loader2, Trash2 } from "lucide-react";
+import { ArrowLeft, FileDown, Loader2, Trash2 } from "lucide-react";
 import { RECIPE_LIMITS_ADMIN, type AdminRecipe, type Country } from "@nutaveo/domain";
 import { api } from "@/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, Field, Select, Textarea } from "@/components/form";
-import { useT } from "@/i18n";
+import { useLocale, useT } from "@/i18n";
+import { printRecipeSheet } from "@/lib/recipePdf";
 import { countries, countryKey, useCategories, useErrorText } from "./shared";
 import { DifficultyBars } from "./DifficultyBars";
 import { Highlights } from "./Highlights";
@@ -22,6 +23,7 @@ export type EditorApi = { recipe: AdminRecipe; reload: () => Promise<void>; run:
 
 export function RecipeEditor({ id }: { id: string }) {
   const t = useT();
+  const { locale } = useLocale();
   const errText = useErrorText();
   const { categories, name } = useCategories();
   const [recipe, setRecipe] = useState<AdminRecipe | null>(null);
@@ -93,6 +95,9 @@ export function RecipeEditor({ id }: { id: string }) {
         </Button>
         <span className={`rounded-full px-2 py-0.5 text-xs ${recipe.status === "published" ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{t(`admin.rb.status.${recipe.status}`)}</span>
         <div className="ml-auto flex gap-2">
+          <Button variant="outline" disabled={recipe.ingredients.length === 0} onClick={() => printRecipeSheet(recipe, t, locale)} title={t("admin.rb.pdfHint")}>
+            <FileDown /> {t("admin.rb.pdf")}
+          </Button>
           <Button variant="outline" onClick={togglePublish}>
             {recipe.status === "published" ? t("admin.rb.unpublish") : t("admin.rb.publish")}
           </Button>
