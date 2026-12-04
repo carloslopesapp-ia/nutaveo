@@ -92,6 +92,13 @@
       "when": 1796401593310,
       "tag": "0012_etiquetas_das_receitas",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796405780390,
+      "tag": "0013_descricao_e_temperos",
+      "breakpoints": true
     }
   ]
 }

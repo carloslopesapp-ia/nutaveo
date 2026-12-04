@@ -286,6 +286,38 @@ describe("receitas no painel: foto e custo", () => {
     expect((await a.json("PUT", "/admin/recipe-tags/pork", { names, words: "" })).status).toBe(404);
   });
 
+  it("descrição, dentes/folhas nos ingredientes e temperos com medida (q.b. incluído)", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { description: "x".repeat(601) })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { description: "  Um prato leve para o verão.  " })).status).toBe(200);
+    // Dente de alho: 3 dentes de 4 g = 12 g; q.b. não serve para ingredientes (sem gramas).
+    const garlic = (await find(a, "PT", "alho"))[0]!;
+    expect((await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: garlic.code, qty: 3, unit: "clove" })).status).toBe(400);
+    expect((await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: garlic.code, qty: 1, unit: "qb" })).status).toBe(400);
+    const ok = await a.json<{ grams: number }>("POST", `/admin/recipes/${id}/ingredients`, { code: garlic.code, qty: 3, unit: "clove", unitGrams: 4 });
+    expect(ok.body.grams).toBe(12);
+    // Temperos
+    expect((await a.json("POST", `/admin/recipes/${id}/seasonings`, { name: "Sal", unit: "qb" })).status).toBe(200);
+    expect((await a.json("POST", `/admin/recipes/${id}/seasonings`, { name: "Folhas de louro", qty: 2, unit: "leaf" })).status).toBe(200);
+    expect((await a.json("POST", `/admin/recipes/${id}/seasonings`, { name: "Pimenta", unit: "tsp" })).status).toBe(400);
+    expect((await a.json("POST", `/admin/recipes/${id}/seasonings`, { name: "", unit: "qb" })).status).toBe(400);
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.description).toBe("Um prato leve para o verão.");
+    expect(r.seasonings.map((x) => [x.name, x.qty, x.unit])).toEqual([["Sal", 0, "qb"], ["Folhas de louro", 2, "leaf"]]);
+    expect(r.imageBrief).toContain("Sal, Folhas de louro");
+    // Temperos não entram nas contas: só o alho conta
+    expect(r.ingredients).toHaveLength(1);
+    const louro = r.seasonings[1]!;
+    expect((await a.json("PUT", `/admin/recipes/${id}/seasonings/${louro.id}`, { qty: 3 })).status).toBe(200);
+    expect((await a.json("PUT", `/admin/recipes/${id}/seasonings/${louro.id}`, { unit: "qb" })).status).toBe(200);
+    expect((await a.json("DELETE", `/admin/recipes/${id}/seasonings/${r.seasonings[0]!.id}`)).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.seasonings).toHaveLength(1);
+    expect(r.seasonings[0]).toMatchObject({ name: "Folhas de louro", qty: 0, unit: "qb" });
+    expect((await a.json("DELETE", `/admin/recipes/${id}/seasonings/nao-existe`)).status).toBe(404);
+  });
+
   it("custo: corrigir a ligação de uma fonte ou tirá-la (os totais não mudam)", async () => {
     const a = await admin({ costEstimator: fakeCost() });
     const id = await newRecipe(a, "PT");

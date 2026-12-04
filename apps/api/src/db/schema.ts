@@ -523,6 +523,8 @@ export const recipe = pgTable(
       .notNull()
       .references(() => recipeCategory.id, { onDelete: "restrict" }),
     title: text("title").notNull(),
+    /** Descrição curta por baixo do título. */
+    description: text("description").notNull().default(""),
     status: text("status").notNull().default("draft"),
     servings: integer("servings").notNull().default(2),
     /** 1 (muito fácil) a 5 (difícil). */
@@ -591,4 +593,20 @@ export const recipeStep = pgTable(
     text: text("text").notNull(),
   },
   (t) => [index("recipe_step_recipe_idx").on(t.recipeId, t.position)],
+);
+
+/** Temperos de uma receita: nome livre + medida (não vêm da tabela nutricional nem entram nas contas). */
+export const recipeSeasoning = pgTable(
+  "recipe_seasoning",
+  {
+    id: text("id").primaryKey(),
+    recipeId: text("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    name: text("name").notNull(),
+    qty: real("qty").notNull().default(0),
+    unit: text("unit").notNull().default("qb"),
+  },
+  (t) => [index("recipe_seasoning_recipe_idx").on(t.recipeId, t.position)],
 );

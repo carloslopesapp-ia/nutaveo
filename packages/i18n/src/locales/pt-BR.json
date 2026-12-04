@@ -1165,5 +1165,18 @@
   "admin.rb.tagBuiltin": "de origem",
   "admin.rb.tagCount": "{n} receitas",
   "admin.rb.tagDeleteConfirm": "Apagar a etiqueta «{name}»? Ela sai de todas as receitas que a usam.",
-  "admin.rb.err.builtin": "As etiquetas de origem não se apagam. Você pode mudar o nome e as palavras."
+  "admin.rb.err.builtin": "As etiquetas de origem não se apagam. Você pode mudar o nome e as palavras.",
+  "admin.rb.description": "Descrição",
+  "admin.rb.descriptionPh": "Uma ou duas frases que apresentam o prato (aparece abaixo do título).",
+  "admin.rb.highlights": "Totais do prato",
+  "admin.rb.hlTotal": "Total do prato",
+  "admin.rb.hlPerServing": "por porção",
+  "admin.rb.seasonings": "Temperos",
+  "admin.rb.seasoningsHint": "Sal, alho, louro… Escreva o tempero e a medida ao lado. Não entram nas contas nutricionais.",
+  "admin.rb.seasoningName": "Tempero",
+  "admin.rb.seasoningPh": "Ex.: sal, pimenta, folhas de louro",
+  "admin.rb.noSeasonings": "Ainda sem temperos.",
+  "admin.rb.unit.clove": "dente(s)",
+  "admin.rb.unit.leaf": "folha(s)",
+  "admin.rb.unit.qb": "q.b. (quanto baste)"
 }

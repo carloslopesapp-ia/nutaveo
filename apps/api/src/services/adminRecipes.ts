@@ -28,7 +28,7 @@ import type { Db } from "../db/client";
 import { schema } from "../db/client";
 import type { PhotoStore } from "../storage/photos";
 
-const { recipe, recipeIngredient, recipeStep, recipeTag, foodComposition } = schema;
+const { recipe, recipeIngredient, recipeSeasoning, recipeStep, recipeTag, foodComposition } = schema;
 
 export const imageExts: Record<string, string> = { "image/png": "png", "image/webp": "webp", "image/jpeg": "jpg" };
 export const imageKeyFor = (id: string, ext: string) => `recipe-db/${id}.${ext}`;
@@ -89,8 +89,9 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
   const [r] = await db.select().from(recipe).where(eq(recipe.id, id));
   if (!r) return null;
   const country = r.country as Country;
-  const [lines, steps] = await Promise.all([
+  const [lines, seasoningRows, steps] = await Promise.all([
     db.select().from(recipeIngredient).where(eq(recipeIngredient.recipeId, id)).orderBy(asc(recipeIngredient.position)),
+    db.select().from(recipeSeasoning).where(eq(recipeSeasoning.recipeId, id)).orderBy(asc(recipeSeasoning.position)),
     db.select().from(recipeStep).where(eq(recipeStep.recipeId, id)).orderBy(asc(recipeStep.position)),
   ]);
   const codes = [...new Set(lines.map((l) => l.foodCode))];
@@ -143,6 +144,7 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
     country,
     categoryId: r.categoryId,
     title: r.title,
+    description: r.description,
     status: r.status as RecipeStatus,
     servings: r.servings,
     difficulty: r.difficulty as DifficultyLevel,
@@ -154,6 +156,7 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
     imageKey: hasImage ? r.imageKey : null,
     hasCandidate,
     ingredients,
+    seasonings: seasoningRows.map((x) => ({ id: x.id, position: x.position, name: x.name, qty: x.qty, unit: (isIngredientUnit(x.unit) ? x.unit : "qb") as IngredientUnit })),
     steps: steps.map((s) => ({ id: s.id, position: s.position, text: s.text })),
     nutrition,
     tags: { auto, add, remove, final: finalTags(auto, add, remove, order), catalog: catalog.map((t) => ({ key: t.key, names: t.names })) },
@@ -167,6 +170,7 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
       ingredients: ingredients.map((i) => ({ name: i.name, grams: i.grams })),
       steps: steps.map((s) => s.text),
       userPrompt: r.imagePrompt,
+      seasonings: seasoningRows.map((x) => x.name),
     }),
   };
 }

@@ -24,8 +24,11 @@ export const recipeLocale = (country: Country): MarketLocale => markets[country]
 // ---------- Unidades dos ingredientes ----------
 
 /** Unidades que se podem usar numa receita. As contas nutricionais usam sempre gramas (ver toGrams). */
-export const ingredientUnits = ["g", "un", "kg", "oz", "lb", "ml", "cl", "dl", "l", "floz", "tsp", "tbsp", "cup"] as const;
+export const ingredientUnits = ["g", "un", "clove", "leaf", "qb", "kg", "oz", "lb", "ml", "cl", "dl", "l", "floz", "tsp", "tbsp", "cup"] as const;
 export type IngredientUnit = (typeof ingredientUnits)[number];
+/** Unidades "contadas" (ovo, dente de alho, folha de louro): precisam do peso de 1 unidade para dar gramas. */
+export const countUnits: readonly IngredientUnit[] = ["un", "clove", "leaf"];
+export const isCountUnit = (u: string) => (countUnits as readonly string[]).includes(u);
 export const isIngredientUnit = (v: string): v is IngredientUnit => (ingredientUnits as readonly string[]).includes(v);
 
 /** Unidades de líquidos (mostram-se juntas no seletor). */
@@ -36,6 +39,9 @@ export const isLiquidUnit = (u: IngredientUnit) => liquidUnits.includes(u);
 const unitSize: Record<IngredientUnit, { kind: "mass" | "volume"; size: number }> = {
   g: { kind: "mass", size: 1 },
   un: { kind: "mass", size: 0 }, // peso de 1 unidade vem do ingrediente (unitGrams)
+  clove: { kind: "mass", size: 0 }, // dente (de alho)
+  leaf: { kind: "mass", size: 0 }, // folha (de louro, hortelã...)
+  qb: { kind: "mass", size: 0 }, // q.b. (quanto baste): sem quantidade, só nos temperos
   kg: { kind: "mass", size: 1000 },
   oz: { kind: "mass", size: 28.3495 },
   lb: { kind: "mass", size: 453.592 },
@@ -51,7 +57,7 @@ const unitSize: Record<IngredientUnit, { kind: "mass" | "volume"; size: number }
 
 /** Unidades mais usadas por país (a primeira de cada tipo fica à cabeça do seletor). */
 export const preferredUnits = (country: Country): IngredientUnit[] =>
-  country === "US" ? ["g", "un", "oz", "lb", "cup", "tbsp", "tsp", "floz", "ml", "kg", "cl", "dl", "l"] : ["g", "un", "kg", "ml", "dl", "cl", "l", "tbsp", "tsp", "cup", "oz", "lb", "floz"];
+  country === "US" ? ["g", "un", "clove", "leaf", "qb", "oz", "lb", "cup", "tbsp", "tsp", "floz", "ml", "kg", "cl", "dl", "l"] : ["g", "un", "clove", "leaf", "qb", "kg", "ml", "dl", "cl", "l", "tbsp", "tsp", "cup", "oz", "lb", "floz"];
 
 /**
  * Densidade (g por ml) para passar volume a gramas: óleos e azeites pesam menos que a água (≈0,92);
@@ -62,16 +68,19 @@ export function densityOf(name: string, subject: string): number {
 }
 
 /** Peso sugerido de 1 unidade (g) para alimentos que se contam, como o ovo. 0 = sem sugestão. */
-export function suggestedUnitGrams(name: string): number {
-  return /\bovos?\b|\beggs?\b|\bhuevos?\b/i.test(name) ? 50 : 0;
+export function suggestedUnitGrams(name: string, unit: string = "un"): number {
+  if (unit === "un") return /\bovos?\b|\beggs?\b|\bhuevos?\b/i.test(name) ? 50 : 0;
+  if (unit === "clove") return /\balhos?\b|\bgarlic\b|\bajos?\b/i.test(name) ? 4 : 0;
+  return 0;
 }
 
 /**
  * Quantidade e unidade → gramas (arredondado a 0,1 g).
- * Em "un" (unidade, ex.: 2 ovos) conta o peso de 1 unidade (unitGrams).
+ * Em "un", dente ou folha (ex.: 2 ovos) conta o peso de 1 unidade (unitGrams).
  */
 export function toGrams(qty: number, unit: IngredientUnit, density = 1, unitGrams = 0): number {
-  if (unit === "un") return Math.round(qty * unitGrams * 10) / 10;
+  if (isCountUnit(unit)) return Math.round(qty * unitGrams * 10) / 10;
+  if (unit === "qb") return 0;
   const u = unitSize[unit];
   return Math.round(qty * u.size * (u.kind === "volume" ? density : 1) * 10) / 10;
 }
@@ -94,6 +103,9 @@ export const RECIPE_LIMITS_ADMIN = {
   titleMax: 120,
   stepMax: 800,
   promptMax: 600,
+  descriptionMax: 600,
+  seasoningsMax: 30,
+  seasoningNameMax: 80,
 } as const;
 
 // ---------- Nutrientes ----------
@@ -277,6 +289,9 @@ export type AdminCategory = {
 
 export type AdminFoodHit = { source: FoodTableSource; code: string; name: string; subject: string; energyKcal: number | null };
 
+/** Tempero (sal, alho, louro...): texto livre com a medida ao lado; não entra nas contas nutricionais. */
+export type AdminSeasoning = { id: string; position: number; name: string; qty: number; unit: IngredientUnit };
+
 export type AdminRecipeIngredient = {
   id: string;
   position: number;
@@ -313,12 +328,15 @@ export type AdminRecipeListItem = {
 };
 
 export type AdminRecipe = AdminRecipeListItem & {
+  /** Descrição curta, por baixo do título. */
+  description: string;
   prepMin: number;
   cookMin: number;
   imagePrompt: string;
   imageKey: string | null;
   hasCandidate: boolean;
   ingredients: AdminRecipeIngredient[];
+  seasonings: AdminSeasoning[];
   steps: AdminRecipeStep[];
   nutrition: NutritionResult;
   tags: { auto: RecipeTag[]; add: RecipeTag[]; remove: RecipeTag[]; final: RecipeTag[]; catalog: { key: string; names: Record<MarketLocale, string> }[] };
@@ -338,6 +356,7 @@ export function imageBrief(args: {
   ingredients: { name: string; grams: number }[];
   steps: string[];
   userPrompt: string;
+  seasonings?: string[];
 }): string {
   const per = args.ingredients.map((i) => `${i.name}: ${Math.round((i.grams / args.servings) * 10) / 10} g`).join("; ");
   const style = args.userPrompt.trim()
@@ -346,6 +365,7 @@ export function imageBrief(args: {
   return [
     `Photorealistic food photo of ONE individual serving of "${args.title}" (the recipe makes ${args.servings} servings).`,
     `Quantities on the plate for ONE person: ${per}.`,
+    args.seasonings?.length ? `Seasoned with (do not show as separate piles): ${args.seasonings.join(", ")}.` : "",
     args.steps.length ? `How it is prepared: ${args.steps.join(" ").slice(0, 700)}` : "",
     `Show only the food on the plate, with realistic proportions between the ingredients.`,
     style,

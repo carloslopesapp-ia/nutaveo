@@ -5,11 +5,13 @@ import { RECIPE_LIMITS_ADMIN, type AdminRecipe, type Country } from "@nutaveo/do
 import { api } from "@/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, Field, Select } from "@/components/form";
+import { Card, Field, Select, Textarea } from "@/components/form";
 import { useT } from "@/i18n";
 import { countries, countryKey, useCategories, useErrorText } from "./shared";
 import { DifficultyBars } from "./DifficultyBars";
+import { Highlights } from "./Highlights";
 import { Ingredients } from "./Ingredients";
+import { Seasonings } from "./Seasonings";
 import { Nutrition } from "./Nutrition";
 import { Steps } from "./Steps";
 import { Photo } from "./Photo";
@@ -25,14 +27,14 @@ export function RecipeEditor({ id }: { id: string }) {
   const [recipe, setRecipe] = useState<AdminRecipe | null>(null);
   const [missing, setMissing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState({ country: "PT" as Country, categoryId: "", title: "", servings: 2, difficulty: 1, prepMin: 0, cookMin: 0 });
+  const [form, setForm] = useState({ country: "PT" as Country, categoryId: "", title: "", description: "", servings: 2, difficulty: 1, prepMin: 0, cookMin: 0 });
   const [saved, setSaved] = useState(false);
 
   const reload = useCallback(async () => {
     try {
       const r = await api<AdminRecipe>("GET", `/admin/recipes/${id}`);
       setRecipe(r);
-      setForm({ country: r.country, categoryId: r.categoryId, title: r.title, servings: r.servings, difficulty: r.difficulty, prepMin: r.prepMin, cookMin: r.cookMin });
+      setForm({ country: r.country, categoryId: r.categoryId, title: r.title, description: r.description, servings: r.servings, difficulty: r.difficulty, prepMin: r.prepMin, cookMin: r.cookMin });
     } catch {
       setMissing(true);
     }
@@ -61,7 +63,7 @@ export function RecipeEditor({ id }: { id: string }) {
   if (missing) return <p className="text-sm text-destructive">{t("admin.rb.notFound")}</p>;
   if (!recipe) return <Loader2 className="mx-auto mt-10 size-6 animate-spin text-primary" />;
 
-  const dirty = form.country !== recipe.country || form.categoryId !== recipe.categoryId || form.title !== recipe.title || form.servings !== recipe.servings || form.difficulty !== recipe.difficulty || form.prepMin !== recipe.prepMin || form.cookMin !== recipe.cookMin;
+  const dirty = form.country !== recipe.country || form.categoryId !== recipe.categoryId || form.title !== recipe.title || form.description !== recipe.description || form.servings !== recipe.servings || form.difficulty !== recipe.difficulty || form.prepMin !== recipe.prepMin || form.cookMin !== recipe.cookMin;
   const countryLocked = recipe.ingredients.length > 0;
   const ctx: EditorApi = { recipe, reload, run, error };
   const num = (v: string, max: number) => Math.min(max, Math.max(0, Math.floor(Number(v) || 0)));
@@ -129,6 +131,10 @@ export function RecipeEditor({ id }: { id: string }) {
           <Field label={t("admin.rb.title")} className="md:col-span-2">
             <Input value={form.title} maxLength={RECIPE_LIMITS_ADMIN.titleMax} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           </Field>
+          <Field label={t("admin.rb.description")} className="md:col-span-4">
+            <Textarea value={form.description} maxLength={RECIPE_LIMITS_ADMIN.descriptionMax} placeholder={t("admin.rb.descriptionPh")} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+            <span className="text-xs text-muted-foreground">{form.description.length}/{RECIPE_LIMITS_ADMIN.descriptionMax}</span>
+          </Field>
           <Field label={t("admin.rb.servings")}>
             <Input type="number" min={1} max={RECIPE_LIMITS_ADMIN.servingsMax} value={form.servings} onChange={(e) => setForm({ ...form, servings: Math.max(1, num(e.target.value, RECIPE_LIMITS_ADMIN.servingsMax)) })} />
           </Field>
@@ -151,7 +157,9 @@ export function RecipeEditor({ id }: { id: string }) {
         </div>
       </Card>
 
+      <Highlights recipe={recipe} />
       <Ingredients ctx={ctx} servings={form.servings} />
+      <Seasonings ctx={ctx} />
       <Nutrition recipe={recipe} />
       <Steps ctx={ctx} />
       <Photo ctx={ctx} />
