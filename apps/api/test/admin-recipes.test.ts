@@ -440,3 +440,14 @@ describe("receitas no painel: foto e custo", () => {
     expect(left.rows[0]!.n).toBe(0);
   });
 });
+
+describe("gravar tempos e dificuldade", () => {
+  it("o formulário completo do editor grava e volta a ler igual", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    const form = { country: "PT", categoryId: "cat_traditional", title: "Arroz", description: "Simples", servings: 3, difficulty: 4, prepMin: 20, cookMin: 35 };
+    expect((await a.json("PUT", `/admin/recipes/${id}`, form)).status).toBe(200);
+    const r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect([r.servings, r.difficulty, r.prepMin, r.cookMin]).toEqual([3, 4, 20, 35]);
+  });
+});
