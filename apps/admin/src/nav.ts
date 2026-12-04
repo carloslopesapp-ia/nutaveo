@@ -6,12 +6,21 @@ import type { MessageKey } from "@nutaveo/i18n";
 import type { MediaKind } from "@nutaveo/domain";
 import { BookOpen, ChefHat, Dumbbell, FlaskConical, House, Lightbulb, Recycle, ShieldAlert, Table2, Users, Wallet, type LucideIcon } from "lucide-react";
 
-export type Page = { path: string; title: MessageKey; media?: MediaKind };
+export type Page = { path: string; title: MessageKey; media?: MediaKind; screen?: "recipes" | "categories" };
 export type Section = { key: string; title: MessageKey; icon: LucideIcon; pages: Page[] };
 
 /** Grupo "Conteúdos": secções com submenus. Sem páginas = "em breve". */
 export const contentSections: Section[] = [
-  { key: "recipes", title: "admin.recipes", icon: ChefHat, pages: [{ path: "recipes/media", title: "admin.media", media: "recipes" }] },
+  {
+    key: "recipes",
+    title: "admin.recipes",
+    icon: ChefHat,
+    pages: [
+      { path: "recipes/list", title: "admin.rb.menuList", screen: "recipes" },
+      { path: "recipes/categories", title: "admin.rb.menuCategories", screen: "categories" },
+      { path: "recipes/media", title: "admin.media", media: "recipes" },
+    ],
+  },
   { key: "exercises", title: "admin.exercises", icon: Dumbbell, pages: [{ path: "exercises/media", title: "admin.media", media: "exercises" }] },
   { key: "waste", title: "admin.waste", icon: Recycle, pages: [{ path: "waste/media", title: "admin.media", media: "waste" }] },
   { key: "tips", title: "admin.tips", icon: Lightbulb, pages: [] },
@@ -31,6 +40,11 @@ export const homeIcon = House;
 
 /** O que está no endereço: secção + página, ou "em breve". */
 export function resolve(path: string): { section?: Section; page?: Page; soon?: MessageKey } {
+  // O editor de uma receita vive dentro de "Receitas > Lista".
+  if (path.startsWith("recipes/edit/")) {
+    const section = contentSections.find((s) => s.key === "recipes")!;
+    return { section, page: section.pages[0] };
+  }
   for (const s of contentSections) {
     const page = s.pages.find((p) => p.path === path);
     if (page) return { section: s, page };

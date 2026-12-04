@@ -19,3 +19,5 @@ Analogia: até aqui o menu do restaurante estava impresso (conteúdo no código)
 ## Próximas fases
 2. 1.º conteúdo na base de dados (Neon) com criar/editar/rascunho/publicar e 5 idiomas.
 3. Exercícios, dicas e desperdício. 4. Dicionário, perigos e aditivos (campo "revisto por profissional"). 5. Consulta: tabelas, utilizadores, pagamentos.
+
+## Fase 2 (receitas): ver [ADMIN-RECEITAS.md](ADMIN-RECEITAS.md)

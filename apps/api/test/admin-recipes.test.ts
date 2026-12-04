@@ -1,0 +1,254 @@
+/** Painel admin: receitas por país. Regra de ouro: ingredientes só da tabela do país da receita. */
+import { describe, expect, it } from "vitest";
+import type { AdminCategory, AdminFoodHit, AdminRecipe } from "@nutaveo/domain";
+import { fakeImages } from "../src/ai/images";
+import { linkFrom, setup } from "./helpers";
+
+const carlos = { name: "Carlos", email: "admin@example.com", password: "uma-frase-segura-123", locale: "pt-PT" };
+const ana = { name: "Ana", email: "ana@example.com", password: "uma-frase-segura-123", locale: "pt-PT" };
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2]);
+
+async function admin(opts: Parameters<typeof setup>[0] = {}) {
+  const ctx = await setup({ adminEmails: ["admin@example.com"], ...opts });
+  const b = ctx.browser();
+  await b.req("POST", "/auth/sign-up/email", carlos);
+  const link = new URL(linkFrom(ctx.outbox.at(-1)!));
+  await b.req("GET", link.pathname + link.search);
+  const json = async <T>(method: string, path: string, body?: unknown) => {
+    const res = await b.req(method, path, body);
+    return { status: res.status, body: (await res.json().catch(() => null)) as T };
+  };
+  return { ctx, b, json };
+}
+
+type Admin = Awaited<ReturnType<typeof admin>>;
+const find = async (a: Admin, country: string, q: string) => (await a.json<{ foods: AdminFoodHit[] }>("GET", `/admin/foods?country=${country}&q=${encodeURIComponent(q)}`)).body.foods;
+const newRecipe = async (a: Admin, country: string, title = "Arroz simples", servings = 2) => {
+  const r = await a.json<{ id: string }>("POST", "/admin/recipes", { country, categoryId: "cat_traditional", title, servings });
+  expect(r.status).toBe(200);
+  return r.body.id;
+};
+
+describe("receitas no painel: acesso e categorias", () => {
+  it("só o admin entra", async () => {
+    const ctx = await setup({ adminEmails: ["admin@example.com"] });
+    const b = ctx.browser();
+    expect((await b.req("GET", "/admin/recipes")).status).toBe(401);
+    await b.req("POST", "/auth/sign-up/email", ana);
+    const link = new URL(linkFrom(ctx.outbox.at(-1)!));
+    await b.req("GET", link.pathname + link.search);
+    expect((await b.req("GET", "/admin/recipes")).status).toBe(403);
+    expect((await b.req("POST", "/admin/recipe-categories", {})).status).toBe(403);
+  });
+
+  it("CRUD de categorias; não apaga uma categoria em uso", async () => {
+    const a = await admin();
+    const list = await a.json<{ categories: AdminCategory[] }>("GET", "/admin/recipe-categories");
+    expect(list.body.categories.map((c) => c.slug)).toContain("vegan");
+    const names = { "pt-PT": "Raw", "pt-BR": "Raw", "es-ES": "Crudo", "en-GB": "Raw", "en-US": "Raw" };
+    const created = await a.json<{ id: string }>("POST", "/admin/recipe-categories", { slug: "raw", names });
+    expect(created.status).toBe(200);
+    expect((await a.json("POST", "/admin/recipe-categories", { slug: "raw", names })).status).toBe(409);
+    expect((await a.json("POST", "/admin/recipe-categories", { slug: "x", names: { "pt-PT": "só um idioma" } })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/recipe-categories/${created.body.id}`, { slug: "raw", names: { ...names, "pt-PT": "Crus" } })).status).toBe(200);
+    const rec = await a.json<{ id: string }>("POST", "/admin/recipes", { country: "PT", categoryId: created.body.id, title: "Salada", servings: 1 });
+    expect((await a.json("DELETE", `/admin/recipe-categories/${created.body.id}`)).status).toBe(409);
+    await a.json("DELETE", `/admin/recipes/${rec.body.id}`);
+    expect((await a.json("DELETE", `/admin/recipe-categories/${created.body.id}`)).status).toBe(200);
+  });
+});
+
+describe("receitas no painel: ingredientes só do país", () => {
+  it("a pesquisa devolve só a tabela do país (sem acentos)", async () => {
+    const a = await admin();
+    const pt = await find(a, "PT", "arroz");
+    expect(pt.length).toBeGreaterThan(0);
+    expect(pt.every((f) => f.source === "insa")).toBe(true);
+    const pao = await find(a, "PT", "pao");
+    expect(pao.some((f) => /pão/i.test(f.name))).toBe(true);
+    expect((await find(a, "GB", "rice")).every((f) => f.source === "cofid")).toBe(true);
+    expect((await find(a, "US", "rice")).every((f) => f.source === "usda")).toBe(true);
+    expect((await find(a, "BR", "arroz")).every((f) => f.source === "taco")).toBe(true);
+    expect((await find(a, "ES", "arroz")).every((f) => f.source === "efsa")).toBe(true);
+    expect(await find(a, "PT", "a")).toEqual([]);
+    expect((await a.json("GET", "/admin/foods?country=XX&q=arroz")).status).toBe(400);
+  });
+
+  it("recusa ingredientes de outro país e alimentos que não existem", async () => {
+    const a = await admin();
+    const ukFood = (await find(a, "GB", "olive oil"))[0]!;
+    const ptFood = (await find(a, "PT", "azeite"))[0]!;
+    const id = await newRecipe(a, "PT");
+    // Código do Reino Unido numa receita de Portugal: o código não existe na tabela INSA.
+    expect((await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: ukFood.code, grams: 10 })).status).toBe(422);
+    // Mesmo pedindo a tabela do Reino Unido à força.
+    const forced = await a.json<{ error: string; expected: string }>("POST", `/admin/recipes/${id}/ingredients`, { source: "cofid", code: ukFood.code, grams: 10 });
+    expect(forced.status).toBe(422);
+    expect(forced.body).toMatchObject({ error: "wrong_table", expected: "insa" });
+    expect((await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: "nao-existe", grams: 10 })).status).toBe(422);
+    expect((await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: ptFood.code, grams: 0 })).status).toBe(400);
+    expect((await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: ptFood.code, grams: 15 })).status).toBe(200);
+  });
+
+  it("não deixa mudar de país depois de haver ingredientes", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { country: "BR" })).status).toBe(200);
+    const food = (await find(a, "BR", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, grams: 100 });
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { country: "US" })).status).toBe(409);
+  });
+});
+
+describe("receitas no painel: nutrientes, etiquetas, passos", () => {
+  it("soma os nutrientes (total e por porção) com vitaminas e minerais; n/d quando a tabela não mede", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "GB", "Rice", 2);
+    const rice = (await find(a, "GB", "rice"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: rice.code, grams: 300 });
+    const r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    const n = r.nutrition;
+    expect(n.energyKcal.total).toBeGreaterThan(0);
+    expect(n.energyKcal.perServing).toBeCloseTo(n.energyKcal.total! / 2, 1);
+    expect(n.vitaminCMg.total).not.toBeNull();
+    expect(n.thiaminMg.total).not.toBeNull();
+    expect(n.vitaminKUg.missing).toBeGreaterThanOrEqual(0);
+    expect(r.ingredients[0]!.energyKcal).toBe(Math.round(n.energyKcal.total!));
+  });
+
+  it("etiquetas calculadas dos ingredientes, editáveis à mão", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT", "Omelete de queijo");
+    const egg = (await find(a, "PT", "ovo")).find((f) => f.subject === "eggs");
+    const cheese = (await find(a, "PT", "queijo"))[0]!;
+    expect(egg).toBeTruthy();
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: egg!.code, grams: 120 });
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: cheese.code, grams: 40 });
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.tags.auto).toEqual(expect.arrayContaining(["egg", "lactose", "animal"]));
+    expect(r.tags.final).toContain("lactose");
+    await a.json("PUT", `/admin/recipes/${id}`, { tagsRemove: ["lactose"], tagsAdd: ["gluten", "nao-existe"] });
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.tags.final).not.toContain("lactose");
+    expect(r.tags.final).toContain("gluten");
+    expect(r.tags.add).toEqual(["gluten"]);
+  });
+
+  it("passos: criar, editar, reordenar, apagar", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    const ids: string[] = [];
+    for (const text of ["Lavar", "Cozer", "Servir"]) ids.push((await a.json<{ id: string }>("POST", `/admin/recipes/${id}/steps`, { text })).body.id);
+    expect((await a.json("POST", `/admin/recipes/${id}/steps`, { text: "  " })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/recipes/${id}/steps/${ids[1]}`, { text: "Cozer 20 min" })).status).toBe(200);
+    expect((await a.json("PUT", `/admin/recipes/${id}/steps-order`, { ids: [ids[2], ids[0], ids[1]] })).status).toBe(200);
+    expect((await a.json("PUT", `/admin/recipes/${id}/steps-order`, { ids: [ids[0]] })).status).toBe(400);
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.steps.map((s) => s.text)).toEqual(["Servir", "Lavar", "Cozer 20 min"]);
+    expect((await a.json("DELETE", `/admin/recipes/${id}/steps/${ids[0]}`)).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.steps.map((s) => [s.position, s.text])).toEqual([[0, "Servir"], [1, "Cozer 20 min"]]);
+    // Passo de outra receita não se mexe.
+    const other = await newRecipe(a, "PT", "Outra");
+    expect((await a.json("DELETE", `/admin/recipes/${other}/steps/${ids[1]}`)).status).toBe(404);
+  });
+
+  it("só publica receitas completas", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    const bad = await a.json<{ error: string; problems: string[] }>("PUT", `/admin/recipes/${id}`, { status: "published" });
+    expect(bad.status).toBe(422);
+    expect(bad.body.problems).toEqual(expect.arrayContaining(["ingredients", "steps", "time"]));
+    const food = (await find(a, "PT", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, grams: 100 });
+    await a.json("POST", `/admin/recipes/${id}/steps`, { text: "Cozer" });
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { status: "published", prepMin: 5, cookMin: 15, difficulty: 2 })).status).toBe(200);
+    const list = await a.json<{ recipes: { id: string; status: string }[] }>("GET", "/admin/recipes?country=PT&status=published");
+    expect(list.body.recipes.map((r) => r.id)).toEqual([id]);
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { difficulty: 9 })).status).toBe(400);
+  });
+});
+
+describe("receitas no painel: foto e custo", () => {
+  it("carrega ficheiro e recusa o que não é imagem", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    const put = (bytes: Uint8Array, type: string) => a.b.req("PUT", `/admin/recipes/${id}/image`, undefined, { bytes, type });
+    expect((await put(new Uint8Array([1, 2, 3]), "image/png")).status).toBe(415);
+    expect((await put(png, "image/gif")).status).toBe(415);
+    expect((await put(png, "image/png")).status).toBe(200);
+    expect(a.ctx.photos.files.has(`recipe-db/${id}.png`)).toBe(true);
+    const r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.hasImage).toBe(true);
+    const shown = await a.b.req("GET", `/admin/recipes/${id}/image`);
+    expect(shown.status).toBe(200);
+    expect(shown.headers.get("Cross-Origin-Resource-Policy")).toBe("cross-origin");
+    expect((await a.json("DELETE", `/admin/recipes/${id}/image`)).status).toBe(200);
+    expect(a.ctx.photos.files.has(`recipe-db/${id}.png`)).toBe(false);
+  });
+
+  it("IA: o pedido leva UMA porção (300 g de arroz para 2 = 150 g); só entra depois de aceite", async () => {
+    const gen = fakeImages();
+    const a = await admin({ imageGen: gen });
+    const id = await newRecipe(a, "PT", "Arroz branco", 2);
+    const food = (await find(a, "PT", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, grams: 300 });
+    const made = await a.json("POST", `/admin/recipes/${id}/image/generate`, {});
+    expect(made.status).toBe(200);
+    const prompt = gen.prompts[0]!;
+    expect(prompt).toContain("150 g");
+    expect(prompt).toContain("ONE individual serving");
+    expect(prompt).toMatch(/transparent background/);
+    expect(prompt).toMatch(/No table, no glasses, no cutlery/);
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.hasCandidate).toBe(true);
+    expect(r.hasImage).toBe(false);
+    expect((await a.json("POST", `/admin/recipes/${id}/image/accept`)).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.hasImage).toBe(true);
+    expect(r.hasCandidate).toBe(false);
+    // Com prompt do utilizador, substitui o estilo por defeito.
+    await a.json("POST", `/admin/recipes/${id}/image/generate`, { prompt: "Prato fundo, com salsa por cima" });
+    expect(gen.prompts[1]).toContain("Prato fundo, com salsa por cima");
+    expect(gen.prompts[1]).not.toMatch(/transparent background/);
+  });
+
+  it("IA desligada (sem chave): 503; sem ingredientes: 422", async () => {
+    const off = await admin({ imageGen: null, costEstimator: null });
+    const id = await newRecipe(off, "PT");
+    expect((await off.json("POST", `/admin/recipes/${id}/image/generate`, {})).status).toBe(503);
+    expect((await off.json("POST", `/admin/recipes/${id}/cost`)).status).toBe(503);
+    const on = await admin();
+    const id2 = await newRecipe(on, "PT");
+    expect((await on.json("POST", `/admin/recipes/${id2}/image/generate`, {})).status).toBe(422);
+    expect((await on.json("POST", `/admin/recipes/${id2}/cost`)).status).toBe(422);
+  });
+
+  it("custo: guarda intervalo, moeda do país, fontes e data", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "BR", "Arroz", 2);
+    const food = (await find(a, "BR", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, grams: 300 });
+    expect((await a.json("POST", `/admin/recipes/${id}/cost`)).status).toBe(200);
+    const r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.cost).toMatchObject({ minMinor: 300, maxMinor: 450, currency: "BRL" });
+    expect(r.cost!.sources[0]!.url).toMatch(/^https:\/\//);
+    expect(new Date(r.cost!.checkedAt).getTime()).toBeGreaterThan(Date.now() - 60_000);
+    await a.json("DELETE", `/admin/recipes/${id}/cost`);
+    expect((await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body.cost).toBeNull();
+  });
+
+  it("apagar a receita apaga ingredientes, passos e fotos", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    const food = (await find(a, "PT", "arroz"))[0]!;
+    await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, grams: 100 });
+    await a.json("POST", `/admin/recipes/${id}/steps`, { text: "Cozer" });
+    await a.b.req("PUT", `/admin/recipes/${id}/image`, undefined, { bytes: png, type: "image/png" });
+    expect((await a.json("DELETE", `/admin/recipes/${id}`)).status).toBe(200);
+    expect((await a.json("GET", `/admin/recipes/${id}`)).status).toBe(404);
+    expect(a.ctx.photos.files.size).toBe(0);
+    const left = await a.ctx.client.query<{ n: number }>(`select (select count(*) from recipe_ingredient)::int + (select count(*) from recipe_step)::int as n`);
+    expect(left.rows[0]!.n).toBe(0);
+  });
+});

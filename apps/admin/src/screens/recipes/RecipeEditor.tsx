@@ -1,0 +1,162 @@
+/** Editor de uma receita: país → categoria → título → porções → ingredientes → nutrientes → passos → foto → custo → etiquetas. */
+import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft, Loader2, Trash2 } from "lucide-react";
+import { RECIPE_LIMITS_ADMIN, type AdminRecipe, type Country } from "@nutaveo/domain";
+import { api } from "@/api";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, Field, Select } from "@/components/form";
+import { useT } from "@/i18n";
+import { countries, countryKey, useCategories, useErrorText } from "./shared";
+import { DifficultyBars } from "./DifficultyBars";
+import { Ingredients } from "./Ingredients";
+import { Nutrition } from "./Nutrition";
+import { Steps } from "./Steps";
+import { Photo } from "./Photo";
+import { CostCard } from "./CostCard";
+import { Tags } from "./Tags";
+
+export type EditorApi = { recipe: AdminRecipe; reload: () => Promise<void>; run: (fn: () => Promise<unknown>) => Promise<boolean>; error: string | null };
+
+export function RecipeEditor({ id }: { id: string }) {
+  const t = useT();
+  const errText = useErrorText();
+  const { categories, name } = useCategories();
+  const [recipe, setRecipe] = useState<AdminRecipe | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [form, setForm] = useState({ country: "PT" as Country, categoryId: "", title: "", servings: 2, difficulty: 1, prepMin: 0, cookMin: 0 });
+  const [saved, setSaved] = useState(false);
+
+  const reload = useCallback(async () => {
+    try {
+      const r = await api<AdminRecipe>("GET", `/admin/recipes/${id}`);
+      setRecipe(r);
+      setForm({ country: r.country, categoryId: r.categoryId, title: r.title, servings: r.servings, difficulty: r.difficulty, prepMin: r.prepMin, cookMin: r.cookMin });
+    } catch {
+      setMissing(true);
+    }
+  }, [id]);
+  useEffect(() => {
+    setRecipe(null);
+    reload();
+  }, [reload]);
+
+  /** Corre uma ação, mostra o erro em palavras e volta a ler a receita. */
+  const run = useCallback(
+    async (fn: () => Promise<unknown>) => {
+      setError(null);
+      try {
+        await fn();
+        await reload();
+        return true;
+      } catch (e) {
+        setError(errText(e));
+        return false;
+      }
+    },
+    [reload, errText],
+  );
+
+  if (missing) return <p className="text-sm text-destructive">{t("admin.rb.notFound")}</p>;
+  if (!recipe) return <Loader2 className="mx-auto mt-10 size-6 animate-spin text-primary" />;
+
+  const dirty = form.country !== recipe.country || form.categoryId !== recipe.categoryId || form.title !== recipe.title || form.servings !== recipe.servings || form.difficulty !== recipe.difficulty || form.prepMin !== recipe.prepMin || form.cookMin !== recipe.cookMin;
+  const countryLocked = recipe.ingredients.length > 0;
+  const ctx: EditorApi = { recipe, reload, run, error };
+  const num = (v: string, max: number) => Math.min(max, Math.max(0, Math.floor(Number(v) || 0)));
+
+  async function save() {
+    if (await run(() => api("PUT", `/admin/recipes/${id}`, form))) {
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
+    }
+  }
+  async function togglePublish() {
+    await run(() => api("PUT", `/admin/recipes/${id}`, { status: recipe!.status === "published" ? "draft" : "published", ...form }));
+  }
+  async function remove() {
+    if (!confirm(t("admin.rb.deleteConfirm", { title: recipe!.title }))) return;
+    await api("DELETE", `/admin/recipes/${id}`);
+    location.hash = "#/recipes/list";
+  }
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="ghost" size="sm" asChild>
+          <a href="#/recipes/list">
+            <ArrowLeft /> {t("admin.rb.back")}
+          </a>
+        </Button>
+        <span className={`rounded-full px-2 py-0.5 text-xs ${recipe.status === "published" ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{t(`admin.rb.status.${recipe.status}`)}</span>
+        <div className="ml-auto flex gap-2">
+          <Button variant="outline" onClick={togglePublish}>
+            {recipe.status === "published" ? t("admin.rb.unpublish") : t("admin.rb.publish")}
+          </Button>
+          <Button variant="ghost" size="icon" aria-label={t("admin.remove")} onClick={remove}>
+            <Trash2 />
+          </Button>
+        </div>
+      </div>
+      {error ? (
+        <p role="alert" className="rounded-2xl bg-destructive/10 p-3 text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+
+      <Card title={t("admin.rb.basics")} hint={t("admin.rb.basicsHint")}>
+        <div className="grid gap-3 md:grid-cols-4">
+          <Field label={t("admin.rb.country")}>
+            <Select value={form.country} disabled={countryLocked} onChange={(e) => setForm({ ...form, country: e.target.value as Country })}>
+              {countries.map((c) => (
+                <option key={c} value={c}>
+                  {t(countryKey(c))}
+                </option>
+              ))}
+            </Select>
+            {countryLocked ? <span className="text-xs text-muted-foreground">{t("admin.rb.countryLocked")}</span> : null}
+          </Field>
+          <Field label={t("admin.rb.category")}>
+            <Select value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value })}>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {name(c)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field label={t("admin.rb.title")} className="md:col-span-2">
+            <Input value={form.title} maxLength={RECIPE_LIMITS_ADMIN.titleMax} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+          </Field>
+          <Field label={t("admin.rb.servings")}>
+            <Input type="number" min={1} max={RECIPE_LIMITS_ADMIN.servingsMax} value={form.servings} onChange={(e) => setForm({ ...form, servings: Math.max(1, num(e.target.value, RECIPE_LIMITS_ADMIN.servingsMax)) })} />
+          </Field>
+          <Field label={t("admin.rb.prep")}>
+            <Input type="number" min={0} value={form.prepMin} onChange={(e) => setForm({ ...form, prepMin: num(e.target.value, RECIPE_LIMITS_ADMIN.minutesMax) })} />
+          </Field>
+          <Field label={t("admin.rb.cook")}>
+            <Input type="number" min={0} value={form.cookMin} onChange={(e) => setForm({ ...form, cookMin: num(e.target.value, RECIPE_LIMITS_ADMIN.minutesMax) })} />
+          </Field>
+          <div className="flex flex-col gap-1 text-sm">
+            <span className="text-xs font-medium text-muted-foreground">{t("admin.rb.difficultyLabel")}</span>
+            <DifficultyBars level={form.difficulty} onPick={(n) => setForm({ ...form, difficulty: n })} />
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <Button onClick={save} disabled={!dirty || !form.title.trim()}>
+            {t("admin.rb.save")}
+          </Button>
+          {saved ? <span className="text-sm text-primary">{t("admin.rb.saved")}</span> : null}
+        </div>
+      </Card>
+
+      <Ingredients ctx={ctx} servings={form.servings} />
+      <Nutrition recipe={recipe} />
+      <Steps ctx={ctx} />
+      <Photo ctx={ctx} />
+      <CostCard ctx={ctx} />
+      <Tags ctx={ctx} />
+    </>
+  );
+}

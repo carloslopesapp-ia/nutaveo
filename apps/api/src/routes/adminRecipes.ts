@@ -1,0 +1,427 @@
+/**
+ * Painel admin: categorias e receitas por país (CRUD).
+ *
+ * GET/POST        /admin/recipe-categories            PUT/DELETE /admin/recipe-categories/:id
+ * GET             /admin/foods?country=PT&q=arroz     ingredientes: só a tabela oficial desse país
+ * GET/POST        /admin/recipes                      GET/PUT/DELETE /admin/recipes/:id
+ * POST            /admin/recipes/:id/ingredients      PUT/DELETE .../ingredients/:ingId
+ * POST            /admin/recipes/:id/steps            PUT/DELETE .../steps/:stepId    PUT .../steps-order
+ * PUT/DELETE      /admin/recipes/:id/image            carregar ficheiro / tirar
+ * POST            /admin/recipes/:id/image/generate   IA (candidata, só entra com /accept)
+ * GET             /admin/recipes/:id/image[?candidate=1]   POST .../image/accept   DELETE .../image/candidate
+ * POST/DELETE     /admin/recipes/:id/cost             IA pesquisa os preços no país
+ *
+ * Regra de ouro: um ingrediente só pode ser da tabela do país da receita (INSA, EFSA, TACO, CoFID ou USDA).
+ */
+import { Hono } from "hono";
+import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
+import { z } from "zod";
+import { RECIPE_LIMITS_ADMIN, countries, difficultyLevels, isRecipeTag, recipeFoodTable, recipeStatuses, recipeTagKeys, type AdminCategory, type AdminRecipeListItem, type Country, type DifficultyLevel, type RecipeStatus } from "@nutaveo/domain";
+import { locales, type Locale } from "@nutaveo/i18n";
+import { requireAdmin } from "../admin";
+import type { AppEnv } from "../context";
+import { auditLog, recipe, recipeCategory, recipeIngredient, recipeStep } from "../db/schema";
+import { allImageKeys, candidateKeyFor, foodExists, imageExts, imageKeyFor, loadRecipe, publishProblems, searchFoods } from "../services/adminRecipes";
+
+type E = AppEnv & { Variables: { adminEmail: string } };
+export const adminRecipes = new Hono<E>();
+adminRecipes.use("*", requireAdmin);
+
+const L = RECIPE_LIMITS_ADMIN;
+const newId = (prefix: string) => `${prefix}_${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}`;
+const audit = (c: { var: AppEnv["Variables"] }, action: string) => c.var.db.insert(auditLog).values({ userId: c.var.userId, action });
+const bad = (c: { json: (o: unknown, s: 400) => Response }, code = "invalid") => c.json({ error: code }, 400);
+
+// ---------- Categorias ----------
+
+const namesSchema = z.object(Object.fromEntries(locales.map((l) => [l, z.string().trim().min(1).max(80)])) as Record<Locale, z.ZodString>);
+const categoryInput = z.object({ slug: z.string().regex(/^[a-z0-9_-]{2,40}$/), names: namesSchema, position: z.number().int().min(0).max(999).optional() });
+
+async function categoryList(c: { var: AppEnv["Variables"] }): Promise<AdminCategory[]> {
+  const [cats, counts] = await Promise.all([
+    c.var.db.select().from(recipeCategory).orderBy(asc(recipeCategory.position), asc(recipeCategory.slug)),
+    c.var.db.select({ id: recipe.categoryId, n: count() }).from(recipe).groupBy(recipe.categoryId),
+  ]);
+  const n = new Map(counts.map((x) => [x.id, Number(x.n)]));
+  return cats.map((k) => ({ id: k.id, slug: k.slug, names: JSON.parse(k.names), position: k.position, recipeCount: n.get(k.id) ?? 0 }));
+}
+
+adminRecipes.get("/recipe-categories", async (c) => c.json({ categories: await categoryList(c) }));
+
+adminRecipes.post("/recipe-categories", async (c) => {
+  const p = categoryInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [dup] = await c.var.db.select({ id: recipeCategory.id }).from(recipeCategory).where(eq(recipeCategory.slug, p.data.slug));
+  if (dup) return c.json({ error: "slug_taken" }, 409);
+  const id = newId("cat");
+  await c.var.db.insert(recipeCategory).values({ id, slug: p.data.slug, names: JSON.stringify(p.data.names), position: p.data.position ?? 999 });
+  await audit(c, `admin.category.create:${p.data.slug}`);
+  return c.json({ ok: true, id });
+});
+
+adminRecipes.put("/recipe-categories/:id", async (c) => {
+  const p = categoryInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const id = c.req.param("id");
+  const [cur] = await c.var.db.select().from(recipeCategory).where(eq(recipeCategory.id, id));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  if (p.data.slug !== cur.slug) {
+    const [dup] = await c.var.db.select({ id: recipeCategory.id }).from(recipeCategory).where(eq(recipeCategory.slug, p.data.slug));
+    if (dup) return c.json({ error: "slug_taken" }, 409);
+  }
+  await c.var.db.update(recipeCategory).set({ slug: p.data.slug, names: JSON.stringify(p.data.names), position: p.data.position ?? cur.position, updatedAt: new Date() }).where(eq(recipeCategory.id, id));
+  await audit(c, `admin.category.update:${p.data.slug}`);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipe-categories/:id", async (c) => {
+  const id = c.req.param("id");
+  const [cur] = await c.var.db.select().from(recipeCategory).where(eq(recipeCategory.id, id));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  const [{ n }] = await c.var.db.select({ n: count() }).from(recipe).where(eq(recipe.categoryId, id));
+  if (Number(n) > 0) return c.json({ error: "in_use", recipes: Number(n) }, 409);
+  await c.var.db.delete(recipeCategory).where(eq(recipeCategory.id, id));
+  await audit(c, `admin.category.delete:${cur.slug}`);
+  return c.json({ ok: true });
+});
+
+// ---------- Alimentos do país ----------
+
+adminRecipes.get("/foods", async (c) => {
+  const country = c.req.query("country") ?? "";
+  if (!(countries as readonly string[]).includes(country)) return bad(c, "country");
+  const q = (c.req.query("q") ?? "").trim();
+  if (q.length < 2) return c.json({ source: recipeFoodTable(country as Country), foods: [] });
+  return c.json({ source: recipeFoodTable(country as Country), foods: await searchFoods(c.var.db, country as Country, q) });
+});
+
+// ---------- Receitas ----------
+
+adminRecipes.get("/recipes", async (c) => {
+  const country = c.req.query("country");
+  const category = c.req.query("category");
+  const status = c.req.query("status");
+  const q = (c.req.query("q") ?? "").trim();
+  const where = and(
+    country && (countries as readonly string[]).includes(country) ? eq(recipe.country, country) : undefined,
+    category ? eq(recipe.categoryId, category) : undefined,
+    status && (recipeStatuses as readonly string[]).includes(status) ? eq(recipe.status, status) : undefined,
+    q ? ilike(recipe.title, `%${q.replace(/[%_]/g, "")}%`) : undefined,
+  );
+  const rows = await c.var.db.select().from(recipe).where(where).orderBy(sql`${recipe.updatedAt} desc`).limit(300);
+  const items: AdminRecipeListItem[] = await Promise.all(
+    rows.map(async (r) => ({
+      id: r.id,
+      country: r.country as Country,
+      categoryId: r.categoryId,
+      title: r.title,
+      status: r.status as RecipeStatus,
+      servings: r.servings,
+      difficulty: r.difficulty as DifficultyLevel,
+      hasImage: r.imageKey ? await c.var.photos.exists(r.imageKey) : false,
+      updatedAt: r.updatedAt.toISOString(),
+    })),
+  );
+  return c.json({ recipes: items });
+});
+
+const createInput = z.object({
+  country: z.enum(countries),
+  categoryId: z.string().min(1),
+  title: z.string().trim().min(1).max(L.titleMax),
+  servings: z.number().int().min(1).max(L.servingsMax),
+});
+
+adminRecipes.post("/recipes", async (c) => {
+  const p = createInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [cat] = await c.var.db.select({ id: recipeCategory.id }).from(recipeCategory).where(eq(recipeCategory.id, p.data.categoryId));
+  if (!cat) return bad(c, "category");
+  const id = newId("rec");
+  await c.var.db.insert(recipe).values({ id, ...p.data });
+  await audit(c, `admin.recipe.create:${id}`);
+  return c.json({ ok: true, id });
+});
+
+adminRecipes.get("/recipes/:id", async (c) => {
+  const r = await loadRecipe(c.var.db, c.var.photos, c.req.param("id"));
+  return r ? c.json(r) : c.json({ error: "not_found" }, 404);
+});
+
+const tagArray = z.array(z.string()).transform((a) => [...new Set(a.filter(isRecipeTag))]);
+const updateInput = z.object({
+  country: z.enum(countries).optional(),
+  categoryId: z.string().min(1).optional(),
+  title: z.string().trim().min(1).max(L.titleMax).optional(),
+  servings: z.number().int().min(1).max(L.servingsMax).optional(),
+  difficulty: z.number().int().refine((v) => (difficultyLevels as readonly number[]).includes(v)).optional(),
+  prepMin: z.number().int().min(0).max(L.minutesMax).optional(),
+  cookMin: z.number().int().min(0).max(L.minutesMax).optional(),
+  status: z.enum(recipeStatuses).optional(),
+  imagePrompt: z.string().max(L.promptMax).optional(),
+  tagsAdd: tagArray.optional(),
+  tagsRemove: tagArray.optional(),
+});
+
+adminRecipes.put("/recipes/:id", async (c) => {
+  const id = c.req.param("id");
+  const p = updateInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [cur] = await c.var.db.select().from(recipe).where(eq(recipe.id, id));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  const d = p.data;
+  if (d.country && d.country !== cur.country) {
+    const [{ n }] = await c.var.db.select({ n: count() }).from(recipeIngredient).where(eq(recipeIngredient.recipeId, id));
+    // Os ingredientes são da tabela do país: trocar de país com ingredientes dava um prato com alimentos que lá não existem.
+    if (Number(n) > 0) return c.json({ error: "country_locked" }, 409);
+  }
+  if (d.categoryId) {
+    const [cat] = await c.var.db.select({ id: recipeCategory.id }).from(recipeCategory).where(eq(recipeCategory.id, d.categoryId));
+    if (!cat) return bad(c, "category");
+  }
+  if (d.status === "published") {
+    const r = await loadRecipe(c.var.db, c.var.photos, id);
+    const problems = r ? publishProblems({ ...r, title: d.title ?? r.title, prepMin: d.prepMin ?? r.prepMin, cookMin: d.cookMin ?? r.cookMin }) : ["missing"];
+    if (problems.length) return c.json({ error: "incomplete", problems }, 422);
+  }
+  const { tagsAdd, tagsRemove, ...rest } = d;
+  await c.var.db
+    .update(recipe)
+    .set({ ...rest, ...(tagsAdd ? { tagsAdd: JSON.stringify(tagsAdd) } : {}), ...(tagsRemove ? { tagsRemove: JSON.stringify(tagsRemove) } : {}), updatedAt: new Date() })
+    .where(eq(recipe.id, id));
+  await audit(c, `admin.recipe.update:${id}`);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipes/:id", async (c) => {
+  const id = c.req.param("id");
+  const [cur] = await c.var.db.select({ id: recipe.id }).from(recipe).where(eq(recipe.id, id));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  await c.var.photos.delete([...allImageKeys(id), candidateKeyFor(id)]);
+  await c.var.db.delete(recipe).where(eq(recipe.id, id));
+  await audit(c, `admin.recipe.delete:${id}`);
+  return c.json({ ok: true });
+});
+
+async function touch(c: { var: AppEnv["Variables"] }, id: string) {
+  await c.var.db.update(recipe).set({ updatedAt: new Date() }).where(eq(recipe.id, id));
+}
+
+// ---------- Ingredientes ----------
+
+const gramsSchema = z.number().positive().max(L.gramsMax);
+const ingredientInput = z.object({ source: z.string().optional(), code: z.string().min(1).max(40), grams: gramsSchema, note: z.string().trim().max(120).optional() });
+
+adminRecipes.post("/recipes/:id/ingredients", async (c) => {
+  const id = c.req.param("id");
+  const p = ingredientInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [r] = await c.var.db.select().from(recipe).where(eq(recipe.id, id));
+  if (!r) return c.json({ error: "not_found" }, 404);
+  const table = recipeFoodTable(r.country as Country);
+  // Mesmo que o painel enviasse outra tabela, a API só aceita a do país da receita.
+  if (p.data.source && p.data.source !== table) return c.json({ error: "wrong_table", expected: table }, 422);
+  if (!(await foodExists(c.var.db, table, p.data.code))) return c.json({ error: "food_not_in_country" }, 422);
+  const [{ n }] = await c.var.db.select({ n: count() }).from(recipeIngredient).where(eq(recipeIngredient.recipeId, id));
+  if (Number(n) >= L.ingredientsMax) return c.json({ error: "too_many" }, 422);
+  const [{ max }] = await c.var.db.select({ max: sql<number>`coalesce(max(${recipeIngredient.position}), -1)` }).from(recipeIngredient).where(eq(recipeIngredient.recipeId, id));
+  const ingId = newId("ing");
+  await c.var.db.insert(recipeIngredient).values({ id: ingId, recipeId: id, position: Number(max) + 1, foodSource: table, foodCode: p.data.code, grams: p.data.grams, note: p.data.note ?? "" });
+  await touch(c, id);
+  return c.json({ ok: true, id: ingId });
+});
+
+const ingredientPatch = z.object({ grams: gramsSchema.optional(), note: z.string().trim().max(120).optional() });
+
+adminRecipes.put("/recipes/:id/ingredients/:ingId", async (c) => {
+  const { id, ingId } = c.req.param();
+  const p = ingredientPatch.safeParse(await c.req.json().catch(() => null));
+  if (!p.success || Object.keys(p.data).length === 0) return bad(c);
+  const res = await c.var.db.update(recipeIngredient).set(p.data).where(and(eq(recipeIngredient.id, ingId), eq(recipeIngredient.recipeId, id))).returning({ id: recipeIngredient.id });
+  if (res.length === 0) return c.json({ error: "not_found" }, 404);
+  await touch(c, id);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipes/:id/ingredients/:ingId", async (c) => {
+  const { id, ingId } = c.req.param();
+  const res = await c.var.db.delete(recipeIngredient).where(and(eq(recipeIngredient.id, ingId), eq(recipeIngredient.recipeId, id))).returning({ id: recipeIngredient.id });
+  if (res.length === 0) return c.json({ error: "not_found" }, 404);
+  await touch(c, id);
+  return c.json({ ok: true });
+});
+
+// ---------- Passos ----------
+
+const stepInput = z.object({ text: z.string().trim().min(1).max(L.stepMax) });
+
+adminRecipes.post("/recipes/:id/steps", async (c) => {
+  const id = c.req.param("id");
+  const p = stepInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [r] = await c.var.db.select({ id: recipe.id }).from(recipe).where(eq(recipe.id, id));
+  if (!r) return c.json({ error: "not_found" }, 404);
+  const [{ n, max }] = await c.var.db.select({ n: count(), max: sql<number>`coalesce(max(${recipeStep.position}), -1)` }).from(recipeStep).where(eq(recipeStep.recipeId, id));
+  if (Number(n) >= L.stepsMax) return c.json({ error: "too_many" }, 422);
+  const stepId = newId("stp");
+  await c.var.db.insert(recipeStep).values({ id: stepId, recipeId: id, position: Number(max) + 1, text: p.data.text });
+  await touch(c, id);
+  return c.json({ ok: true, id: stepId });
+});
+
+adminRecipes.put("/recipes/:id/steps-order", async (c) => {
+  const id = c.req.param("id");
+  const p = z.object({ ids: z.array(z.string()).max(L.stepsMax) }).safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const current = await c.var.db.select({ id: recipeStep.id }).from(recipeStep).where(eq(recipeStep.recipeId, id));
+  const same = current.length === p.data.ids.length && new Set(p.data.ids).size === p.data.ids.length && current.every((s) => p.data.ids.includes(s.id));
+  if (!same) return bad(c, "order");
+  for (const [i, stepId] of p.data.ids.entries()) await c.var.db.update(recipeStep).set({ position: i }).where(and(eq(recipeStep.id, stepId), eq(recipeStep.recipeId, id)));
+  await touch(c, id);
+  return c.json({ ok: true });
+});
+
+adminRecipes.put("/recipes/:id/steps/:stepId", async (c) => {
+  const { id, stepId } = c.req.param();
+  const p = stepInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const res = await c.var.db.update(recipeStep).set({ text: p.data.text }).where(and(eq(recipeStep.id, stepId), eq(recipeStep.recipeId, id))).returning({ id: recipeStep.id });
+  if (res.length === 0) return c.json({ error: "not_found" }, 404);
+  await touch(c, id);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipes/:id/steps/:stepId", async (c) => {
+  const { id, stepId } = c.req.param();
+  const res = await c.var.db.delete(recipeStep).where(and(eq(recipeStep.id, stepId), eq(recipeStep.recipeId, id))).returning({ id: recipeStep.id });
+  if (res.length === 0) return c.json({ error: "not_found" }, 404);
+  // Fecha o buraco na ordem (0,1,2...).
+  const rest = await c.var.db.select({ id: recipeStep.id }).from(recipeStep).where(eq(recipeStep.recipeId, id)).orderBy(asc(recipeStep.position));
+  for (const [i, s] of rest.entries()) await c.var.db.update(recipeStep).set({ position: i }).where(eq(recipeStep.id, s.id));
+  await touch(c, id);
+  return c.json({ ok: true });
+});
+
+// ---------- Foto ----------
+
+const IMAGE_MAX = 5 * 1024 * 1024;
+function looksLike(bytes: Uint8Array, type: string): boolean {
+  const at = (i: number, s: string) => [...s].every((ch, j) => bytes[i + j] === ch.charCodeAt(0));
+  if (type === "image/png") return bytes[0] === 0x89 && at(1, "PNG");
+  if (type === "image/jpeg") return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (type === "image/webp") return at(0, "RIFF") && at(8, "WEBP");
+  return false;
+}
+
+/** Guarda a imagem como a oficial e tira as outras versões (senão ficava uma antiga com outra extensão). */
+async function setImage(c: { var: AppEnv["Variables"] }, id: string, bytes: Uint8Array, type: string) {
+  const ext = imageExts[type]!;
+  const key = imageKeyFor(id, ext);
+  await c.var.photos.delete(allImageKeys(id).filter((k) => k !== key));
+  await c.var.photos.put(key, bytes, type);
+  await c.var.db.update(recipe).set({ imageKey: key, updatedAt: new Date() }).where(eq(recipe.id, id));
+  return key;
+}
+
+adminRecipes.put("/recipes/:id/image", async (c) => {
+  const id = c.req.param("id");
+  const [r] = await c.var.db.select({ id: recipe.id }).from(recipe).where(eq(recipe.id, id));
+  if (!r) return c.json({ error: "not_found" }, 404);
+  const type = (c.req.header("Content-Type") ?? "").split(";")[0]!.trim().toLowerCase();
+  if (!imageExts[type]) return c.json({ error: "unsupported_type" }, 415);
+  if (Number(c.req.header("Content-Length") ?? "0") > IMAGE_MAX) return c.json({ error: "too_large" }, 413);
+  const bytes = new Uint8Array(await c.req.arrayBuffer());
+  if (bytes.length === 0) return c.json({ error: "empty" }, 400);
+  if (bytes.length > IMAGE_MAX) return c.json({ error: "too_large" }, 413);
+  if (!looksLike(bytes, type)) return c.json({ error: "unsupported_type" }, 415);
+  const key = await setImage(c, id, bytes, type);
+  await audit(c, `admin.recipe.image.put:${key}`);
+  return c.json({ ok: true, key });
+});
+
+adminRecipes.delete("/recipes/:id/image", async (c) => {
+  const id = c.req.param("id");
+  await c.var.photos.delete(allImageKeys(id));
+  await c.var.db.update(recipe).set({ imageKey: null, updatedAt: new Date() }).where(eq(recipe.id, id));
+  await audit(c, `admin.recipe.image.delete:${id}`);
+  return c.json({ ok: true });
+});
+
+adminRecipes.get("/recipes/:id/image", async (c) => {
+  const id = c.req.param("id");
+  let key: string | null = candidateKeyFor(id);
+  if (c.req.query("candidate") !== "1") {
+    const [r] = await c.var.db.select({ imageKey: recipe.imageKey }).from(recipe).where(eq(recipe.id, id));
+    key = r?.imageKey ?? null;
+  }
+  const file = key ? await c.var.photos.get(key) : null;
+  if (!file) return c.json({ error: "not_found" }, 404);
+  // O painel (outro endereço) mostra a imagem com <img>.
+  return new Response(file.body as BodyInit, { headers: { "Content-Type": file.type, "Cache-Control": "no-store", "Cross-Origin-Resource-Policy": "cross-origin" } });
+});
+
+adminRecipes.post("/recipes/:id/image/generate", async (c) => {
+  const id = c.req.param("id");
+  if (!c.var.imageGen) return c.json({ error: "ai_unavailable" }, 503);
+  const body = z.object({ prompt: z.string().max(L.promptMax).optional() }).safeParse(await c.req.json().catch(() => ({})));
+  if (!body.success) return bad(c);
+  if (body.data.prompt !== undefined) await c.var.db.update(recipe).set({ imagePrompt: body.data.prompt }).where(eq(recipe.id, id));
+  const r = await loadRecipe(c.var.db, c.var.photos, id);
+  if (!r) return c.json({ error: "not_found" }, 404);
+  if (r.ingredients.length === 0) return c.json({ error: "no_ingredients" }, 422);
+  try {
+    const img = await c.var.imageGen.generate(r.imageBrief);
+    await c.var.photos.put(candidateKeyFor(id), img.bytes, img.type);
+  } catch (err) {
+    console.error("recipe image", err);
+    return c.json({ error: "ai_failed" }, 502);
+  }
+  await audit(c, `admin.recipe.image.generate:${id}`);
+  return c.json({ ok: true, model: c.var.imageGen.model });
+});
+
+adminRecipes.post("/recipes/:id/image/accept", async (c) => {
+  const id = c.req.param("id");
+  const file = await c.var.photos.get(candidateKeyFor(id));
+  if (!file) return c.json({ error: "no_candidate" }, 404);
+  const bytes = file.body instanceof Uint8Array ? file.body : new Uint8Array(await new Response(file.body).arrayBuffer());
+  const key = await setImage(c, id, bytes, file.type);
+  await c.var.photos.delete([candidateKeyFor(id)]);
+  await audit(c, `admin.recipe.image.accept:${key}`);
+  return c.json({ ok: true, key });
+});
+
+adminRecipes.delete("/recipes/:id/image/candidate", async (c) => {
+  await c.var.photos.delete([candidateKeyFor(c.req.param("id"))]);
+  return c.json({ ok: true });
+});
+
+// ---------- Custo ----------
+
+adminRecipes.post("/recipes/:id/cost", async (c) => {
+  const id = c.req.param("id");
+  if (!c.var.costEstimator) return c.json({ error: "ai_unavailable" }, 503);
+  const r = await loadRecipe(c.var.db, c.var.photos, id);
+  if (!r) return c.json({ error: "not_found" }, 404);
+  if (r.ingredients.length === 0) return c.json({ error: "no_ingredients" }, 422);
+  try {
+    const est = await c.var.costEstimator.estimate({ country: r.country, title: r.title, servings: r.servings, ingredients: r.ingredients.map((i) => ({ name: i.name, grams: i.grams })) });
+    await c.var.db
+      .update(recipe)
+      .set({ costMinMinor: est.minMinor, costMaxMinor: est.maxMinor, costCurrency: est.currency, costSources: JSON.stringify(est.sources), costNote: est.note, costCheckedAt: new Date(), updatedAt: new Date() })
+      .where(eq(recipe.id, id));
+  } catch (err) {
+    console.error("recipe cost", err);
+    return c.json({ error: "ai_failed" }, 502);
+  }
+  await audit(c, `admin.recipe.cost:${id}`);
+  return c.json({ ok: true });
+});
+
+adminRecipes.delete("/recipes/:id/cost", async (c) => {
+  const id = c.req.param("id");
+  await c.var.db.update(recipe).set({ costMinMinor: null, costMaxMinor: null, costCurrency: null, costSources: null, costNote: null, costCheckedAt: null }).where(eq(recipe.id, id));
+  return c.json({ ok: true });
+});
+
+void recipeTagKeys;

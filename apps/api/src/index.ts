@@ -12,6 +12,8 @@ import { openFoodFacts } from "./catalog/openfoodfacts";
 import { claudeVision } from "./vision/claude";
 import { r2Store } from "./storage/photos";
 import { parseAdminEmails } from "./admin";
+import { openaiImages } from "./ai/images";
+import { claudeCost } from "./ai/cost";
 
 type Env = {
   APP_ORIGIN: string;
@@ -31,6 +33,10 @@ type Env = {
   EUPAGO_API_KEY?: string;
   EUPAGO_WEBHOOK_SECRET?: string;
   ANTHROPIC_API_KEY?: string;
+  /** Painel: fotos de receitas por IA (OpenAI). Sem a chave, o botão "gerar" fica desligado. */
+  OPENAI_API_KEY?: string;
+  /** Painel: modelo de imagem (ver wrangler.jsonc). */
+  AI_IMAGE_MODEL?: string;
   /** Emails com acesso ao painel admin, separados por vírgulas (segredo). */
   ADMIN_EMAILS?: string;
   /** Fotos dos pratos (R2, jurisdição UE). */
@@ -60,6 +66,8 @@ function depsFor(env: Env) {
       : null,
     catalog: openFoodFacts(),
     adminEmails: parseAdminEmails(env.ADMIN_EMAILS),
+    imageGen: env.OPENAI_API_KEY ? openaiImages({ apiKey: env.OPENAI_API_KEY, model: env.AI_IMAGE_MODEL ?? "gpt-image-1" }) : null,
+    costEstimator: env.ANTHROPIC_API_KEY ? claudeCost({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL }) : null,
     auth: createAuth({
       db,
       secret: env.BETTER_AUTH_SECRET,

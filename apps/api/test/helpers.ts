@@ -13,11 +13,13 @@ import { memoryStore } from "../src/storage/photos";
 import type { PlateVision } from "../src/vision/types";
 import { fakeProductVision, type ProductVision } from "../src/vision/products";
 import { memoryCatalog, type ProductCatalog } from "../src/catalog/openfoodfacts";
+import { fakeImages, type ImageGenerator } from "../src/ai/images";
+import { fakeCost, type CostEstimator } from "../src/ai/cost";
 
 export const ORIGIN = "http://localhost:5173";
 export const HEALTH_KEY = btoa(String.fromCharCode(...new Uint8Array(32).map((_, i) => i + 1)));
 
-export async function setup(opts: { vision?: PlateVision | null; productVision?: ProductVision | null; catalog?: ProductCatalog; adminEmails?: string[] } = {}) {
+export async function setup(opts: { vision?: PlateVision | null; productVision?: ProductVision | null; catalog?: ProductCatalog; adminEmails?: string[]; imageGen?: ImageGenerator | null; costEstimator?: CostEstimator | null } = {}) {
   const client = new PGlite();
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: new URL("../migrations", import.meta.url).pathname });
@@ -37,6 +39,8 @@ export async function setup(opts: { vision?: PlateVision | null; productVision?:
   const photos = memoryStore();
   const productVision = opts.productVision === undefined ? fakeProductVision() : opts.productVision;
   const catalog = opts.catalog ?? memoryCatalog();
+  const imageGen = opts.imageGen === undefined ? fakeImages() : opts.imageGen;
+  const costEstimator = opts.costEstimator === undefined ? fakeCost() : opts.costEstimator;
   const app = createApp(() => ({
     db: db as unknown as Db,
     auth,
@@ -50,6 +54,8 @@ export async function setup(opts: { vision?: PlateVision | null; productVision?:
     productVision,
     catalog,
     adminEmails: opts.adminEmails ?? [],
+    imageGen,
+    costEstimator,
   }));
   const env = {};
 
@@ -81,7 +87,7 @@ export async function setup(opts: { vision?: PlateVision | null; productVision?:
     return { req, jar, upload };
   }
 
-  return { db, client, outbox, app, browser, payments, env, vision, photos, productVision, catalog };
+  return { db, client, outbox, app, browser, payments, env, vision, photos, productVision, catalog, imageGen, costEstimator };
 }
 
 export function linkFrom(email: Email): string {

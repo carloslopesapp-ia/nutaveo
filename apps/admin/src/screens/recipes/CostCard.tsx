@@ -1,0 +1,79 @@
+/** Custo aproximado: a IA pesquisa preços de supermercado no país da receita e mostra as fontes e a data. */
+import { useState } from "react";
+import { ExternalLink, Loader2, Search, Trash2 } from "lucide-react";
+import { api } from "@/api";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/form";
+import { useLocale, useT } from "@/i18n";
+import { countryKey, money, useErrorText } from "./shared";
+import type { EditorApi } from "./RecipeEditor";
+
+export function CostCard({ ctx }: { ctx: EditorApi }) {
+  const t = useT();
+  const { locale } = useLocale();
+  const errText = useErrorText();
+  const { recipe, run } = ctx;
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const cost = recipe.cost;
+
+  async function estimate() {
+    setBusy(true);
+    setErr(null);
+    try {
+      await api("POST", `/admin/recipes/${recipe.id}/cost`);
+      await ctx.reload();
+    } catch (e) {
+      setErr(errText(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card
+      title={t("admin.rb.cost")}
+      hint={t("admin.rb.costHint", { country: t(countryKey(recipe.country)) })}
+      actions={
+        <Button size="sm" onClick={estimate} disabled={busy || recipe.ingredients.length === 0}>
+          {busy ? <Loader2 className="animate-spin" /> : <Search />} {cost ? t("admin.rb.costRedo") : t("admin.rb.costRun")}
+        </Button>
+      }
+    >
+      {err ? (
+        <p role="alert" className="text-sm text-destructive">
+          {err}
+        </p>
+      ) : null}
+      {cost ? (
+        <div className="flex flex-col gap-3">
+          <p className="font-heading text-2xl font-bold">
+            {money(cost.minMinor, cost.currency, locale)} – {money(cost.maxMinor, cost.currency, locale)}
+            <span className="ml-2 text-sm font-normal text-muted-foreground">{t("admin.rb.costPer", { price: money(Math.round(cost.maxMinor / Math.max(1, recipe.servings)), cost.currency, locale) })}</span>
+          </p>
+          <p className="text-xs text-muted-foreground">{t("admin.rb.costChecked", { date: new Date(cost.checkedAt).toLocaleDateString(locale), currency: cost.currency })}</p>
+          <ul className="divide-y divide-border rounded-2xl ring-1 ring-border">
+            {cost.sources.map((s, i) => (
+              <li key={i} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
+                <span>
+                  {s.item} <span className="text-muted-foreground">· {s.price}</span>
+                </span>
+                <a href={s.url} target="_blank" rel="noreferrer noopener" className="flex shrink-0 items-center gap-1 text-xs text-primary hover:underline">
+                  {s.store} <ExternalLink className="size-3" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {cost.note ? <p className="text-xs text-muted-foreground">{cost.note}</p> : null}
+          <div>
+            <Button variant="ghost" size="sm" onClick={() => run(() => api("DELETE", `/admin/recipes/${recipe.id}/cost`))}>
+              <Trash2 /> {t("admin.remove")}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t("admin.rb.costNone")}</p>
+      )}
+    </Card>
+  );
+}
