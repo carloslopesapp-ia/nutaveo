@@ -7,3 +7,4 @@ DATABASE_URL=postgresql://...  # ramo "dev" do Neon (nunca o principal)
 BETTER_AUTH_SECRET=
 HEALTH_DATA_KEY=
 ANTHROPIC_API_KEY=  # opcional: sem chave, a leitura de prato responde "indisponível"
+ADMIN_EMAILS=o-teu-email@exemplo.com

@@ -25,7 +25,7 @@
   "triggers": { "crons": ["0 9 * * *"] },
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["nao-responder@nutaveo.com"] }],
   // Segredos (nunca aqui, nunca no Git): DATABASE_URL, BETTER_AUTH_SECRET, HEALTH_DATA_KEY,
-  // EUPAGO_API_KEY, EUPAGO_WEBHOOK_SECRET, ANTHROPIC_API_KEY.
+  // EUPAGO_API_KEY, EUPAGO_WEBHOOK_SECRET, ANTHROPIC_API_KEY, ADMIN_EMAILS (emails do painel admin, separados por vírgulas).
   // Guardam-se na Cloudflare: Workers → nutaveo-api → Settings → Variables and Secrets.
   // No computador: ficheiro apps/api/.dev.vars (ignorado pelo Git), ver .dev.vars.example.
   "observability": { "enabled": true }

@@ -7,6 +7,8 @@ export type PhotoStore = {
   /** `range` só serve para vídeos (o Safari pede-os aos bocados). Devolve o tamanho total e o pedaço enviado. */
   get(key: string, range?: ByteRange): Promise<StoredFile | null>;
   delete(keys: string[]): Promise<void>;
+  /** O ficheiro existe? (sem o descarregar) */
+  exists(key: string): Promise<boolean>;
   /** Apaga todas as fotos de uma conta. */
   deleteUser(userId: string): Promise<void>;
 };
@@ -26,6 +28,9 @@ export function r2Store(bucket: R2Bucket): PhotoStore {
       if (!o) return null;
       const r = range && o.range && "offset" in o.range ? { offset: o.range.offset ?? 0, length: o.range.length ?? o.size - (o.range.offset ?? 0) } : undefined;
       return { body: o.body, type: o.httpMetadata?.contentType ?? "image/jpeg", size: o.size, range: r };
+    },
+    async exists(key) {
+      return (await bucket.head(key)) !== null;
     },
     async delete(keys) {
       for (let i = 0; i < keys.length; i += 1000) await bucket.delete(keys.slice(i, i + 1000));
@@ -55,6 +60,9 @@ export function memoryStore(): PhotoStore & { files: Map<string, { bytes: Uint8A
       if (!range) return { body: f.bytes, type: f.type, size: f.bytes.length };
       const length = Math.min(range.length ?? f.bytes.length - range.offset, f.bytes.length - range.offset);
       return { body: f.bytes.slice(range.offset, range.offset + length), type: f.type, size: f.bytes.length, range: { offset: range.offset, length } };
+    },
+    async exists(key) {
+      return files.has(key);
     },
     async delete(keys) {
       for (const k of keys) files.delete(k);
