@@ -357,7 +357,7 @@ describe("receitas no painel: foto e custo", () => {
     expect((await a.json("DELETE", `/admin/supermarkets/${made.body.id}`)).status).toBe(404);
   });
 
-  it("custo: corrigir a ligação de uma fonte ou tirá-la (os totais não mudam)", async () => {
+  it("custo: corrigir a ligação de uma fonte ou tirá-la (tirar a linha tira o seu custo do total)", async () => {
     const a = await admin({ costEstimator: fakeCost() });
     const id = await newRecipe(a, "PT");
     const food = (await find(a, "PT", "arroz"))[0]!;
@@ -368,11 +368,50 @@ describe("receitas no painel: foto e custo", () => {
     expect((await a.json("PUT", `/admin/recipes/${id}/cost/sources/0`, { url: "https://www.pingodoce.pt/presunto" })).status).toBe(200);
     let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
     expect(r.cost!.sources[0]!.url).toBe("https://www.pingodoce.pt/presunto");
-    expect(r.cost!.minMinor).toBe(300);
+    expect(r.cost!.minMinor).toBe(100);
     expect((await a.json("DELETE", `/admin/recipes/${id}/cost/sources/0`)).status).toBe(200);
     r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
     expect(r.cost!.sources).toHaveLength(0);
-    expect(r.cost!.maxMinor).toBe(450);
+    // Sem linhas não há soma para refazer: ficam os últimos totais.
+    expect(r.cost!.maxMinor).toBe(150);
+  });
+
+  it("custo: mudar o supermercado de UM item refaz o total (soma das linhas) e diz quanto poupa", async () => {
+    const a = await admin({ costEstimator: fakeCost({ missing: ["lidl.pt"] }) });
+    const id = await newRecipe(a, "PT");
+    for (const q of ["arroz", "alho"]) {
+      const food = (await find(a, "PT", q))[0]!;
+      await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, qty: 200 });
+    }
+    expect((await a.json("POST", `/admin/recipes/${id}/cost`)).status).toBe(200);
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect([r.cost!.minMinor, r.cost!.maxMinor]).toEqual([200, 300]);
+    expect(r.cost!.sources.map((x) => x.grams)).toEqual([200, 200]);
+    const stores = (await a.json<{ supermarkets: { id: string; name: string; domain: string }[] }>("GET", "/admin/supermarkets?country=PT")).body.supermarkets;
+    const pingo = stores.find((x) => x.domain === "pingodoce.pt")!;
+    const lidl = stores.find((x) => x.domain === "lidl.pt")!;
+    // Item 0 passa para o Pingo Doce (preço de teste: 50 + 10 por letra do domínio).
+    const ok = await a.json<{ before: { minMinor: number; maxMinor: number }; after: { minMinor: number; maxMinor: number } }>("POST", `/admin/recipes/${id}/cost/sources/0/reprice`, { supermarketId: pingo.id });
+    expect(ok.status).toBe(200);
+    expect(ok.body.before).toEqual({ minMinor: 200, maxMinor: 300 });
+    const line0 = 50 + "pingodoce.pt".length * 10;
+    expect(ok.body.after).toEqual({ minMinor: line0 + 100, maxMinor: line0 + 20 + 150 });
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.cost!.sources[0]!.store).toBe("Pingo Doce");
+    expect(r.cost!.sources[0]!.url).toContain("pingodoce.pt");
+    expect(r.cost!.supermarket).toBeUndefined(); // lojas misturadas
+    expect(r.cost!.minMinor).toBe(ok.body.after.minMinor);
+    // Loja sem preço: 422 e nada muda.
+    const nf = await a.json<{ error: string; supermarket: string }>("POST", `/admin/recipes/${id}/cost/sources/1/reprice`, { supermarketId: lidl.id });
+    expect([nf.status, nf.body.error]).toEqual([422, "price_not_found"]);
+    expect((await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body.cost!.minMinor).toBe(ok.body.after.minMinor);
+    // Tirar uma linha tira o seu custo do total.
+    await a.json("DELETE", `/admin/recipes/${id}/cost/sources/0`);
+    expect((await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body.cost!.minMinor).toBe(100);
+    // Loja de outro país e linha que não existe.
+    const uk = (await a.json<{ supermarkets: { id: string }[] }>("GET", "/admin/supermarkets?country=GB")).body.supermarkets[0]!;
+    expect((await a.json("POST", `/admin/recipes/${id}/cost/sources/0/reprice`, { supermarketId: uk.id })).status).toBe(400);
+    expect((await a.json("POST", `/admin/recipes/${id}/cost/sources/9/reprice`, { supermarketId: pingo.id })).status).toBe(404);
   });
 
   it("IA: o pedido leva UMA porção (300 g de arroz para 2 = 150 g); só entra depois de aceite", async () => {
@@ -419,7 +458,7 @@ describe("receitas no painel: foto e custo", () => {
     await a.json("POST", `/admin/recipes/${id}/ingredients`, { code: food.code, qty: 300 });
     expect((await a.json("POST", `/admin/recipes/${id}/cost`)).status).toBe(200);
     const r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
-    expect(r.cost).toMatchObject({ minMinor: 300, maxMinor: 450, currency: "BRL" });
+    expect(r.cost).toMatchObject({ minMinor: 100, maxMinor: 150, currency: "BRL" });
     expect(r.cost!.sources[0]!.url).toMatch(/^https:\/\//);
     expect(new Date(r.cost!.checkedAt).getTime()).toBeGreaterThan(Date.now() - 60_000);
     await a.json("DELETE", `/admin/recipes/${id}/cost`);

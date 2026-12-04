@@ -16,7 +16,7 @@
 import { Hono } from "hono";
 import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
-import { RECIPE_LIMITS_ADMIN, countries, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminSupermarket, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
+import { RECIPE_LIMITS_ADMIN, costTotals, countries, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminSupermarket, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
 import { PriceNotFound } from "../ai/cost";
@@ -628,7 +628,7 @@ adminRecipes.delete("/recipes/:id/cost", async (c) => {
   return c.json({ ok: true });
 });
 
-/** Corrigir ou tirar UMA fonte de preço (ex.: a ligação do supermercado aponta para outro produto). Os totais não mudam. */
+/** Corrigir ou tirar UMA fonte de preço (ex.: a ligação do supermercado aponta para outro produto). */
 const sourcePatch = z.object({ url: z.string().url().max(500).refine((u) => u.startsWith("https://")).optional(), store: z.string().trim().min(1).max(80).optional() });
 async function costSourcesOf(c: { var: AppEnv["Variables"] }, id: string) {
   const [r] = await c.var.db.select({ s: recipe.costSources }).from(recipe).where(eq(recipe.id, id));
@@ -648,13 +648,56 @@ adminRecipes.put("/recipes/:id/cost/sources/:index", async (c) => {
   return c.json({ ok: true });
 });
 
+/**
+ * Mudar o supermercado de UM ingrediente: a IA procura só esse ingrediente na loja escolhida e o total do prato
+ * passa a ser a soma das linhas. Só funciona com custos que já têm valor por linha.
+ */
+adminRecipes.post("/recipes/:id/cost/sources/:index/reprice", async (c) => {
+  const id = c.req.param("id");
+  const i = Number(c.req.param("index"));
+  if (!c.var.costEstimator) return c.json({ error: "ai_unavailable" }, 503);
+  const body = z.object({ supermarketId: z.string().min(1) }).safeParse(await c.req.json().catch(() => null));
+  if (!body.success) return bad(c);
+  const r = await loadRecipe(c.var.db, c.var.photos, id);
+  if (!r || !r.cost) return c.json({ error: "not_found" }, 404);
+  const list = await costSourcesOf(c, id);
+  if (!list || !Number.isInteger(i) || !list[i]) return c.json({ error: "not_found" }, 404);
+  if (!costTotals(list)) return c.json({ error: "recalc_needed" }, 409);
+  const line = list[i]!;
+  const grams = line.grams ?? r.ingredients.find((x) => x.name.trim().toLowerCase() === line.item.trim().toLowerCase())?.grams;
+  if (!grams) return c.json({ error: "no_grams" }, 422);
+  const [s] = await c.var.db.select().from(priceStore).where(and(eq(priceStore.id, body.data.supermarketId), eq(priceStore.country, r.country)));
+  if (!s) return bad(c, "supermarket");
+  const before = { minMinor: r.cost.minMinor, maxMinor: r.cost.maxMinor };
+  try {
+    list[i] = await c.var.costEstimator.priceItem({ country: r.country, item: { name: line.item, grams }, supermarket: { name: s.name, domain: s.domain } });
+  } catch (err) {
+    if (err instanceof PriceNotFound) return c.json({ error: "price_not_found", supermarket: err.supermarket }, 422);
+    console.error("recipe item price", err);
+    return c.json({ error: "ai_failed", detail: aiDetail(err) }, 502);
+  }
+  const after = costTotals(list)!;
+  const stores = [...new Set(list.map((x) => x.store))];
+  await c.var.db
+    .update(recipe)
+    .set({ costSources: JSON.stringify(list), costMinMinor: after.minMinor, costMaxMinor: after.maxMinor, costSupermarket: stores.length === 1 ? stores[0]! : null, updatedAt: new Date() })
+    .where(eq(recipe.id, id));
+  await audit(c, `admin.recipe.cost.reprice:${id}:${i}:${s.domain}`);
+  return c.json({ ok: true, before, after });
+});
+
 adminRecipes.delete("/recipes/:id/cost/sources/:index", async (c) => {
   const id = c.req.param("id");
   const i = Number(c.req.param("index"));
   const list = await costSourcesOf(c, id);
   if (!list || !Number.isInteger(i) || !list[i]) return c.json({ error: "not_found" }, 404);
   list.splice(i, 1);
-  await c.var.db.update(recipe).set({ costSources: JSON.stringify(list), updatedAt: new Date() }).where(eq(recipe.id, id));
+  // Com valores por linha, tirar uma fonte também tira o seu custo do total.
+  const totals = costTotals(list);
+  await c.var.db
+    .update(recipe)
+    .set({ costSources: JSON.stringify(list), ...(totals ? { costMinMinor: totals.minMinor, costMaxMinor: totals.maxMinor } : {}), updatedAt: new Date() })
+    .where(eq(recipe.id, id));
   await audit(c, `admin.recipe.cost.source.remove:${id}:${i}`);
   return c.json({ ok: true });
 });

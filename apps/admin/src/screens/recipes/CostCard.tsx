@@ -10,6 +10,8 @@ import { useLocale, useT } from "@/i18n";
 import { countryKey, money, useErrorText } from "./shared";
 import type { EditorApi } from "./RecipeEditor";
 
+type Range = { minMinor: number; maxMinor: number };
+
 export function CostCard({ ctx }: { ctx: EditorApi }) {
   const t = useT();
   const { locale } = useLocale();
@@ -22,6 +24,9 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
   const [stores, setStores] = useState<AdminSupermarket[]>([]);
   const [storeId, setStoreId] = useState("");
   const [missing, setMissing] = useState<string | null>(null);
+  const [lineBusy, setLineBusy] = useState<number | null>(null);
+  const [lineErr, setLineErr] = useState<{ i: number; text: string } | null>(null);
+  const [delta, setDelta] = useState<{ before: Range; after: Range } | null>(null);
   const cost = recipe.cost;
 
   useEffect(() => {
@@ -42,6 +47,29 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
       setBusy(false);
     }
   }
+
+  /** Muda o supermercado de UM ingrediente: a IA procura só esse item na loja e o total passa a ser a soma das linhas. */
+  async function reprice(i: number, storeId: string) {
+    setLineBusy(i);
+    setLineErr(null);
+    setDelta(null);
+    try {
+      const r = await api<{ before: Range; after: Range }>("POST", `/admin/recipes/${recipe.id}/cost/sources/${i}/reprice`, { supermarketId: storeId });
+      setDelta(r);
+      await ctx.reload();
+    } catch (e) {
+      const store = stores.find((x) => x.id === storeId)?.name ?? "";
+      if (e instanceof ApiError && e.code === "price_not_found") setLineErr({ i, text: t("admin.rb.costLineNotFound", { store }) });
+      else if (e instanceof ApiError && e.code === "recalc_needed") setLineErr({ i, text: t("admin.rb.costLegacy") });
+      else setLineErr({ i, text: errText(e) });
+    } finally {
+      setLineBusy(null);
+    }
+  }
+
+  const range = (min: number, max: number, cur: string) => (min === max ? money(min, cur, locale) : `${money(min, cur, locale)} – ${money(max, cur, locale)}`);
+  const legacy = !!cost && cost.sources.some((x) => x.minMinor == null);
+  const mid = (r: Range) => (r.minMinor + r.maxMinor) / 2;
 
   return (
     <Card
@@ -91,17 +119,54 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
           </p>
           {cost.supermarket ? <p className="text-sm font-medium">{t("admin.rb.costFrom", { store: cost.supermarket })}</p> : null}
           <p className="text-xs text-muted-foreground">{t("admin.rb.costChecked", { date: new Date(cost.checkedAt).toLocaleDateString(locale), currency: cost.currency })}</p>
+          {legacy ? <p className="rounded-2xl bg-muted p-3 text-xs text-muted-foreground">{t("admin.rb.costLegacy")}</p> : null}
+          {delta ? (
+            <p role="status" className="rounded-2xl bg-primary/10 p-3 text-sm">
+              {t("admin.rb.costDelta", { from: range(delta.before.minMinor, delta.before.maxMinor, cost.currency), to: range(delta.after.minMinor, delta.after.maxMinor, cost.currency) })}{" "}
+              <strong>
+                {mid(delta.before) > mid(delta.after)
+                  ? t("admin.rb.costSaved", { n: money(Math.round(mid(delta.before) - mid(delta.after)), cost.currency, locale) })
+                  : mid(delta.before) < mid(delta.after)
+                    ? t("admin.rb.costDearer", { n: money(Math.round(mid(delta.after) - mid(delta.before)), cost.currency, locale) })
+                    : t("admin.rb.costSame")}
+              </strong>
+            </p>
+          ) : null}
           <ul className="divide-y divide-border rounded-2xl ring-1 ring-border">
             {cost.sources.map((s, i) => (
               <li key={`${i}:${s.url}`} className="flex flex-col gap-2 px-3 py-2 text-sm">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <span>
-                    {s.item} <span className="text-muted-foreground">· {s.price}</span>
+                    {s.item}
+                    {s.grams ? <span className="text-muted-foreground"> · {s.grams} g</span> : null}
+                    <span className="text-muted-foreground"> · {s.minMinor != null && s.maxMinor != null ? range(s.minMinor, s.maxMinor, cost.currency) : s.price}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-1">
                     <a href={s.url} target="_blank" rel="noreferrer noopener" className="flex items-center gap-1 text-xs text-primary hover:underline">
                       {s.store} <ExternalLink className="size-3" />
                     </a>
+                    {s.minMinor != null && stores.length > 0 ? (
+                      <span className="flex items-center gap-1">
+                        {lineBusy === i ? <Loader2 className="size-4 animate-spin text-primary" /> : null}
+                        <Select
+                          value=""
+                          disabled={lineBusy !== null || busy}
+                          aria-label={t("admin.rb.costLineChange")}
+                          title={t("admin.rb.costLineHint")}
+                          className="h-8 w-auto text-xs"
+                          onChange={(e) => e.target.value && reprice(i, e.target.value)}
+                        >
+                          <option value="">{t("admin.rb.costLineChange")}</option>
+                          {stores
+                            .filter((x) => x.name !== s.store)
+                            .map((x) => (
+                              <option key={x.id} value={x.id}>
+                                {x.name}
+                              </option>
+                            ))}
+                        </Select>
+                      </span>
+                    ) : null}
                     <Button variant="ghost" size="icon-sm" aria-label={t("admin.rb.costFixLink")} title={t("admin.rb.costFixLink")} onClick={() => (setEditing(i), setLink(s.url))}>
                       <Pencil />
                     </Button>
@@ -110,6 +175,11 @@ export function CostCard({ ctx }: { ctx: EditorApi }) {
                     </Button>
                   </span>
                 </div>
+                {lineErr?.i === i ? (
+                  <p role="alert" className="text-xs text-destructive">
+                    {lineErr.text}
+                  </p>
+                ) : null}
                 {editing === i ? (
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">

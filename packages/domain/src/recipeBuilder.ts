@@ -268,7 +268,30 @@ export type AdminTag = {
 
 // ---------- Custo ----------
 
-export type CostSource = { item: string; price: string; store: string; url: string };
+export type CostSource = {
+  item: string;
+  price: string;
+  store: string;
+  url: string;
+  /** Gramas usadas deste ingrediente na receita (para pesquisar o preço noutro supermercado). */
+  grams?: number;
+  /** Custo da quantidade usada, em cêntimos (faixa: marca mais barata a marca média). Sem isto, o custo é antigo e não se recalcula item a item. */
+  minMinor?: number;
+  maxMinor?: number;
+};
+
+/** Totais da receita = soma das linhas. Só existem se TODAS as linhas têm valores (custos antigos não têm). */
+export function costTotals(sources: CostSource[]): { minMinor: number; maxMinor: number } | null {
+  if (sources.length === 0) return null;
+  let min = 0;
+  let max = 0;
+  for (const x of sources) {
+    if (typeof x.minMinor !== "number" || typeof x.maxMinor !== "number") return null;
+    min += x.minMinor;
+    max += x.maxMinor;
+  }
+  return { minMinor: Math.round(min), maxMinor: Math.round(max) };
+}
 export type CostEstimate = {
   minMinor: number;
   maxMinor: number;
