@@ -2,7 +2,7 @@
  * Ficha A4 da receita. Monta uma página só (cabeçalho, foto, 5 caixas, ingredientes, temperos, passos)
  * e abre a janela de impressão: aí escolhe-se "Guardar como PDF". O tamanho encolhe sozinho para caber numa folha.
  */
-import { costTotals, nutrientLayout, nutrientUnit, type AdminRecipe, type AnyNutrientKey } from "@nutaveo/domain";
+import { costTotals, nutrientLayout, nutrientUnit, unpricedIngredients, type AdminRecipe, type AnyNutrientKey } from "@nutaveo/domain";
 import type { MessageKey } from "@nutaveo/i18n";
 import { API_URL } from "@/api";
 
@@ -96,7 +96,6 @@ export function recipeSheetHtml(recipe: AdminRecipe, t: T, locale: string, photo
     const cost = recipe.cost;
     const groups = new Map<string, typeof cost.sources>();
     for (const x of cost.sources) groups.set(x.store, [...(groups.get(x.store) ?? []), x]);
-    const priced = new Set(cost.sources.map((x) => x.item.trim().toLowerCase()));
     const rows = (list: typeof cost.sources) =>
       list.map((x) => `<tr><td class="ck"></td><td>${esc(x.item)}</td><td>${x.grams ? esc(`${nf(x.grams)} g`) : ""}</td><td class="r">${esc(x.minMinor != null && x.maxMinor != null ? range(x.minMinor, x.maxMinor, cost.currency) : x.price)}</td></tr>`).join("");
     const blocks = [...groups.entries()]
@@ -106,7 +105,7 @@ export function recipeSheetHtml(recipe: AdminRecipe, t: T, locale: string, photo
       })
       .join("");
     const extra = [
-      ...recipe.ingredients.filter((i) => !priced.has(i.name.trim().toLowerCase())).map((i) => `<tr><td class="ck"></td><td>${esc(i.name)}</td><td>${esc(measure(i.qty, i.unit))}</td><td class="r"></td></tr>`),
+      ...unpricedIngredients(recipe.ingredients, cost.sources).map((i) => `<tr><td class="ck"></td><td>${esc(i.name)}</td><td>${esc(measure(i.qty, i.unit))}</td><td class="r"></td></tr>`),
       ...recipe.seasonings.map((x) => `<tr><td class="ck"></td><td>${esc(x.name)}</td><td>${esc(measure(x.qty, x.unit))}</td><td class="r"></td></tr>`),
     ].join("");
     shopping = `<div id="list"><h1>${esc(t("admin.rb.pdfShoppingList"))}</h1><p class="desc">${esc(recipe.title)} · ${esc(t("admin.rb.pdfLblServings"))}: ${recipe.servings}</p>
