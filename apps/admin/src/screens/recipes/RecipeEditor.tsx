@@ -95,7 +95,7 @@ export function RecipeEditor({ id }: { id: string }) {
         </Button>
         <span className={`rounded-full px-2 py-0.5 text-xs ${recipe.status === "published" ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{t(`admin.rb.status.${recipe.status}`)}</span>
         <div className="ml-auto flex gap-2">
-          <Button variant="outline" disabled={recipe.ingredients.length === 0} onClick={() => printRecipeSheet(recipe, t, locale)} title={t("admin.rb.pdfHint")}>
+          <Button variant="outline" disabled={recipe.ingredients.length === 0} onClick={() => printRecipeSheet({ ...recipe, ...form, difficulty: form.difficulty as AdminRecipe["difficulty"] }, t, locale)} title={t("admin.rb.pdfHint")}>
             <FileDown /> {t("admin.rb.pdf")}
           </Button>
           <Button variant="outline" onClick={togglePublish}>
