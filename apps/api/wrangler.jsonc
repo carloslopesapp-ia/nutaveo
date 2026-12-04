@@ -18,7 +18,7 @@
     // Módulo 4: modelo barato para tarefas simples (ler a data de validade).
     "AI_MODEL_FAST": "claude-haiku-5-5",
     // Painel admin: modelo de imagem das receitas (a chave OPENAI_API_KEY é segredo). Fundo transparente exige gpt-image.
-    "AI_IMAGE_MODEL": "gpt-image-1"
+    "AI_IMAGE_MODEL": "gpt-image-2.5-flare"
   },
   // Módulo 3 e 4: fotos dos pratos e dos produtos. Bucket privado com jurisdição UE (ver docs/MODULO-3.md).
   "r2_buckets": [{ "binding": "PLATES", "bucket_name": "nutaveo-plates", "jurisdiction": "eu" }],
