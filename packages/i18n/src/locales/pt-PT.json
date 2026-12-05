@@ -1315,5 +1315,14 @@
   "admin.slot.image2": "Imagem 2",
   "admin.slot.image3": "Imagem 3",
   "admin.slot.image4": "Imagem 4",
-  "admin.slot.image5": "Imagem 5"
+  "admin.slot.image5": "Imagem 5",
+  "admin.ex.menuEquipment": "Material",
+  "admin.ex.equipIntro": "Cadeira, fita elástica, bola… Cada material tem o nome nos 5 idiomas. «Sem material» não se apaga.",
+  "admin.ex.equipNew": "Novo material",
+  "admin.ex.equipEdit": "Editar material",
+  "admin.ex.equipDeleteConfirm": "Apagar o material «{name}»?",
+  "admin.rb.err.equip_slug_taken": "Já existe material com este código.",
+  "admin.rb.err.equip_in_use": "Este material é usado em exercícios. Tira-o desses exercícios primeiro.",
+  "admin.rb.err.equip_builtin": "«Sem material» não se apaga. Podes mudar o nome.",
+  "admin.rb.err.equipment": "Esse material não existe."
 }

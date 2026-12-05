@@ -6,7 +6,7 @@ import type { MessageKey } from "@nutaveo/i18n";
 import type { MediaKind } from "@nutaveo/domain";
 import { BookOpen, ChefHat, Dumbbell, FlaskConical, House, Lightbulb, Recycle, ShieldAlert, Table2, Users, Wallet, type LucideIcon } from "lucide-react";
 
-export type Page = { path: string; title: MessageKey; media?: MediaKind; screen?: "recipes" | "categories" | "meals" | "tags" | "stores" | "exercises" | "exerciseCategories" };
+export type Page = { path: string; title: MessageKey; media?: MediaKind; screen?: "recipes" | "categories" | "meals" | "tags" | "stores" | "exercises" | "exerciseCategories" | "exerciseEquipment" };
 export type Section = { key: string; title: MessageKey; icon: LucideIcon; pages: Page[] };
 
 /** Grupo "Conteúdos": secções com submenus. Sem páginas = "em breve". */
@@ -31,6 +31,7 @@ export const contentSections: Section[] = [
     pages: [
       { path: "exercises/list", title: "admin.ex.menuList", screen: "exercises" },
       { path: "exercises/categories", title: "admin.rb.menuCategories", screen: "exerciseCategories" },
+      { path: "exercises/equipment", title: "admin.ex.menuEquipment", screen: "exerciseEquipment" },
       { path: "exercises/media", title: "admin.media", media: "exercises" },
     ],
   },

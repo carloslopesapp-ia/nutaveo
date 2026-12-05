@@ -100,6 +100,8 @@ export function App() {
             <ExerciseList />
           ) : page?.screen === "exerciseCategories" ? (
             <Categories kind="exercise" />
+          ) : page?.screen === "exerciseEquipment" ? (
+            <Categories kind="equipment" />
           ) : page?.screen === "recipes" ? (
             <RecipeList />
           ) : page?.screen === "categories" ? (

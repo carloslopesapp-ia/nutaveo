@@ -1,6 +1,6 @@
 /** Painel admin: exercícios na base de dados (Módulo 9). A app só vê os publicados. */
 import { describe, expect, it } from "vitest";
-import { exercises as staticExercises, type AdminExercise, type AdminExerciseCategory, type AdminExerciseListItem, type ExercisesResponse } from "@nutaveo/domain";
+import { exercises as staticExercises, type AdminEquipment, type AdminExercise, type AdminExerciseCategory, type AdminExerciseListItem, type ExercisesResponse } from "@nutaveo/domain";
 import { linkFrom, setup } from "./helpers";
 
 const carlos = { name: "Carlos", email: "admin@example.com", password: "uma-frase-segura-123", locale: "pt-PT" };
@@ -109,6 +109,34 @@ describe("exercícios no painel", () => {
     expect((await a.json("POST", "/admin/exercise-categories", { slug: "yoga", names })).status).toBe(409);
     expect((await a.json<{ error: string }>("DELETE", "/admin/exercise-categories/excat_core")).body.error).toBe("ex_cat_in_use");
     expect((await a.json("DELETE", `/admin/exercise-categories/${created.body.id}`)).status).toBe(200);
+  });
+
+  it("material: criar, usar num exercício, mudar o código, não apagar em uso nem o 'sem material'", async () => {
+    const a = await admin();
+    const list = await a.json<{ equipment: AdminEquipment[] }>("GET", "/admin/exercise-equipment");
+    expect(list.body.equipment.map((q) => q.slug)).toEqual(["none", "chair", "broomstick", "band", "ball"]);
+    expect(list.body.equipment.find((q) => q.slug === "chair")!.exerciseCount).toBeGreaterThan(0);
+    const names = { "pt-PT": "Garrafas de água", "pt-BR": "Garrafas de água", "es-ES": "Botellas de agua", "en-GB": "Water bottles", "en-US": "Water bottles" };
+    const created = await a.json<{ id: string }>("POST", "/admin/exercise-equipment", { slug: "bottles", names });
+    expect(created.status).toBe(200);
+    expect((await a.json("POST", "/admin/exercise-equipment", { slug: "bottles", names })).status).toBe(409);
+
+    const ex = (await a.json<AdminExercise>("GET", "/admin/exercises/ex_band-curl")).body;
+    expect((await a.json("PUT", `/admin/exercises/${ex.id}`, full(ex, { equipment: ["nada"] }))).status).toBe(400);
+    expect((await a.json("PUT", `/admin/exercises/${ex.id}`, full(ex, { equipment: ["bottles"] }))).status).toBe(200);
+    let app = (await a.json<ExercisesResponse>("GET", "/me/exercises?locale=es-ES")).body;
+    expect(app.equipment.find((q) => q.slug === "bottles")!.name).toBe("Botellas de agua");
+
+    // mudar o código acompanha os exercícios
+    expect((await a.json("PUT", `/admin/exercise-equipment/${created.body.id}`, { slug: "water-bottles", names })).status).toBe(200);
+    expect((await a.json<AdminExercise>("GET", `/admin/exercises/${ex.id}`)).body.equipment).toEqual(["water-bottles"]);
+
+    expect((await a.json<{ error: string }>("DELETE", `/admin/exercise-equipment/${created.body.id}`)).body.error).toBe("equip_in_use");
+    expect((await a.json<{ error: string }>("DELETE", "/admin/exercise-equipment/exeq_none")).body.error).toBe("equip_builtin");
+    await a.json("PUT", `/admin/exercises/${ex.id}`, full(ex, { equipment: ["band"] }));
+    expect((await a.json("DELETE", `/admin/exercise-equipment/${created.body.id}`)).status).toBe(200);
+    app = (await a.json<ExercisesResponse>("GET", "/me/exercises")).body;
+    expect(app.equipment.some((q) => q.slug === "water-bottles")).toBe(false);
   });
 
   it("só o admin entra", async () => {

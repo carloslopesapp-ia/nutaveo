@@ -60,6 +60,7 @@ exercisesRoutes.get("/", async (c) => {
   const body: ExercisesResponse = {
     exercises: published.exercises.map((e) => ({ ...e, favorite: fav.has(e.slug) })),
     categories: published.categories,
+    equipment: published.equipment,
     ageGroup: ageGroupFromBirthYear(p?.birthYear),
   };
   return c.json(body);

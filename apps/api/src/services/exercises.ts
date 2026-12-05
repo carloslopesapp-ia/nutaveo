@@ -12,7 +12,6 @@ import {
   type AdminExercise,
   type AdminExerciseListItem,
   type AgeGroup,
-  type Equipment,
   type ExerciseCategoryInfo,
   type ExerciseLevel,
   type ExerciseMeasure,
@@ -22,7 +21,7 @@ import {
 } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import type { Db } from "../db/client";
-import { exercise, exerciseCategory } from "../db/schema";
+import { exercise, exerciseCategory, exerciseEquipment } from "../db/schema";
 import type { PhotoStore } from "../storage/photos";
 
 export type ExerciseRow = typeof exercise.$inferSelect;
@@ -61,7 +60,7 @@ export async function toAdminExercise(r: ExerciseRow, photos: PhotoStore): Promi
     id: r.id,
     slug: r.slug,
     categoryId: r.categoryId,
-    equipment: parse<Equipment[]>(r.equipment, ["none"]),
+    equipment: parse<string[]>(r.equipment, ["none"]),
     ages: parse<AgeGroup[]>(r.ages, []),
     level: r.level as ExerciseLevel,
     place: r.place === "outdoor" ? "outdoor" : "home",
@@ -98,20 +97,24 @@ export async function toListItem(r: ExerciseRow, photos: PhotoStore, locale: Loc
 }
 
 /** O que a app recebe: só os exercícios publicados, com as palavras no idioma pedido (ou pt-PT se faltar). */
-export async function publishedExercises(db: Db, locale: Locale): Promise<{ exercises: Omit<ExerciseSummary, "favorite">[]; categories: ExerciseCategoryInfo[] }> {
-  const [cats, rows] = await Promise.all([
+export async function publishedExercises(db: Db, locale: Locale): Promise<{ exercises: Omit<ExerciseSummary, "favorite">[]; categories: ExerciseCategoryInfo[]; equipment: ExerciseCategoryInfo[] }> {
+  const [cats, rows, equip] = await Promise.all([
     db.select().from(exerciseCategory).orderBy(asc(exerciseCategory.position), asc(exerciseCategory.slug)),
     db.select().from(exercise).where(eq(exercise.status, "published")).orderBy(asc(exercise.position), asc(exercise.slug)),
+    db.select().from(exerciseEquipment).orderBy(asc(exerciseEquipment.position), asc(exerciseEquipment.slug)),
   ]);
+  const nameIn = (json: string, slug: string) => {
+    const names = parse<Record<string, string>>(json, {});
+    return names[locale] || names["pt-PT"] || slug;
+  };
   const catOrder = new Map(cats.map((c, i) => [c.id, i]));
   const catSlug = new Map(cats.map((c) => [c.id, c.slug]));
   rows.sort((a, b) => (catOrder.get(a.categoryId) ?? 999) - (catOrder.get(b.categoryId) ?? 999));
   const used = new Set(rows.map((r) => r.categoryId));
+  const usedEquip = new Set(rows.flatMap((r) => parse<string[]>(r.equipment, [])));
   return {
-    categories: cats.filter((c) => used.has(c.id)).map((c) => {
-      const names = parse<Record<string, string>>(c.names, {});
-      return { slug: c.slug, name: names[locale] || names["pt-PT"] || c.slug };
-    }),
+    categories: cats.filter((c) => used.has(c.id)).map((c) => ({ slug: c.slug, name: nameIn(c.names, c.slug) })),
+    equipment: equip.filter((q) => usedEquip.has(q.slug)).map((q) => ({ slug: q.slug, name: nameIn(q.names, q.slug) })),
     exercises: rows.map((r) => {
       const texts = textsOf(r);
       const t = texts[locale]?.title ? texts[locale]! : texts["pt-PT"] ?? { title: r.slug, summary: "", steps: [] };
@@ -119,7 +122,7 @@ export async function publishedExercises(db: Db, locale: Locale): Promise<{ exer
       return {
         slug: r.slug,
         category: catSlug.get(r.categoryId) ?? "",
-        equipment: parse<Equipment[]>(r.equipment, ["none"]),
+        equipment: parse<string[]>(r.equipment, ["none"]),
         ages: parse<AgeGroup[]>(r.ages, []),
         level: r.level as ExerciseLevel,
         place: r.place === "outdoor" ? "outdoor" : "home",
