@@ -194,9 +194,10 @@ export const EXERCISE_IMAGE_SLOTS = ["image", "image2", "image3", "image4", "ima
  * Um exercício como a app o recebe: os números + as palavras no idioma pedido.
  * A categoria é o código de uma categoria da base de dados (as 7 de origem ou outras criadas no painel).
  */
-export type ExerciseSummary = Omit<ExerciseDef, "category"> & { category: string; favorite: boolean; text: ExerciseTextFields };
+export type ExerciseSummary = Omit<ExerciseDef, "category" | "equipment"> & { category: string; equipment: string[]; favorite: boolean; text: ExerciseTextFields };
 export type ExerciseCategoryInfo = { slug: string; name: string };
-export type ExercisesResponse = { exercises: ExerciseSummary[]; categories: ExerciseCategoryInfo[]; ageGroup: AgeGroup | null };
+/** `equipment`: o material (código + nome no idioma), gerido no painel. "none" = sem material. */
+export type ExercisesResponse = { exercises: ExerciseSummary[]; categories: ExerciseCategoryInfo[]; equipment: ExerciseCategoryInfo[]; ageGroup: AgeGroup | null };
 
 // ---------- Painel admin (exercícios na base de dados) ----------
 
@@ -221,12 +222,16 @@ export const exerciseMeasures = ["reps", "seconds", "minutes"] as const;
 export type ExerciseMeasure = (typeof exerciseMeasures)[number];
 
 export type AdminExerciseCategory = { id: string; slug: string; names: Record<string, string>; position: number; exerciseCount: number };
+/** Material (cadeira, fita elástica...): mesma forma que a categoria. O "none" (sem material) não se apaga. */
+export type AdminEquipment = AdminExerciseCategory;
+export const NO_EQUIPMENT = "none";
 
 export type AdminExercise = {
   id: string;
   slug: string;
   categoryId: string;
-  equipment: Equipment[];
+  /** Códigos do material (tabela exercise_equipment). */
+  equipment: string[];
   ages: AgeGroup[];
   level: ExerciseLevel;
   place: "home" | "outdoor";
@@ -253,7 +258,7 @@ export type AdminExerciseListItem = {
   title: string;
   level: ExerciseLevel;
   ages: AgeGroup[];
-  equipment: Equipment[];
+  equipment: string[];
   status: ExerciseStatus;
   /** Idiomas com título, resumo ou passos em falta. */
   missingLocales: string[];

@@ -7,8 +7,8 @@ import { ArrowDown, ArrowLeft, ArrowUp, Loader2, Plus, Trash2 } from "lucide-rea
 import {
   EXERCISE_ADMIN_LIMITS as L,
   EXERCISE_IMAGE_SLOTS,
+  NO_EQUIPMENT,
   ageGroups,
-  equipmentList,
   exerciseLevels,
   exerciseMeasures,
   exerciseTextComplete,
@@ -18,7 +18,6 @@ import {
   suggestedLoad,
   type AdminExercise,
   type AgeGroup,
-  type Equipment,
   type ExerciseTextFields,
   type ExerciseTextList,
 } from "@nutaveo/domain";
@@ -30,7 +29,7 @@ import { Card, Field, Select, Textarea } from "@/components/form";
 import { useT } from "@/i18n";
 import { Slot } from "../Media";
 import { useErrorText } from "../recipes/shared";
-import { ageKey, equipKey, levelKey, useExerciseCategories } from "./shared";
+import { ageKey, levelKey, useExerciseCategories, useExerciseEquipment } from "./shared";
 
 type Form = Omit<AdminExercise, "id" | "slug" | "hasImage" | "hasVideo" | "media" | "updatedAt">;
 const formFrom = (x: AdminExercise): Form => {
@@ -57,6 +56,7 @@ export function ExerciseEditor({ id }: { id: string }) {
   const t = useT();
   const errText = useErrorText();
   const { categories, name } = useExerciseCategories();
+  const equip = useExerciseEquipment();
   const [ex, setEx] = useState<AdminExercise | null>(null);
   const [form, setForm] = useState<Form | null>(null);
   const [lang, setLang] = useState<Locale>("pt-PT");
@@ -126,11 +126,11 @@ export function ExerciseEditor({ id }: { id: string }) {
     await api("DELETE", `/admin/exercises/${id}`);
     location.hash = "#/exercises/list";
   }
-  function setEquipment(q: Equipment) {
+  function setEquipment(q: string) {
     let next = toggle(form!.equipment, q);
-    if (q === "none" && next.includes("none")) next = ["none"];
-    else if (q !== "none") next = next.filter((x) => x !== "none");
-    setForm({ ...form!, equipment: next.length ? next : ["none"] });
+    if (q === NO_EQUIPMENT && next.includes(NO_EQUIPMENT)) next = [NO_EQUIPMENT];
+    else if (q !== NO_EQUIPMENT) next = next.filter((x) => x !== NO_EQUIPMENT);
+    setForm({ ...form!, equipment: next.length ? next : [NO_EQUIPMENT] });
   }
   function setAges(a: AgeGroup) {
     const next = toggle(form!.ages, a);
@@ -200,7 +200,7 @@ export function ExerciseEditor({ id }: { id: string }) {
             </Select>
           </Field>
         </div>
-        <Chips label={t("admin.ex.equipment")} items={equipmentList} selected={form.equipment} text={(q) => t(equipKey(q))} onToggle={setEquipment} />
+        <Chips label={t("admin.ex.equipment")} items={equip.equipment.map((q) => q.slug)} selected={form.equipment} text={equip.label} onToggle={setEquipment} />
         <Chips label={t("admin.ex.ages")} items={ageGroups} selected={form.ages} text={(a) => t(ageKey(a))} onToggle={setAges} />
       </Card>
 

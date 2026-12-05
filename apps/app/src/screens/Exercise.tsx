@@ -18,12 +18,10 @@ import {
   EXERCISE_LIMITS,
   addDays,
   ageGroups,
-  equipmentList,
   exerciseKind,
   suggestedLoad,
   weekStart,
   type AgeGroup,
-  type Equipment,
   type ExerciseSummary,
   type ExerciseTextFields,
   type ExercisesResponse,
@@ -38,10 +36,12 @@ const catIcons: Record<string, LucideIcon> = {
 };
 const catIcon = (c: string): LucideIcon => catIcons[c] ?? Dumbbell;
 
+/** Nome do material no idioma da pessoa (vem da API; o material é gerido no painel admin). */
+const equipName = (data: ExercisesResponse, slug: string) => data.equipment.find((q) => q.slug === slug)?.name ?? slug;
+
 /** As palavras de cada exercício, por slug (vêm da API no idioma da pessoa; o conteúdo é gerido no painel admin). */
 type ExercisesContent = { exercises: Record<string, ExerciseTextFields> };
 const ageKey = (a: AgeGroup) => `exercise.age.${a}` as MessageKey;
-const equipKey = (e: Equipment) => `exercise.equip.${e}` as MessageKey;
 const levelKey = (l: string) => `exercise.level.${l}` as MessageKey;
 
 /** Sem acentos nem maiúsculas, para a pesquisa achar "bracos" em "Braços". */
@@ -115,6 +115,7 @@ export function Exercise({ onClose }: Props) {
         exercise={current}
         content={content}
         categoryName={data.categories.find((c) => c.slug === current.category)?.name ?? ""}
+        equipNames={Object.fromEntries(data.equipment.map((q) => [q.slug, q.name]))}
         age={loadAge}
         initialDate={pickDate ?? localToday()}
         onBack={() => setOpen(null)}
@@ -198,7 +199,7 @@ function Library({ data, content, age, loadAge, onAge, pickDate, onCancelPick, o
   const loadText = useLoadText();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
-  const [equip, setEquip] = useState<Equipment | null>(null);
+  const [equip, setEquip] = useState<string | null>(null);
   const [onlyFav, setOnlyFav] = useState(false);
 
   const shown = useMemo(() => {
@@ -261,9 +262,9 @@ function Library({ data, content, age, loadAge, onAge, pickDate, onCancelPick, o
         })}
       </div>
       <div className="chips" role="group" aria-label={t("exercise.filter.equipTitle")}>
-        {equipmentList.map((q2) => (
+        {data.equipment.map(({ slug: q2, name }) => (
           <button key={q2} className={equip === q2 ? "chip on" : "chip"} aria-pressed={equip === q2} onClick={() => setEquip(equip === q2 ? null : q2)}>
-            {t(equipKey(q2))}
+            {name}
           </button>
         ))}
         <button className={onlyFav ? "chip on" : "chip"} aria-pressed={onlyFav} onClick={() => setOnlyFav(!onlyFav)}>
@@ -286,7 +287,7 @@ function Library({ data, content, age, loadAge, onAge, pickDate, onCancelPick, o
                     <span className="recipe-title">{text?.title ?? e.slug}</span>
                     <span className="small">{loadText(e, loadAge)}</span>
                     <span className="small">
-                      {e.equipment.map((x) => t(equipKey(x))).join(", ")} · {t(levelKey(e.level))}
+                      {e.equipment.map((x) => equipName(data, x)).join(", ")} · {t(levelKey(e.level))}
                     </span>
                   </span>
                   <ChevronRight size={18} aria-hidden="true" />
@@ -351,6 +352,8 @@ type DetailProps = {
   content: ExercisesContent;
   /** Nome da categoria no idioma da pessoa. */
   categoryName: string;
+  /** Nomes do material por código. */
+  equipNames: Record<string, string>;
   age: AgeGroup;
   /** Dia que vem já escolhido na caixa de data. */
   initialDate: string;
@@ -359,7 +362,7 @@ type DetailProps = {
   onAdded: () => void;
 };
 
-function ExerciseDetail({ exercise: e, content, categoryName, age, initialDate, onBack, onFavorite, onAdded }: DetailProps) {
+function ExerciseDetail({ exercise: e, content, categoryName, equipNames, age, initialDate, onBack, onFavorite, onAdded }: DetailProps) {
   const t = useT();
   const loadText = useLoadText();
   const text = content.exercises[e.slug];
@@ -428,7 +431,7 @@ function ExerciseDetail({ exercise: e, content, categoryName, age, initialDate, 
         </span>
         {e.equipment.map((x) => (
           <span key={x} className="chip static">
-            {x === "chair" && <Armchair size={14} aria-hidden="true" />} {t(equipKey(x))}
+            {x === "chair" && <Armchair size={14} aria-hidden="true" />} {equipNames[x] ?? x}
           </span>
         ))}
       </div>

@@ -465,6 +465,16 @@ export const exerciseCategory = pgTable("exercise_category", {
   updatedAt: updatedAt(),
 });
 
+/** Material dos exercícios (cadeira, fita elástica...): nomes nos 5 idiomas, gerido no painel. "none" = sem material. */
+export const exerciseEquipment = pgTable("exercise_equipment", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  names: text("names").notNull(),
+  position: integer("position").notNull().default(0),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
 /**
  * Os exercícios (painel admin). O slug não muda depois de criado: é a chave das imagens/vídeos no R2
  * (exercises/<slug>.webp|mp4), dos favoritos e do plano de cada pessoa.

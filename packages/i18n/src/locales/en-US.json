@@ -1315,5 +1315,14 @@
   "admin.slot.image2": "Image 2",
   "admin.slot.image3": "Image 3",
   "admin.slot.image4": "Image 4",
-  "admin.slot.image5": "Image 5"
+  "admin.slot.image5": "Image 5",
+  "admin.ex.menuEquipment": "Equipment",
+  "admin.ex.equipIntro": "Chair, resistance band, ball… Each item has its name in the 5 languages. “No equipment” cannot be deleted.",
+  "admin.ex.equipNew": "New equipment",
+  "admin.ex.equipEdit": "Edit equipment",
+  "admin.ex.equipDeleteConfirm": "Delete the equipment “{name}”?",
+  "admin.rb.err.equip_slug_taken": "Equipment with this code already exists.",
+  "admin.rb.err.equip_in_use": "This equipment is used in exercises. Remove it from them first.",
+  "admin.rb.err.equip_builtin": "“No equipment” cannot be deleted. You can rename it.",
+  "admin.rb.err.equipment": "That equipment does not exist."
 }

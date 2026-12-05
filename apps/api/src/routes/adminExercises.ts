@@ -2,6 +2,7 @@
  * Painel admin: exercícios (Módulo 9) e as suas categorias.
  *
  * GET/POST        /admin/exercise-categories          PUT/DELETE /admin/exercise-categories/:id
+ * GET/POST        /admin/exercise-equipment           PUT/DELETE /admin/exercise-equipment/:id   (material; "none" não se apaga)
  * GET             /admin/exercises?category=&level=&age=&equipment=&status=&q=&locale=
  * POST            /admin/exercises                    { slug, categoryId, title }  cria um rascunho (título em pt-PT)
  * GET/PUT/DELETE  /admin/exercises/:id                PUT = ficha inteira (dados + textos nos 5 idiomas + estado)
@@ -15,18 +16,19 @@ import { asc, count, eq } from "drizzle-orm";
 import { z } from "zod";
 import {
   EXERCISE_ADMIN_LIMITS as L,
+  NO_EQUIPMENT,
   ageGroups,
-  equipmentList,
   exerciseLevels,
   exerciseMeasures,
   exerciseStatuses,
   missingExerciseLocales,
+  type AdminEquipment,
   type AdminExerciseCategory,
 } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
 import type { AppEnv } from "../context";
-import { auditLog, exercise, exerciseCategory, exerciseFavorite, exercisePlan } from "../db/schema";
+import { auditLog, exercise, exerciseCategory, exerciseEquipment, exerciseFavorite, exercisePlan } from "../db/schema";
 import { EXERCISE_SLUG, exerciseImageKeys, exerciseVideoKeys, textsOf, toAdminExercise, toListItem } from "../services/exercises";
 
 type E = AppEnv & { Variables: { adminEmail: string } };
@@ -94,6 +96,64 @@ adminExercises.delete("/exercise-categories/:id", async (c) => {
   return c.json({ ok: true });
 });
 
+// ---------- Material (cadeira, fita elástica...) ----------
+
+async function equipmentList(c: { var: AppEnv["Variables"] }): Promise<AdminEquipment[]> {
+  const [rows, exs] = await Promise.all([
+    c.var.db.select().from(exerciseEquipment).orderBy(asc(exerciseEquipment.position), asc(exerciseEquipment.slug)),
+    c.var.db.select({ equipment: exercise.equipment }).from(exercise),
+  ]);
+  const n = new Map<string, number>();
+  for (const x of exs) for (const q of JSON.parse(x.equipment) as string[]) n.set(q, (n.get(q) ?? 0) + 1);
+  return rows.map((k) => ({ id: k.id, slug: k.slug, names: JSON.parse(k.names), position: k.position, exerciseCount: n.get(k.slug) ?? 0 }));
+}
+
+adminExercises.get("/exercise-equipment", async (c) => c.json({ equipment: await equipmentList(c) }));
+
+adminExercises.post("/exercise-equipment", async (c) => {
+  const p = categoryInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const [dup] = await c.var.db.select({ id: exerciseEquipment.id }).from(exerciseEquipment).where(eq(exerciseEquipment.slug, p.data.slug));
+  if (dup) return c.json({ error: "equip_slug_taken" }, 409);
+  const id = newId("exeq");
+  await c.var.db.insert(exerciseEquipment).values({ id, slug: p.data.slug, names: JSON.stringify(p.data.names), position: p.data.position ?? 999 });
+  await audit(c, `admin.exercise-equipment.create:${p.data.slug}`);
+  return c.json({ ok: true, id });
+});
+
+/** Mudar o código do material muda-o também nos exercícios que o usam. O "none" mantém o código. */
+adminExercises.put("/exercise-equipment/:id", async (c) => {
+  const p = categoryInput.safeParse(await c.req.json().catch(() => null));
+  if (!p.success) return bad(c);
+  const { db } = c.var;
+  const [cur] = await db.select().from(exerciseEquipment).where(eq(exerciseEquipment.id, c.req.param("id")));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  const slug = cur.slug === NO_EQUIPMENT ? NO_EQUIPMENT : p.data.slug;
+  if (slug !== cur.slug) {
+    const [dup] = await db.select({ id: exerciseEquipment.id }).from(exerciseEquipment).where(eq(exerciseEquipment.slug, slug));
+    if (dup) return c.json({ error: "equip_slug_taken" }, 409);
+    const exs = await db.select({ id: exercise.id, equipment: exercise.equipment }).from(exercise);
+    for (const x of exs) {
+      const list = JSON.parse(x.equipment) as string[];
+      if (list.includes(cur.slug)) await db.update(exercise).set({ equipment: JSON.stringify(list.map((q) => (q === cur.slug ? slug : q))) }).where(eq(exercise.id, x.id));
+    }
+  }
+  await db.update(exerciseEquipment).set({ slug, names: JSON.stringify(p.data.names), position: p.data.position ?? cur.position, updatedAt: new Date() }).where(eq(exerciseEquipment.id, cur.id));
+  await audit(c, `admin.exercise-equipment.update:${slug}`);
+  return c.json({ ok: true });
+});
+
+adminExercises.delete("/exercise-equipment/:id", async (c) => {
+  const [cur] = await c.var.db.select().from(exerciseEquipment).where(eq(exerciseEquipment.id, c.req.param("id")));
+  if (!cur) return c.json({ error: "not_found" }, 404);
+  if (cur.slug === NO_EQUIPMENT) return c.json({ error: "equip_builtin" }, 409);
+  const used = (await equipmentList(c)).find((q) => q.id === cur.id)?.exerciseCount ?? 0;
+  if (used > 0) return c.json({ error: "equip_in_use", exercises: used }, 409);
+  await c.var.db.delete(exerciseEquipment).where(eq(exerciseEquipment.id, cur.id));
+  await audit(c, `admin.exercise-equipment.delete:${cur.slug}`);
+  return c.json({ ok: true });
+});
+
 // ---------- Exercícios ----------
 
 adminExercises.get("/exercises", async (c) => {
@@ -154,7 +214,7 @@ const textInput = z.object({
 const updateInput = z
   .object({
     categoryId: z.string().min(1),
-    equipment: z.array(z.enum(equipmentList)).min(1).max(equipmentList.length),
+    equipment: z.array(z.string().regex(/^[a-z0-9_-]{2,40}$/)).min(1).max(20),
     ages: z.array(z.enum(ageGroups)).min(1).max(ageGroups.length),
     level: z.enum(exerciseLevels),
     place: z.enum(["home", "outdoor"]),
@@ -178,6 +238,8 @@ adminExercises.put("/exercises/:id", async (c) => {
   const d = p.data;
   const [cat] = await db.select({ id: exerciseCategory.id }).from(exerciseCategory).where(eq(exerciseCategory.id, d.categoryId));
   if (!cat) return bad(c, "category");
+  const known = new Set((await db.select({ slug: exerciseEquipment.slug }).from(exerciseEquipment)).map((q) => q.slug));
+  if (d.equipment.some((q) => !known.has(q))) return bad(c, "equipment");
   // "Sem material" não se junta a outro material.
   const equipment = d.equipment.includes("none") && d.equipment.length > 1 ? d.equipment.filter((q) => q !== "none") : [...new Set(d.equipment)];
   const ages = ageGroups.filter((a) => d.ages.includes(a));

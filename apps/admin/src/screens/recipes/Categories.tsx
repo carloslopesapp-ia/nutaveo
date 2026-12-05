@@ -1,4 +1,4 @@
-/** Categorias das receitas, Refeições e Categorias dos exercícios: o mesmo ecrã para criar, editar e apagar. */
+/** Categorias das receitas, Refeições, Categorias e Material dos exercícios: o mesmo ecrã para criar, editar e apagar. */
 import { useState } from "react";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import type { AdminCategory } from "@nutaveo/domain";
@@ -9,25 +9,27 @@ import { Input } from "@/components/ui/input";
 import { Card, Field } from "@/components/form";
 import { useT } from "@/i18n";
 import { useCategories, useErrorText, useMeals } from "./shared";
-import { useExerciseCategories } from "../exercises/shared";
+import { useExerciseCategories, useExerciseEquipment } from "../exercises/shared";
 
 const empty = () => ({ id: null as string | null, slug: "", names: Object.fromEntries(locales.map((l) => [l, ""])) as Record<Locale, string> });
 
 const TEXTS = {
   category: { path: "/admin/recipe-categories", intro: "admin.rb.catIntro", add: "admin.rb.catNew", edit: "admin.rb.catEdit", count: "admin.rb.catCount", del: "admin.rb.catDeleteConfirm", ph: "vegan" },
   meal: { path: "/admin/recipe-meals", intro: "admin.rb.mealIntro", add: "admin.rb.mealNew", edit: "admin.rb.mealEdit", count: "admin.rb.mealCount", del: "admin.rb.mealDeleteConfirm", ph: "breakfast" },
+  equipment: { path: "/admin/exercise-equipment", intro: "admin.ex.equipIntro", add: "admin.ex.equipNew", edit: "admin.ex.equipEdit", count: "admin.ex.catCount", del: "admin.ex.equipDeleteConfirm", ph: "dumbbells" },
   exercise: { path: "/admin/exercise-categories", intro: "admin.ex.catIntro", add: "admin.rb.catNew", edit: "admin.rb.catEdit", count: "admin.ex.catCount", del: "admin.rb.catDeleteConfirm", ph: "yoga" },
 } as const;
 
-export function Categories({ kind = "category" }: { kind?: "category" | "meal" | "exercise" }) {
+export function Categories({ kind = "category" }: { kind?: "category" | "meal" | "exercise" | "equipment" }) {
   const t = useT();
   const errText = useErrorText();
   const k = TEXTS[kind];
   const cats = useCategories();
   const mealsHook = useMeals();
   const exHook = useExerciseCategories();
-  const { name, reload } = kind === "meal" ? mealsHook : kind === "exercise" ? exHook : cats;
-  const categories: AdminCategory[] = kind === "meal" ? mealsHook.meals : kind === "exercise" ? exHook.asCategories : cats.categories;
+  const eqHook = useExerciseEquipment();
+  const { name, reload } = kind === "meal" ? mealsHook : kind === "exercise" ? exHook : kind === "equipment" ? eqHook : cats;
+  const categories: AdminCategory[] = kind === "meal" ? mealsHook.meals : kind === "exercise" ? exHook.asCategories : kind === "equipment" ? eqHook.asCategories : cats.categories;
   const [form, setForm] = useState<ReturnType<typeof empty> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

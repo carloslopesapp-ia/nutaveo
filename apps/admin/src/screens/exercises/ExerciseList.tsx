@@ -1,7 +1,7 @@
 /** Lista de exercícios com filtros (categoria, nível, idade, material, estado) e pesquisa + criar um novo. */
 import { useEffect, useMemo, useState } from "react";
 import { Film, ImageOff, Languages, Loader2, Plus } from "lucide-react";
-import { ageGroups, equipmentList, exerciseLevels, type AdminExerciseListItem } from "@nutaveo/domain";
+import { ageGroups, exerciseLevels, type AdminExerciseListItem } from "@nutaveo/domain";
 import { localeNames, type Locale } from "@nutaveo/i18n";
 import { API_URL, api } from "@/api";
 import { Button } from "@/components/ui/button";
@@ -9,13 +9,14 @@ import { Input } from "@/components/ui/input";
 import { Card, Field, Select } from "@/components/form";
 import { useLocale, useT } from "@/i18n";
 import { useErrorText } from "../recipes/shared";
-import { ageKey, equipKey, levelKey, useExerciseCategories } from "./shared";
+import { ageKey, levelKey, useExerciseCategories, useExerciseEquipment } from "./shared";
 
 export function ExerciseList() {
   const t = useT();
   const { locale } = useLocale();
   const errText = useErrorText();
   const { categories, name } = useExerciseCategories();
+  const equip = useExerciseEquipment();
   const [filters, setFilters] = useState({ category: "", level: "", age: "", equipment: "", status: "", q: "" });
   const [items, setItems] = useState<AdminExerciseListItem[] | null>(null);
   const [creating, setCreating] = useState(false);
@@ -78,9 +79,9 @@ export function ExerciseList() {
         <Field label={t("admin.ex.equipment")}>
           <Select value={filters.equipment} onChange={set("equipment")} className="w-44 bg-card">
             <option value="">{t("admin.rb.all")}</option>
-            {equipmentList.map((q) => (
-              <option key={q} value={q}>
-                {t(equipKey(q))}
+            {equip.equipment.map((q) => (
+              <option key={q.id} value={q.slug}>
+                {equip.name(q)}
               </option>
             ))}
           </Select>
@@ -146,7 +147,7 @@ export function ExerciseList() {
                 <div className="min-w-0 flex-1">
                   <h3 className="truncate font-heading text-base font-bold">{x.title}</h3>
                   <p className="truncate text-xs text-muted-foreground">
-                    {catName.get(x.categoryId) ?? ""} · {t(levelKey(x.level))} · {x.equipment.map((q) => t(equipKey(q))).join(", ")}
+                    {catName.get(x.categoryId) ?? ""} · {t(levelKey(x.level))} · {x.equipment.map(equip.label).join(", ")}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <span className={`rounded-full px-2 py-0.5 text-xs ${x.status === "published" ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>
