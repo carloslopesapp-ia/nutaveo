@@ -28,6 +28,7 @@ import type { ProductCatalog } from "./catalog/openfoodfacts";
 import type { ImageGenerator } from "./ai/images";
 import type { CostEstimator } from "./ai/cost";
 import { adminRecipes } from "./routes/adminRecipes";
+import { adminExercises } from "./routes/adminExercises";
 
 export type Deps = {
   db: Db;
@@ -106,6 +107,7 @@ export function createApp<E extends object>(makeDeps: (env: E) => Deps) {
   app.route("/me", me);
   app.route("/admin", admin);
   app.route("/admin", adminRecipes);
+  app.route("/admin", adminExercises);
   app.route("/payments", webhooks);
   app.route("/market", market);
   app.route("/foods", foods);

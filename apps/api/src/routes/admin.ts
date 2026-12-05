@@ -7,13 +7,14 @@
  * DELETE /admin/media/:kind/:slug/:slot      tira o ficheiro da moldura
  *
  * kind = recipes | exercises | waste. Cada ação fica no registo (audit_log).
+ * Os exercícios vêm da base de dados (painel > Exercícios); receitas e desperdício ainda vêm do código.
  */
 import { Hono } from "hono";
 import { MEDIA_LIMITS, isMediaKind, mediaFormats, mediaKey, mediaKeys, mediaSlots, mediaSlugs, type AdminMediaResponse, type MediaKind } from "@nutaveo/domain";
 import { requireAdmin } from "../admin";
 import type { AppEnv } from "../context";
-import { auditLog, user } from "../db/schema";
-import { eq } from "drizzle-orm";
+import { auditLog, exercise, user } from "../db/schema";
+import { asc, eq } from "drizzle-orm";
 
 export const admin = new Hono<AppEnv & { Variables: { adminEmail: string } }>();
 admin.use("*", requireAdmin);
@@ -23,12 +24,19 @@ admin.get("/me", async (c) => {
   return c.json({ email: c.var.adminEmail, name: u?.name ?? "" });
 });
 
+/** Os conteúdos de um tipo (os exercícios estão na base de dados). */
+async function slugsOf(c: { var: AppEnv["Variables"] }, kind: MediaKind): Promise<string[]> {
+  if (kind !== "exercises") return mediaSlugs(kind);
+  const rows = await c.var.db.select({ slug: exercise.slug }).from(exercise).orderBy(asc(exercise.position), asc(exercise.slug));
+  return rows.map((r) => r.slug);
+}
+
 admin.get("/media/:kind", async (c) => {
   const kind = c.req.param("kind");
   if (!isMediaKind(kind)) return c.json({ error: "not_found" }, 404);
   const slots = Object.keys(mediaSlots[kind]);
   const items = await Promise.all(
-    mediaSlugs(kind).map(async (slug) => {
+    (await slugsOf(c, kind)).map(async (slug) => {
       const entries = await Promise.all(
         slots.map(async (slot) => {
           const found = await Promise.all(mediaKeys(kind, slug, slot).map((k) => c.var.photos.exists(k)));
@@ -42,8 +50,8 @@ admin.get("/media/:kind", async (c) => {
 });
 
 /** Confirma tipo, conteúdo e moldura. Devolve null se não existir. */
-function target(kind: string, slug: string, slot: string): { kind: MediaKind; type: "image" | "video" } | null {
-  if (!isMediaKind(kind) || !mediaSlugs(kind).includes(slug)) return null;
+async function target(c: { var: AppEnv["Variables"] }, kind: string, slug: string, slot: string): Promise<{ kind: MediaKind; type: "image" | "video" } | null> {
+  if (!isMediaKind(kind) || !(await slugsOf(c, kind)).includes(slug)) return null;
   const type = mediaSlots[kind][slot];
   return type ? { kind, type } : null;
 }
@@ -67,7 +75,7 @@ function looksLike(bytes: Uint8Array, contentType: string): boolean {
 
 admin.put("/media/:kind/:slug/:slot", async (c) => {
   const { kind, slug, slot } = c.req.param();
-  const t = target(kind, slug, slot);
+  const t = await target(c, kind, slug, slot);
   if (!t) return c.json({ error: "not_found" }, 404);
   const contentType = (c.req.header("Content-Type") ?? "").split(";")[0]!.trim().toLowerCase();
   const ext = mediaFormats[t.type][contentType];
@@ -89,7 +97,7 @@ admin.put("/media/:kind/:slug/:slot", async (c) => {
 
 admin.delete("/media/:kind/:slug/:slot", async (c) => {
   const { kind, slug, slot } = c.req.param();
-  const t = target(kind, slug, slot);
+  const t = await target(c, kind, slug, slot);
   if (!t) return c.json({ error: "not_found" }, 404);
   await c.var.photos.delete(mediaKeys(t.kind, slug, slot));
   await c.var.db.insert(auditLog).values({ userId: c.var.userId, action: `admin.media.delete:${t.kind}/${slug}/${slot}` });

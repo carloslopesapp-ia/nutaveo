@@ -6,7 +6,7 @@ import type { MessageKey } from "@nutaveo/i18n";
 import type { MediaKind } from "@nutaveo/domain";
 import { BookOpen, ChefHat, Dumbbell, FlaskConical, House, Lightbulb, Recycle, ShieldAlert, Table2, Users, Wallet, type LucideIcon } from "lucide-react";
 
-export type Page = { path: string; title: MessageKey; media?: MediaKind; screen?: "recipes" | "categories" | "meals" | "tags" | "stores" };
+export type Page = { path: string; title: MessageKey; media?: MediaKind; screen?: "recipes" | "categories" | "meals" | "tags" | "stores" | "exercises" | "exerciseCategories" };
 export type Section = { key: string; title: MessageKey; icon: LucideIcon; pages: Page[] };
 
 /** Grupo "Conteúdos": secções com submenus. Sem páginas = "em breve". */
@@ -24,7 +24,16 @@ export const contentSections: Section[] = [
       { path: "recipes/media", title: "admin.media", media: "recipes" },
     ],
   },
-  { key: "exercises", title: "admin.exercises", icon: Dumbbell, pages: [{ path: "exercises/media", title: "admin.media", media: "exercises" }] },
+  {
+    key: "exercises",
+    title: "admin.exercises",
+    icon: Dumbbell,
+    pages: [
+      { path: "exercises/list", title: "admin.ex.menuList", screen: "exercises" },
+      { path: "exercises/categories", title: "admin.rb.menuCategories", screen: "exerciseCategories" },
+      { path: "exercises/media", title: "admin.media", media: "exercises" },
+    ],
+  },
   { key: "waste", title: "admin.waste", icon: Recycle, pages: [{ path: "waste/media", title: "admin.media", media: "waste" }] },
   { key: "tips", title: "admin.tips", icon: Lightbulb, pages: [] },
   { key: "dictionary", title: "admin.dictionary", icon: BookOpen, pages: [] },
@@ -43,10 +52,12 @@ export const homeIcon = House;
 
 /** O que está no endereço: secção + página, ou "em breve". */
 export function resolve(path: string): { section?: Section; page?: Page; soon?: MessageKey } {
-  // O editor de uma receita vive dentro de "Receitas > Lista".
-  if (path.startsWith("recipes/edit/")) {
-    const section = contentSections.find((s) => s.key === "recipes")!;
-    return { section, page: section.pages[0] };
+  // O editor de uma receita (ou de um exercício) vive dentro da Lista da sua secção.
+  for (const key of ["recipes", "exercises"]) {
+    if (path.startsWith(`${key}/edit/`)) {
+      const section = contentSections.find((s) => s.key === key)!;
+      return { section, page: section.pages[0] };
+    }
   }
   for (const s of contentSections) {
     const page = s.pages.find((p) => p.path === path);

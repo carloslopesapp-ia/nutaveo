@@ -471,6 +471,10 @@ button.chip { cursor: pointer; font: inherit; }
 .ex-video { width: 100%; max-height: 360px; border-radius: var(--nt-radius-card); background: #000; }
 .ex-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; line-height: 1.5; }
 .ex-steps li::marker { font-weight: 800; color: var(--nt-primary); }
+.ex-lines { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; }
+.ex-lines li::marker { color: var(--nt-accent, var(--nt-primary)); }
+.ex-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ex-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--nt-surface-2, #f3efe8); }
 .actions.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gauge { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
 .gauge i { width: 6px; border-radius: 2px; background: var(--nt-line); }

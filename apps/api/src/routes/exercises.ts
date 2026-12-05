@@ -1,7 +1,8 @@
 /**
  * Módulo 9: exercício físico em casa.
  *
- * GET    /me/exercises                  lista (com favoritos e a faixa etária do perfil)
+ * GET    /me/exercises?locale=pt-PT     lista publicada na base de dados (painel admin), com textos no idioma,
+ *                                       categorias, favoritos e a faixa etária do perfil
  * PUT    /me/exercises/:slug/favorite   { favorite: boolean }
  *
  * GET    /me/exercise-plan?from=&to=    itens do plano nesse intervalo (AAAA-MM-DD, máx. 62 dias)
@@ -10,7 +11,8 @@
  * PATCH  /me/exercise-plan/:id          { done: boolean }
  * DELETE /me/exercise-plan/:id
  *
- * GET    /exercises/:slug/image         imagem (pública; R2 exercises/<slug>.webp|jpg)
+ * GET    /exercises/:slug/image         imagem principal (pública; R2 exercises/<slug>.webp|jpg)
+ * GET    /exercises/:slug/image2..5     imagens extra (R2 exercises/<slug>-2.webp ... -5.webp)
  * GET    /exercises/:slug/video         vídeo (público; R2 exercises/<slug>.mp4|webm, com Range para o Safari)
  *
  * O plano e os favoritos apagam-se com a conta e vão na exportação RGPD. Não usa dados de saúde.
@@ -23,9 +25,8 @@ import {
   addDays,
   ageGroupFromBirthYear,
   daysBetween,
-  exerciseBySlug,
-  exercises,
   isPlanDate,
+  mediaKeys,
   weekStart,
   type ExercisesResponse,
   type PlanItem,
@@ -33,6 +34,8 @@ import {
 import type { AppEnv } from "../context";
 import { schema } from "../db/client";
 import { requireSession } from "../session";
+import { locales, type Locale } from "@nutaveo/i18n";
+import { EXERCISE_SLUG, publishedExercises, publishedSlugs } from "../services/exercises";
 
 const { exerciseFavorite, exercisePlan, profile } = schema;
 
@@ -46,21 +49,26 @@ exercisesRoutes.use("*", requireSession);
 
 exercisesRoutes.get("/", async (c) => {
   const { db, userId } = c.var;
-  const [favorites, [p]] = await Promise.all([
+  const q = c.req.query("locale") ?? "";
+  const locale: Locale = (locales as readonly string[]).includes(q) ? (q as Locale) : "pt-PT";
+  const [favorites, [p], published] = await Promise.all([
     db.select({ slug: exerciseFavorite.slug }).from(exerciseFavorite).where(eq(exerciseFavorite.userId, userId)),
     db.select({ birthYear: profile.birthYear }).from(profile).where(eq(profile.userId, userId)),
+    publishedExercises(db, locale),
   ]);
   const fav = new Set(favorites.map((f) => f.slug));
   const body: ExercisesResponse = {
-    exercises: exercises.map((e) => ({ ...e, favorite: fav.has(e.slug) })),
+    exercises: published.exercises.map((e) => ({ ...e, favorite: fav.has(e.slug) })),
+    categories: published.categories,
     ageGroup: ageGroupFromBirthYear(p?.birthYear),
   };
   return c.json(body);
 });
 
 exercisesRoutes.put("/:slug/favorite", async (c) => {
-  const def = exerciseBySlug(c.req.param("slug"));
-  if (!def) return c.json({ error: "not_found" }, 404);
+  const slug = c.req.param("slug");
+  if (!(await publishedSlugs(c.var.db)).has(slug)) return c.json({ error: "not_found" }, 404);
+  const def = { slug };
   const parsed = z.object({ favorite: z.boolean() }).safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ error: "invalid" }, 400);
   const { db, userId } = c.var;
@@ -93,7 +101,8 @@ planRoutes.post("/", async (c) => {
   const parsed = addBody.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success || !inReach(parsed.data.date)) return c.json({ error: "invalid" }, 400);
   const slugs = [...new Set(parsed.data.slugs)];
-  if (slugs.some((s) => !exerciseBySlug(s))) return c.json({ error: "invalid" }, 400);
+  const known = await publishedSlugs(c.var.db);
+  if (slugs.some((s) => !known.has(s))) return c.json({ error: "invalid" }, 400);
   const { db, userId } = c.var;
   const { date } = parsed.data;
   const existing = await db.select({ slug: exercisePlan.slug }).from(exercisePlan).where(and(eq(exercisePlan.userId, userId), eq(exercisePlan.date, date)));
@@ -171,11 +180,15 @@ exerciseMedia.use("*", async (c, next) => {
   c.header("Cross-Origin-Resource-Policy", "cross-origin");
 });
 
-exerciseMedia.get("/:slug/image", async (c) => {
-  const def = exerciseBySlug(c.req.param("slug"));
+/** Só o formato do slug: o ficheiro no R2 diz se existe (sem ir à base de dados a cada imagem). */
+const slugParam = (s: string) => (EXERCISE_SLUG.test(s) ? { slug: s } : null);
+
+/** Imagem principal (/image) e as extra (/image2 ... /image5). */
+exerciseMedia.get("/:slug/:slot{image[2-5]?}", async (c) => {
+  const def = slugParam(c.req.param("slug"));
   if (!def) return c.json({ error: "not_found" }, 404);
-  for (const ext of ["webp", "jpg"]) {
-    const file = await c.var.photos.get(`exercises/${def.slug}.${ext}`);
+  for (const key of mediaKeys("exercises", def.slug, c.req.param("slot"))) {
+    const file = await c.var.photos.get(key);
     if (file) return new Response(file.body as BodyInit, { headers: { "Content-Type": file.type, "Cache-Control": "public, max-age=86400" } });
   }
   return c.json({ error: "not_found" }, 404);
@@ -192,7 +205,7 @@ function parseRange(header: string | undefined): { offset: number; length?: numb
 }
 
 exerciseMedia.get("/:slug/video", async (c) => {
-  const def = exerciseBySlug(c.req.param("slug"));
+  const def = slugParam(c.req.param("slug"));
   if (!def) return c.json({ error: "not_found" }, 404);
   const range = parseRange(c.req.header("Range"));
   for (const ext of ["mp4", "webm"]) {

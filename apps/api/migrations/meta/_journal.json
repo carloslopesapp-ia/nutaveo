@@ -120,6 +120,13 @@
       "when": 1796492263739,
       "tag": "0016_refeicoes_das_receitas",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796501652369,
+      "tag": "0017_exercicios_na_base_de_dados",
+      "breakpoints": true
     }
   ]
 }

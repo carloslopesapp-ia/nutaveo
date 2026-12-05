@@ -17,6 +17,8 @@ import { TagsManager } from "@/screens/recipes/TagsManager";
 import { SupermarketsManager } from "@/screens/recipes/SupermarketsManager";
 import { RecipeEditor } from "@/screens/recipes/RecipeEditor";
 import { RecipeList } from "@/screens/recipes/RecipeList";
+import { ExerciseEditor } from "@/screens/exercises/ExerciseEditor";
+import { ExerciseList } from "@/screens/exercises/ExerciseList";
 import { Loader2 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -58,6 +60,7 @@ export function App() {
 
   const { section, page, soon } = resolve(path);
   const editId = path.match(/^recipes\/edit\/(.+)$/)?.[1];
+  const exerciseId = path.match(/^exercises\/edit\/(.+)$/)?.[1];
   return (
     <SidebarProvider>
       <AppSidebar path={path} user={state.me} onSignOut={signOut} />
@@ -91,6 +94,12 @@ export function App() {
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
           {editId ? (
             <RecipeEditor id={editId} />
+          ) : exerciseId ? (
+            <ExerciseEditor id={exerciseId} />
+          ) : page?.screen === "exercises" ? (
+            <ExerciseList />
+          ) : page?.screen === "exerciseCategories" ? (
+            <Categories kind="exercise" />
           ) : page?.screen === "recipes" ? (
             <RecipeList />
           ) : page?.screen === "categories" ? (

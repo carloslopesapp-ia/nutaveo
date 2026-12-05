@@ -421,7 +421,7 @@ export const recipeState = pgTable(
 // ---------- Módulo 9: exercício físico em casa ----------
 
 /**
- * Exercícios favoritos. Os exercícios em si vivem no código (packages/domain/src/exercises.ts);
+ * Exercícios favoritos. Os exercícios em si vivem na tabela `exercise` (painel admin);
  * aqui só fica o que cada pessoa marcou. Sem linha = não é favorito.
  */
 export const exerciseFavorite = pgTable(
@@ -453,6 +453,48 @@ export const exercisePlan = pgTable(
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("exercise_plan_user_date_slug_uq").on(t.userId, t.date, t.slug), index("exercise_plan_user_date_idx").on(t.userId, t.date)],
+);
+
+/** Categorias dos exercícios (braços e peito, pernas...): nomes nos 5 idiomas, geridas no painel. */
+export const exerciseCategory = pgTable("exercise_category", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  names: text("names").notNull(),
+  position: integer("position").notNull().default(0),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+/**
+ * Os exercícios (painel admin). O slug não muda depois de criado: é a chave das imagens/vídeos no R2
+ * (exercises/<slug>.webp|mp4), dos favoritos e do plano de cada pessoa.
+ * equipment, ages e texts guardam JSON (texts = { "pt-PT": { title, summary, steps[], care }, ... }).
+ * Só os publicados chegam à app.
+ */
+export const exercise = pgTable(
+  "exercise",
+  {
+    id: text("id").primaryKey(),
+    slug: text("slug").notNull().unique(),
+    categoryId: text("category_id")
+      .notNull()
+      .references(() => exerciseCategory.id, { onDelete: "restrict" }),
+    equipment: text("equipment").notNull().default('["none"]'),
+    ages: text("ages").notNull(),
+    level: text("level").notNull().default("easy"),
+    place: text("place").notNull().default("home"),
+    sets: integer("sets").notNull().default(3),
+    measure: text("measure").notNull().default("reps"),
+    amount: integer("amount").notNull().default(10),
+    restSec: integer("rest_sec").notNull().default(45),
+    perSide: boolean("per_side").notNull().default(false),
+    status: text("status").notNull().default("draft"),
+    texts: text("texts").notNull(),
+    position: integer("position").notNull().default(999),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("exercise_category_idx").on(t.categoryId, t.position)],
 );
 
 // ---------- Módulo 7: desperdício alimentar ----------
