@@ -236,6 +236,37 @@ describe("receitas no painel: nutrientes, etiquetas, passos", () => {
     expect(r.steps.map((s) => [s.position, s.text])).toEqual([[0, "Cozer"]]);
   });
 
+  it("refeições: CRUD, escolher na receita, filtrar a lista e não apagar uma em uso", async () => {
+    const a = await admin();
+    const list = await a.json<{ meals: AdminCategory[] }>("GET", "/admin/recipe-meals");
+    expect(list.body.meals.map((m) => m.slug)).toEqual(["breakfast", "lunch", "snack", "dinner", "dessert"]);
+    const names = { "pt-PT": "Ceia", "pt-BR": "Ceia", "es-ES": "Cena tardía", "en-GB": "Supper", "en-US": "Supper" };
+    const created = await a.json<{ id: string }>("POST", "/admin/recipe-meals", { slug: "supper", names });
+    expect(created.status).toBe(200);
+    expect((await a.json("POST", "/admin/recipe-meals", { slug: "supper", names })).status).toBe(409);
+    expect((await a.json("POST", "/admin/recipe-meals", { slug: "x", names: { "pt-PT": "só um" } })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/recipe-meals/${created.body.id}`, { slug: "supper", names: { ...names, "pt-PT": "Ceia leve" } })).status).toBe(200);
+    // Receita sem refeição por omissão; escolher, filtrar, limpar.
+    const id = await newRecipe(a, "PT", "Papas de aveia");
+    expect((await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body.mealId).toBe("");
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { mealId: "nao-existe" })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { mealId: "meal_breakfast" })).status).toBe(200);
+    expect((await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body.mealId).toBe("meal_breakfast");
+    const other = await newRecipe(a, "PT", "Bacalhau");
+    const only = await a.json<{ recipes: { id: string; mealId: string }[] }>("GET", "/admin/recipes?meal=meal_breakfast");
+    expect(only.body.recipes.map((r) => r.id)).toEqual([id]);
+    expect(only.body.recipes[0]!.mealId).toBe("meal_breakfast");
+    expect((await a.json("DELETE", `/admin/recipe-meals/meal_breakfast`)).status).toBe(409);
+    expect((await a.json("PUT", `/admin/recipes/${id}`, { mealId: "" })).status).toBe(200);
+    expect((await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body.mealId).toBe("");
+    expect((await a.json("DELETE", `/admin/recipe-meals/${created.body.id}`)).status).toBe(200);
+    // Criar já com refeição.
+    const withMeal = await a.json<{ id: string }>("POST", "/admin/recipes", { country: "PT", categoryId: "cat_traditional", mealId: "meal_dinner", title: "Sopa", servings: 2 });
+    expect((await a.json<AdminRecipe>("GET", `/admin/recipes/${withMeal.body.id}`)).body.mealId).toBe("meal_dinner");
+    expect((await a.json("POST", "/admin/recipes", { country: "PT", categoryId: "cat_traditional", mealId: "xx", title: "Sopa", servings: 2 })).status).toBe(400);
+    void other;
+  });
+
   it("só publica receitas completas", async () => {
     const a = await admin();
     const id = await newRecipe(a, "PT");

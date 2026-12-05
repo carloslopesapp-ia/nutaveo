@@ -359,6 +359,9 @@ export type AdminCategory = {
   recipeCount: number;
 };
 
+/** Refeição (pequeno-almoço, almoço...): tem a mesma forma que a categoria. */
+export type AdminMeal = AdminCategory;
+
 export type AdminFoodHit = { source: FoodTableSource; code: string; name: string; subject: string; energyKcal: number | null };
 
 /** Tempero (sal, alho, louro...): texto livre com a medida ao lado; não entra nas contas nutricionais. */
@@ -394,6 +397,8 @@ export type AdminRecipeListItem = {
   id: string;
   country: Country;
   categoryId: string;
+  /** Refeição escolhida ("" = nenhuma). */
+  mealId: string;
   title: string;
   status: RecipeStatus;
   servings: number;

@@ -7,20 +7,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, Field, Select } from "@/components/form";
 import { useT } from "@/i18n";
-import { countries, countryKey, useCategories, useErrorText } from "./shared";
+import { countries, countryKey, useCategories, useErrorText, useMeals } from "./shared";
 import { DifficultyBars } from "./DifficultyBars";
 
 export function RecipeList() {
   const t = useT();
   const errText = useErrorText();
   const { categories, name } = useCategories();
+  const { meals, name: mealName } = useMeals();
   const [country, setCountry] = useState<string>("");
   const [category, setCategory] = useState("");
+  const [meal, setMeal] = useState("");
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [items, setItems] = useState<AdminRecipeListItem[] | null>(null);
   const [creating, setCreating] = useState(false);
-  const [draft, setDraft] = useState({ country: "PT" as Country, categoryId: "", title: "", servings: 2 });
+  const [draft, setDraft] = useState({ country: "PT" as Country, categoryId: "", mealId: "", title: "", servings: 2 });
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -28,11 +30,13 @@ export function RecipeList() {
     const qs = new URLSearchParams();
     if (country) qs.set("country", country);
     if (category) qs.set("category", category);
+    if (meal) qs.set("meal", meal);
     if (status) qs.set("status", status);
     if (q.trim()) qs.set("q", q.trim());
     api<{ recipes: AdminRecipeListItem[] }>("GET", `/admin/recipes?${qs}`).then((r) => setItems(r.recipes), () => setItems([]));
-  }, [country, category, status, q]);
+  }, [country, category, meal, status, q]);
 
+  const mealNames = useMemo(() => new Map(meals.map((m) => [m.id, mealName(m)])), [meals, mealName]);
   const catName = useMemo(() => new Map(categories.map((c) => [c.id, name(c)])), [categories, name]);
 
   async function create() {
@@ -68,6 +72,16 @@ export function RecipeList() {
             ))}
           </Select>
         </Field>
+        <Field label={t("admin.rb.meal")}>
+          <Select value={meal} onChange={(e) => setMeal(e.target.value)} className="w-44 bg-card">
+            <option value="">{t("admin.rb.all")}</option>
+            {meals.map((m) => (
+              <option key={m.id} value={m.id}>
+                {mealName(m)}
+              </option>
+            ))}
+          </Select>
+        </Field>
         <Field label={t("admin.rb.status")}>
           <Select value={status} onChange={(e) => setStatus(e.target.value)} className="w-40 bg-card">
             <option value="">{t("admin.rb.all")}</option>
@@ -83,8 +97,8 @@ export function RecipeList() {
 
       {creating ? (
         <Card title={t("admin.rb.new")} hint={t("admin.rb.newHint")}>
-          <div className="grid gap-3 md:grid-cols-4">
-            <Field label={t("admin.rb.country")}>
+          <div className="grid gap-3 md:grid-cols-12">
+            <Field label={t("admin.rb.country")} className="md:col-span-2">
               <Select value={draft.country} onChange={(e) => setDraft({ ...draft, country: e.target.value as Country })}>
                 {countries.map((c) => (
                   <option key={c} value={c}>
@@ -93,7 +107,7 @@ export function RecipeList() {
                 ))}
               </Select>
             </Field>
-            <Field label={t("admin.rb.category")}>
+            <Field label={t("admin.rb.category")} className="md:col-span-2">
               <Select value={draft.categoryId || categories[0]?.id || ""} onChange={(e) => setDraft({ ...draft, categoryId: e.target.value })}>
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -102,10 +116,20 @@ export function RecipeList() {
                 ))}
               </Select>
             </Field>
-            <Field label={t("admin.rb.title")} className="md:col-span-2">
+            <Field label={t("admin.rb.meal")} className="md:col-span-2">
+              <Select value={draft.mealId} onChange={(e) => setDraft({ ...draft, mealId: e.target.value })}>
+                <option value="">{t("admin.rb.mealNone")}</option>
+                {meals.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {mealName(m)}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label={t("admin.rb.title")} className="md:col-span-4">
               <Input value={draft.title} maxLength={120} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
             </Field>
-            <Field label={t("admin.rb.servings")}>
+            <Field label={t("admin.rb.servings")} className="md:col-span-2">
               <Input type="number" min={1} max={50} value={draft.servings} onChange={(e) => setDraft({ ...draft, servings: Math.max(1, Number(e.target.value) || 1) })} />
             </Field>
           </div>
@@ -136,7 +160,7 @@ export function RecipeList() {
               <div className="min-w-0 flex-1">
                 <h3 className="truncate font-heading text-base font-bold">{r.title}</h3>
                 <p className="truncate text-xs text-muted-foreground">
-                  {t(countryKey(r.country))} · {catName.get(r.categoryId) ?? ""} · {t("admin.rb.portions", { n: r.servings })}
+                  {t(countryKey(r.country))} · {catName.get(r.categoryId) ?? ""}{r.mealId ? ` · ${mealNames.get(r.mealId) ?? ""}` : ""} · {t("admin.rb.portions", { n: r.servings })}
                 </p>
                 <div className="mt-2 flex items-center gap-3">
                   <span className={`rounded-full px-2 py-0.5 text-xs ${r.status === "published" ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{t(`admin.rb.status.${r.status}`)}</span>

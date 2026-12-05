@@ -95,6 +95,8 @@ export function App() {
             <RecipeList />
           ) : page?.screen === "categories" ? (
             <Categories />
+          ) : page?.screen === "meals" ? (
+            <Categories kind="meal" />
           ) : page?.screen === "tags" ? (
             <TagsManager />
           ) : page?.screen === "stores" ? (
