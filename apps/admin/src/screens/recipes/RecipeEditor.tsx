@@ -202,6 +202,8 @@ export function RecipeEditor({ id }: { id: string }) {
       <Seasonings ctx={ctx} />
       <Nutrition recipe={recipe} />
       <Steps ctx={ctx} />
+      <Steps ctx={ctx} kind="benefit" />
+      <Steps ctx={ctx} kind="substitution" />
       <Photo ctx={ctx} />
       <CostCard ctx={ctx} />
       <Tags ctx={ctx} />

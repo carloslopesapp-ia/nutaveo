@@ -106,6 +106,13 @@
       "when": 1796406175684,
       "tag": "0014_supermercados_e_preco_por_loja",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796490628669,
+      "tag": "0015_listas_de_beneficios_e_substituicoes",
+      "breakpoints": true
     }
   ]
 }

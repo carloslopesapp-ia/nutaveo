@@ -89,11 +89,13 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
   const [r] = await db.select().from(recipe).where(eq(recipe.id, id));
   if (!r) return null;
   const country = r.country as Country;
-  const [lines, seasoningRows, steps] = await Promise.all([
+  const [lines, seasoningRows, listRows] = await Promise.all([
     db.select().from(recipeIngredient).where(eq(recipeIngredient.recipeId, id)).orderBy(asc(recipeIngredient.position)),
     db.select().from(recipeSeasoning).where(eq(recipeSeasoning.recipeId, id)).orderBy(asc(recipeSeasoning.position)),
     db.select().from(recipeStep).where(eq(recipeStep.recipeId, id)).orderBy(asc(recipeStep.position)),
   ]);
+  const listOf = (kind: string) => listRows.filter((s) => s.kind === kind).map((s) => ({ id: s.id, position: s.position, text: s.text }));
+  const steps = listOf("step");
   const codes = [...new Set(lines.map((l) => l.foodCode))];
   const foods = codes.length
     ? await db.select().from(foodComposition).where(and(eq(foodComposition.source, recipeFoodTable(country)), inArray(foodComposition.code, codes)))
@@ -157,7 +159,9 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
     hasCandidate,
     ingredients,
     seasonings: seasoningRows.map((x) => ({ id: x.id, position: x.position, name: x.name, qty: x.qty, unit: (isIngredientUnit(x.unit) ? x.unit : "qb") as IngredientUnit })),
-    steps: steps.map((s) => ({ id: s.id, position: s.position, text: s.text })),
+    steps,
+    benefits: listOf("benefit"),
+    substitutions: listOf("substitution"),
     nutrition,
     tags: { auto, add, remove, final: finalTags(auto, add, remove, order), catalog: catalog.map((t) => ({ key: t.key, names: t.names })) },
     cost:

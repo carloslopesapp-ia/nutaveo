@@ -591,6 +591,8 @@ export const recipeStep = pgTable(
     recipeId: text("recipe_id")
       .notNull()
       .references(() => recipe.id, { onDelete: "cascade" }),
+    /** "step" = modo de preparo; "benefit" = benefícios para a saúde; "substitution" = substituições inteligentes. */
+    kind: text("kind").notNull().default("step"),
     position: integer("position").notNull(),
     text: text("text").notNull(),
   },

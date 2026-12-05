@@ -386,6 +386,9 @@ export type AdminRecipeIngredient = {
   energyKcal: number | null;
 };
 export type AdminRecipeStep = { id: string; position: number; text: string };
+/** As 3 listas de texto da receita: modo de preparo, benefícios para a saúde, substituições inteligentes. */
+export const recipeListKinds = ["step", "benefit", "substitution"] as const;
+export type RecipeListKind = (typeof recipeListKinds)[number];
 
 export type AdminRecipeListItem = {
   id: string;
@@ -410,6 +413,8 @@ export type AdminRecipe = AdminRecipeListItem & {
   ingredients: AdminRecipeIngredient[];
   seasonings: AdminSeasoning[];
   steps: AdminRecipeStep[];
+  benefits: AdminRecipeStep[];
+  substitutions: AdminRecipeStep[];
   nutrition: NutritionResult;
   tags: { auto: RecipeTag[]; add: RecipeTag[]; remove: RecipeTag[]; final: RecipeTag[]; catalog: { key: string; names: Record<MarketLocale, string> }[] };
   cost: (CostEstimate & { checkedAt: string }) | null;
