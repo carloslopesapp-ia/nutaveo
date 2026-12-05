@@ -145,6 +145,7 @@ export async function loadRecipe(db: Db, photos: PhotoStore, id: string): Promis
     id: r.id,
     country,
     categoryId: r.categoryId,
+    mealId: r.mealId ?? "",
     title: r.title,
     description: r.description,
     status: r.status as RecipeStatus,

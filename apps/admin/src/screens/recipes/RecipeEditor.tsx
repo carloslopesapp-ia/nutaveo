@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Card, Field, Select, Textarea } from "@/components/form";
 import { useLocale, useT } from "@/i18n";
 import { printRecipeSheet } from "@/lib/recipePdf";
-import { countries, countryKey, useCategories, useErrorText } from "./shared";
+import { countries, countryKey, useCategories, useErrorText, useMeals } from "./shared";
 import { DifficultyBars } from "./DifficultyBars";
 import { Highlights } from "./Highlights";
 import { Ingredients } from "./Ingredients";
@@ -21,8 +21,8 @@ import { Tags } from "./Tags";
 
 export type EditorApi = { recipe: AdminRecipe; reload: () => Promise<void>; run: (fn: () => Promise<unknown>) => Promise<boolean>; error: string | null };
 
-type BasicsForm = { country: Country; categoryId: string; title: string; description: string; servings: number; difficulty: number; prepMin: number; cookMin: number };
-const formFrom = (r: AdminRecipe): BasicsForm => ({ country: r.country, categoryId: r.categoryId, title: r.title, description: r.description, servings: r.servings, difficulty: r.difficulty, prepMin: r.prepMin, cookMin: r.cookMin });
+type BasicsForm = { country: Country; categoryId: string; mealId: string; title: string; description: string; servings: number; difficulty: number; prepMin: number; cookMin: number };
+const formFrom = (r: AdminRecipe): BasicsForm => ({ country: r.country, categoryId: r.categoryId, mealId: r.mealId, title: r.title, description: r.description, servings: r.servings, difficulty: r.difficulty, prepMin: r.prepMin, cookMin: r.cookMin });
 const formDiffers = (f: BasicsForm, r: AdminRecipe) => {
   const b = formFrom(r);
   return (Object.keys(b) as (keyof BasicsForm)[]).some((k) => f[k] !== b[k]);
@@ -33,10 +33,11 @@ export function RecipeEditor({ id }: { id: string }) {
   const { locale } = useLocale();
   const errText = useErrorText();
   const { categories, name } = useCategories();
+  const { meals, name: mealName } = useMeals();
   const [recipe, setRecipe] = useState<AdminRecipe | null>(null);
   const [missing, setMissing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState({ country: "PT" as Country, categoryId: "", title: "", description: "", servings: 2, difficulty: 1, prepMin: 0, cookMin: 0 });
+  const [form, setForm] = useState({ country: "PT" as Country, categoryId: "", mealId: "", title: "", description: "", servings: 2, difficulty: 1, prepMin: 0, cookMin: 0 });
   const [saved, setSaved] = useState(false);
 
   const recipeRef = useRef<AdminRecipe | null>(null);
@@ -148,8 +149,8 @@ export function RecipeEditor({ id }: { id: string }) {
       ) : null}
 
       <Card title={t("admin.rb.basics")} hint={t("admin.rb.basicsHint")}>
-        <div className="grid gap-3 md:grid-cols-4">
-          <Field label={t("admin.rb.country")}>
+        <div className="grid gap-3 md:grid-cols-12">
+          <Field label={t("admin.rb.country")} className="md:col-span-2">
             <Select value={form.country} disabled={countryLocked} onChange={(e) => setForm({ ...form, country: e.target.value as Country })}>
               {countries.map((c) => (
                 <option key={c} value={c}>
@@ -159,7 +160,7 @@ export function RecipeEditor({ id }: { id: string }) {
             </Select>
             {countryLocked ? <span className="text-xs text-muted-foreground">{t("admin.rb.countryLocked")}</span> : null}
           </Field>
-          <Field label={t("admin.rb.category")}>
+          <Field label={t("admin.rb.category")} className="md:col-span-2">
             <Select value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value })}>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -168,23 +169,33 @@ export function RecipeEditor({ id }: { id: string }) {
               ))}
             </Select>
           </Field>
-          <Field label={t("admin.rb.title")} className="md:col-span-2">
+          <Field label={t("admin.rb.meal")} className="md:col-span-2">
+            <Select value={form.mealId} onChange={(e) => setForm({ ...form, mealId: e.target.value })}>
+              <option value="">{t("admin.rb.mealNone")}</option>
+              {meals.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {mealName(m)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field label={t("admin.rb.title")} className="md:col-span-6">
             <Input value={form.title} maxLength={RECIPE_LIMITS_ADMIN.titleMax} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           </Field>
-          <Field label={t("admin.rb.description")} className="md:col-span-4">
+          <Field label={t("admin.rb.description")} className="md:col-span-12">
             <Textarea value={form.description} maxLength={RECIPE_LIMITS_ADMIN.descriptionMax} placeholder={t("admin.rb.descriptionPh")} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             <span className="text-xs text-muted-foreground">{form.description.length}/{RECIPE_LIMITS_ADMIN.descriptionMax}</span>
           </Field>
-          <Field label={t("admin.rb.servings")}>
+          <Field label={t("admin.rb.servings")} className="md:col-span-3">
             <Input type="number" min={1} max={RECIPE_LIMITS_ADMIN.servingsMax} value={form.servings} onChange={(e) => setForm({ ...form, servings: Math.max(1, num(e.target.value, RECIPE_LIMITS_ADMIN.servingsMax)) })} />
           </Field>
-          <Field label={t("admin.rb.prep")}>
+          <Field label={t("admin.rb.prep")} className="md:col-span-3">
             <Input type="number" min={0} value={form.prepMin} onChange={(e) => setForm({ ...form, prepMin: num(e.target.value, RECIPE_LIMITS_ADMIN.minutesMax) })} />
           </Field>
-          <Field label={t("admin.rb.cook")}>
+          <Field label={t("admin.rb.cook")} className="md:col-span-3">
             <Input type="number" min={0} value={form.cookMin} onChange={(e) => setForm({ ...form, cookMin: num(e.target.value, RECIPE_LIMITS_ADMIN.minutesMax) })} />
           </Field>
-          <div className="flex flex-col gap-1 text-sm">
+          <div className="flex flex-col gap-1 text-sm md:col-span-3">
             <span className="text-xs font-medium text-muted-foreground">{t("admin.rb.difficultyLabel")}</span>
             <DifficultyBars level={form.difficulty} onPick={(n) => setForm({ ...form, difficulty: n })} />
           </div>

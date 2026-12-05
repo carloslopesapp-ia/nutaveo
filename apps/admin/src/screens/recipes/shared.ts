@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { countries, type AdminCategory } from "@nutaveo/domain";
+import { countries, type AdminCategory, type AdminMeal } from "@nutaveo/domain";
 import type { MessageKey } from "@nutaveo/i18n";
 import { ApiError, api } from "@/api";
 import { useLocale, useT } from "@/i18n";
@@ -17,6 +17,18 @@ export function useCategories() {
   }, [tick]);
   const name = (c: AdminCategory) => c.names[locale] ?? c.slug;
   return { categories, name, reload: () => setTick((n) => n + 1) };
+}
+
+/** Refeições (pequeno-almoço, almoço...), no idioma do painel. */
+export function useMeals() {
+  const { locale } = useLocale();
+  const [meals, setMeals] = useState<AdminMeal[]>([]);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    api<{ meals: AdminMeal[] }>("GET", "/admin/recipe-meals").then((r) => setMeals(r.meals), () => {});
+  }, [tick]);
+  const name = (m: AdminMeal) => m.names[locale] ?? m.slug;
+  return { meals, name, reload: () => setTick((n) => n + 1) };
 }
 
 /** Texto de um erro da API (cada código tem a sua frase; o resto cai na frase geral). */

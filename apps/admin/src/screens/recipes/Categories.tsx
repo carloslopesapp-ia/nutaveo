@@ -1,4 +1,4 @@
-/** Categorias de receitas: criar, editar, apagar (tradicional, vegana, vegetariana...). */
+/** Categorias (tradicional, vegana...) e Refeições (pequeno-almoço, almoço...): o mesmo ecrã para criar, editar e apagar. */
 import { useState } from "react";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import type { AdminCategory } from "@nutaveo/domain";
@@ -8,14 +8,23 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, Field } from "@/components/form";
 import { useT } from "@/i18n";
-import { useCategories, useErrorText } from "./shared";
+import { useCategories, useErrorText, useMeals } from "./shared";
 
 const empty = () => ({ id: null as string | null, slug: "", names: Object.fromEntries(locales.map((l) => [l, ""])) as Record<Locale, string> });
 
-export function Categories() {
+const TEXTS = {
+  category: { path: "/admin/recipe-categories", intro: "admin.rb.catIntro", add: "admin.rb.catNew", edit: "admin.rb.catEdit", count: "admin.rb.catCount", del: "admin.rb.catDeleteConfirm", ph: "vegan" },
+  meal: { path: "/admin/recipe-meals", intro: "admin.rb.mealIntro", add: "admin.rb.mealNew", edit: "admin.rb.mealEdit", count: "admin.rb.mealCount", del: "admin.rb.mealDeleteConfirm", ph: "breakfast" },
+} as const;
+
+export function Categories({ kind = "category" }: { kind?: "category" | "meal" }) {
   const t = useT();
   const errText = useErrorText();
-  const { categories, name, reload } = useCategories();
+  const k = TEXTS[kind];
+  const cats = useCategories();
+  const mealsHook = useMeals();
+  const { name, reload } = kind === "meal" ? mealsHook : cats;
+  const categories: AdminCategory[] = kind === "meal" ? mealsHook.meals : cats.categories;
   const [form, setForm] = useState<ReturnType<typeof empty> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,8 +35,8 @@ export function Categories() {
     setError(null);
     try {
       const body = { slug: form.slug.trim(), names: form.names };
-      if (form.id) await api("PUT", `/admin/recipe-categories/${form.id}`, body);
-      else await api("POST", "/admin/recipe-categories", body);
+      if (form.id) await api("PUT", `${k.path}/${form.id}`, body);
+      else await api("POST", k.path, body);
       setForm(null);
       reload();
     } catch (e) {
@@ -38,9 +47,9 @@ export function Categories() {
   }
 
   async function remove(c: AdminCategory) {
-    if (!confirm(t("admin.rb.catDeleteConfirm", { name: name(c) }))) return;
+    if (!confirm(t(k.del, { name: name(c) }))) return;
     try {
-      await api("DELETE", `/admin/recipe-categories/${c.id}`);
+      await api("DELETE", `${k.path}/${c.id}`);
       reload();
     } catch (e) {
       alert(errText(e));
@@ -50,17 +59,17 @@ export function Categories() {
   return (
     <>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">{t("admin.rb.catIntro")}</p>
+        <p className="text-sm text-muted-foreground">{t(k.intro)}</p>
         <Button onClick={() => setForm(empty())}>
-          <Plus /> {t("admin.rb.catNew")}
+          <Plus /> {t(k.add)}
         </Button>
       </div>
 
       {form ? (
-        <Card title={form.id ? t("admin.rb.catEdit") : t("admin.rb.catNew")}>
+        <Card title={form.id ? t(k.edit) : t(k.add)}>
           <div className="grid gap-3 md:grid-cols-3">
             <Field label={t("admin.rb.catSlug")}>
-              <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase() })} placeholder="vegan" />
+              <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase() })} placeholder={k.ph} />
             </Field>
             {locales.map((l) => (
               <Field key={l} label={localeNames[l]}>
@@ -90,7 +99,7 @@ export function Categories() {
             <div className="min-w-0">
               <h3 className="truncate font-heading text-base font-bold">{name(c)}</h3>
               <p className="text-xs text-muted-foreground">
-                {c.slug} · {t("admin.rb.catCount", { n: c.recipeCount })}
+                {c.slug} · {t(k.count, { n: c.recipeCount })}
               </p>
             </div>
             <div className="flex shrink-0 gap-1">

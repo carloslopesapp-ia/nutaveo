@@ -496,6 +496,16 @@ export const recipeCategory = pgTable("recipe_category", {
   updatedAt: updatedAt(),
 });
 
+/** Refeições (pequeno-almoço, almoço, jantar...): mesma forma das categorias; a receita escolhe uma (ou nenhuma). */
+export const recipeMeal = pgTable("recipe_meal", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  names: text("names").notNull(),
+  position: integer("position").notNull().default(0),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
 /**
  * Etiquetas das receitas (lactose, glúten, vegano...). As 13 de origem não se apagam (a API calcula-as);
  * o Carlos pode criar mais e juntar palavras-chave que as aplicam sozinhas.
@@ -522,6 +532,8 @@ export const recipe = pgTable(
     categoryId: text("category_id")
       .notNull()
       .references(() => recipeCategory.id, { onDelete: "restrict" }),
+    /** Refeição (opcional); apagar uma refeição em uso é recusado. */
+    mealId: text("meal_id").references(() => recipeMeal.id, { onDelete: "restrict" }),
     title: text("title").notNull(),
     /** Descrição curta por baixo do título. */
     description: text("description").notNull().default(""),
