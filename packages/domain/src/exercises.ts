@@ -136,7 +136,7 @@ export type Load = { sets: number; reps?: number; seconds?: number; minutes?: nu
  * Valores de referência para a faixa etária: quem tem mais idade começa com menos repetições, tempo e séries.
  * São só números para quem não sabe por onde começar; a app diz sempre para ir ao ritmo do corpo.
  */
-export function suggestedLoad(def: ExerciseDef, age: AgeGroup): Load {
+export function suggestedLoad(def: Pick<ExerciseDef, "sets" | "reps" | "seconds" | "minutes">, age: AgeGroup): Load {
   const f = AGE_FACTOR[age];
   const sets = age === "a65_plus" ? Math.min(def.sets, 2) : def.sets;
   if (def.minutes) return { sets, minutes: to5(def.minutes * f) };
@@ -177,6 +177,100 @@ export function weekStart(date: string): string {
 
 // ---------- Tipos da API ----------
 
-export type ExerciseSummary = ExerciseDef & { favorite: boolean };
-export type ExercisesResponse = { exercises: ExerciseSummary[]; ageGroup: AgeGroup | null };
+/**
+ * As palavras de um exercício num idioma: "Como fazer" (steps), "Dicas" (tips), "Benefícios" (benefits)
+ * e um cuidado. Dicas e benefícios são opcionais.
+ */
+export type ExerciseTextFields = { title: string; summary: string; steps: string[]; tips?: string[]; benefits?: string[]; care?: string };
+
+/** As três listas da ficha, pela ordem em que aparecem. */
+export const exerciseTextLists = ["steps", "tips", "benefits"] as const;
+export type ExerciseTextList = (typeof exerciseTextLists)[number];
+
+/** Molduras de imagem de um exercício (até 5) + 1 vídeo. A 1.ª imagem é a principal. */
+export const EXERCISE_IMAGE_SLOTS = ["image", "image2", "image3", "image4", "image5"] as const;
+
+/**
+ * Um exercício como a app o recebe: os números + as palavras no idioma pedido.
+ * A categoria é o código de uma categoria da base de dados (as 7 de origem ou outras criadas no painel).
+ */
+export type ExerciseSummary = Omit<ExerciseDef, "category"> & { category: string; favorite: boolean; text: ExerciseTextFields };
+export type ExerciseCategoryInfo = { slug: string; name: string };
+export type ExercisesResponse = { exercises: ExerciseSummary[]; categories: ExerciseCategoryInfo[]; ageGroup: AgeGroup | null };
+
+// ---------- Painel admin (exercícios na base de dados) ----------
+
+export const EXERCISE_ADMIN_LIMITS = {
+  titleMax: 80,
+  summaryMax: 300,
+  stepMax: 400,
+  /** Linhas por lista (como fazer, dicas, benefícios). */
+  stepsMax: 12,
+  careMax: 300,
+  setsMax: 10,
+  repsMax: 100,
+  secondsMax: 600,
+  minutesMax: 180,
+  restMax: 600,
+} as const;
+
+export const exerciseStatuses = ["draft", "published"] as const;
+export type ExerciseStatus = (typeof exerciseStatuses)[number];
+
+export const exerciseMeasures = ["reps", "seconds", "minutes"] as const;
+export type ExerciseMeasure = (typeof exerciseMeasures)[number];
+
+export type AdminExerciseCategory = { id: string; slug: string; names: Record<string, string>; position: number; exerciseCount: number };
+
+export type AdminExercise = {
+  id: string;
+  slug: string;
+  categoryId: string;
+  equipment: Equipment[];
+  ages: AgeGroup[];
+  level: ExerciseLevel;
+  place: "home" | "outdoor";
+  sets: number;
+  /** Como se conta cada série e quanto. */
+  measure: ExerciseMeasure;
+  amount: number;
+  restSec: number;
+  perSide: boolean;
+  status: ExerciseStatus;
+  /** Palavras por idioma (pt-PT, pt-BR, es-ES, en-GB, en-US). */
+  texts: Record<string, ExerciseTextFields>;
+  hasImage: boolean;
+  hasVideo: boolean;
+  /** Que molduras têm ficheiro (image, image2..image5, video). */
+  media: Record<string, boolean>;
+  updatedAt: string;
+};
+
+export type AdminExerciseListItem = {
+  id: string;
+  slug: string;
+  categoryId: string;
+  title: string;
+  level: ExerciseLevel;
+  ages: AgeGroup[];
+  equipment: Equipment[];
+  status: ExerciseStatus;
+  /** Idiomas com título, resumo ou passos em falta. */
+  missingLocales: string[];
+  hasImage: boolean;
+  hasVideo: boolean;
+  updatedAt: string;
+};
+
+/** Um texto está completo com título, resumo e pelo menos um passo. */
+export const exerciseTextComplete = (t: ExerciseTextFields | undefined): boolean =>
+  !!t && !!t.title.trim() && !!t.summary.trim() && t.steps.some((s) => s.trim());
+
+/** Idiomas que ainda não têm o texto completo (para publicar têm de estar todos). */
+export const missingExerciseLocales = (texts: Record<string, ExerciseTextFields>, locales: readonly string[]): string[] =>
+  locales.filter((l) => !exerciseTextComplete(texts[l]));
+
+/** Passa a medida do painel (combo + número) para os campos da ficha (reps, seconds ou minutes). */
+export const measureFields = (measure: ExerciseMeasure, amount: number): Pick<ExerciseDef, "reps" | "seconds" | "minutes"> =>
+  measure === "minutes" ? { minutes: amount } : measure === "seconds" ? { seconds: amount } : { reps: amount };
 export type PlanItem = { id: number; date: string; slug: string; done: boolean };

@@ -70,7 +70,7 @@ describe("painel admin", () => {
     expect(ctx.photos.files.has(`waste/${w}-before.jpg`)).toBe(true);
     expect((await ctx.browser().req("GET", `/waste/${w}/before`)).status).toBe(200);
     const list = (await (await c.req("GET", "/admin/media/exercises")).json()) as AdminMediaResponse;
-    expect(list.items.find((i) => i.slug === ex)!.slots).toEqual({ image: false, video: true });
+    expect(list.items.find((i) => i.slug === ex)!.slots).toEqual({ image: false, image2: false, image3: false, image4: false, image5: false, video: true });
   });
 
   it("recusa formato errado, ficheiro disfarçado, moldura ou conteúdo inexistente", async () => {

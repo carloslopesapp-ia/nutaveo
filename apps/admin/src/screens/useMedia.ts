@@ -1,16 +1,19 @@
 /** Lista de molduras de um tipo de conteúdo, com os títulos no idioma do painel. */
 import { useCallback, useEffect, useState } from "react";
-import type { AdminMediaResponse, MediaKind } from "@nutaveo/domain";
+import type { AdminExerciseListItem, AdminMediaResponse, MediaKind } from "@nutaveo/domain";
 import type { Locale } from "@nutaveo/i18n";
 import { loadRecipes } from "@nutaveo/i18n/recipes";
-import { loadExercises } from "@nutaveo/i18n/exercises";
 import { loadWaste } from "@nutaveo/i18n/waste";
 import { api } from "@/api";
 
 export async function loadTitles(kind: MediaKind, locale: Locale): Promise<Record<string, string>> {
   const pick = (o: Record<string, { title: string }>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.title]));
   if (kind === "recipes") return pick((await loadRecipes(locale)).recipes);
-  if (kind === "exercises") return pick((await loadExercises(locale)).exercises);
+  if (kind === "exercises") {
+    // Os exercícios estão na base de dados (painel > Exercícios).
+    const r = await api<{ exercises: AdminExerciseListItem[] }>("GET", `/admin/exercises?locale=${locale}`);
+    return Object.fromEntries(r.exercises.map((e) => [e.slug, e.title]));
+  }
   return pick((await loadWaste(locale)).articles);
 }
 

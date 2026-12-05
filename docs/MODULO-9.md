@@ -10,7 +10,9 @@
 - **Plano semanal e mensal:** pões exercícios em dias, marcas "feito", tiras, e podes **repetir a semana nas 4 semanas seguintes**. A semana começa à segunda.
 - Favoritos. 5 idiomas (pt-PT, pt-BR, es-ES, en-GB, en-US). Aviso de que não substitui o médico em todos os ecrãs.
 
-## Como se alimenta o conteúdo (igual às receitas)
+## Como se alimenta o conteúdo
+**Desde a migração 0017 os exercícios estão na base de dados e geridos no painel admin (ver [ADMIN-EXERCICIOS.md](ADMIN-EXERCICIOS.md)).** O que está abaixo foi a origem dos 36 exercícios iniciais.
+
 1. Uma entrada em `packages/domain/src/exercises.ts` (categoria, material, idades, nível, séries/repetições).
 2. Os textos nos 5 ficheiros `packages/i18n/src/content/exercises/<idioma>.json`.
 3. Os testes falham se faltar um idioma, um passo ou texto vazio.

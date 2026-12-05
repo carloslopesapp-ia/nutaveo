@@ -14,30 +14,32 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Locale, MessageKey } from "@nutaveo/i18n";
-import { loadExercises, type ExercisesContent } from "@nutaveo/i18n/exercises";
 import {
   EXERCISE_LIMITS,
   addDays,
   ageGroups,
   equipmentList,
-  exerciseCategories,
   exerciseKind,
   suggestedLoad,
   weekStart,
   type AgeGroup,
   type Equipment,
-  type ExerciseCategory,
   type ExerciseSummary,
+  type ExerciseTextFields,
   type ExercisesResponse,
   type PlanItem,
 } from "@nutaveo/domain";
 import { API_URL, ApiError, api } from "../api";
 import { useLocale, useT } from "../i18n";
 
-const catIcon: Record<ExerciseCategory, LucideIcon> = {
+/** Ícones das 7 categorias de origem; uma categoria nova (criada no painel) usa o haltere. */
+const catIcons: Record<string, LucideIcon> = {
   upper: Dumbbell, legs: Footprints, core: Target, cardio: HeartPulse, balance: Scale, stretch: PersonStanding, outdoor: Trees,
 };
-const catKey = (c: ExerciseCategory) => `exercise.cat.${c}` as MessageKey;
+const catIcon = (c: string): LucideIcon => catIcons[c] ?? Dumbbell;
+
+/** As palavras de cada exercício, por slug (vêm da API no idioma da pessoa; o conteúdo é gerido no painel admin). */
+type ExercisesContent = { exercises: Record<string, ExerciseTextFields> };
 const ageKey = (a: AgeGroup) => `exercise.age.${a}` as MessageKey;
 const equipKey = (e: Equipment) => `exercise.equip.${e}` as MessageKey;
 const levelKey = (l: string) => `exercise.level.${l}` as MessageKey;
@@ -52,24 +54,6 @@ function localToday(): string {
 }
 
 const dateLabel = (locale: Locale, date: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...opts, timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
-
-function useExercisesContent() {
-  const locale = useLocale();
-  const [content, setContent] = useState<ExercisesContent | null>(null);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    setFailed(false);
-    loadExercises(locale).then(
-      (c) => alive && setContent(c),
-      () => alive && setFailed(true),
-    );
-    return () => {
-      alive = false;
-    };
-  }, [locale]);
-  return { content, failed };
-}
 
 /** "3 séries de 10 repetições", "3 séries de 30 segundos", "30 minutos"... */
 function useLoadText() {
@@ -91,7 +75,6 @@ type Props = {
 
 export function Exercise({ onClose }: Props) {
   const t = useT();
-  const { content, failed } = useExercisesContent();
   const [data, setData] = useState<ExercisesResponse | null>(null);
   const [error, setError] = useState(false);
   const [tab, setTab] = useState<"library" | "plan">("library");
@@ -104,20 +87,22 @@ export function Exercise({ onClose }: Props) {
   const locale = useLocale();
 
   useEffect(() => {
-    api<ExercisesResponse>("GET", "/me/exercises").then(
+    api<ExercisesResponse>("GET", `/me/exercises?locale=${locale}`).then(
       (r) => {
         setData(r);
         setAge((a) => a ?? r.ageGroup);
       },
       () => setError(true),
     );
-  }, []);
+  }, [locale]);
+
+  const content = useMemo<ExercisesContent | null>(() => (data ? { exercises: Object.fromEntries(data.exercises.map((e) => [e.slug, e.text])) } : null), [data]);
 
   const setFavorite = useCallback((slug: string, favorite: boolean) => {
     setData((d) => d && { ...d, exercises: d.exercises.map((e) => (e.slug === slug ? { ...e, favorite } : e)) });
   }, []);
 
-  if (failed || error) return <p className="error">{t("exercise.loadError")}</p>;
+  if (error) return <p className="error">{t("exercise.loadError")}</p>;
   if (!data || !content) return <p className="muted">{t("common.loading")}</p>;
 
   const current = open ? data.exercises.find((e) => e.slug === open) : null;
@@ -129,6 +114,7 @@ export function Exercise({ onClose }: Props) {
       <ExerciseDetail
         exercise={current}
         content={content}
+        categoryName={data.categories.find((c) => c.slug === current.category)?.name ?? ""}
         age={loadAge}
         initialDate={pickDate ?? localToday()}
         onBack={() => setOpen(null)}
@@ -211,7 +197,7 @@ function Library({ data, content, age, loadAge, onAge, pickDate, onCancelPick, o
   const locale = useLocale();
   const loadText = useLoadText();
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<ExerciseCategory | null>(null);
+  const [cat, setCat] = useState<string | null>(null);
   const [equip, setEquip] = useState<Equipment | null>(null);
   const [onlyFav, setOnlyFav] = useState(false);
 
@@ -265,11 +251,11 @@ function Library({ data, content, age, loadAge, onAge, pickDate, onCancelPick, o
       {data.ageGroup && age === data.ageGroup && <p className="small">{t("exercise.ageHint")}</p>}
 
       <div className="chips" role="group" aria-label={t("exercise.filter.catTitle")}>
-        {exerciseCategories.map((c) => {
-          const Icon = catIcon[c];
+        {data.categories.map(({ slug: c, name }) => {
+          const Icon = catIcon(c);
           return (
             <button key={c} className={cat === c ? "chip on" : "chip"} aria-pressed={cat === c} onClick={() => setCat(cat === c ? null : c)}>
-              <Icon size={14} aria-hidden="true" /> {t(catKey(c))}
+              <Icon size={14} aria-hidden="true" /> {name}
             </button>
           );
         })}
@@ -324,9 +310,9 @@ function Library({ data, content, age, loadAge, onAge, pickDate, onCancelPick, o
 }
 
 /** A imagem vem da API; sem imagem (ainda), mostra o ícone da categoria. */
-function ExerciseImage({ slug, category, className }: { slug: string; category: ExerciseCategory; className: string }) {
+function ExerciseImage({ slug, category, className }: { slug: string; category: string; className: string }) {
   const [failed, setFailed] = useState(false);
-  const Icon = catIcon[category];
+  const Icon = catIcon(category);
   if (failed) {
     return (
       <span className={`${className} placeholder`} aria-hidden="true">
@@ -337,11 +323,34 @@ function ExerciseImage({ slug, category, className }: { slug: string; category: 
   return <img className={className} src={`${API_URL}/exercises/${slug}/image`} alt="" loading="lazy" onError={() => setFailed(true)} />;
 }
 
+/** Imagens 2 a 5 (opcionais): cada uma só aparece se existir. */
+function ExtraImages({ slug }: { slug: string }) {
+  const t = useT();
+  const [gone, setGone] = useState<Set<number>>(new Set());
+  const shown = [2, 3, 4, 5].filter((n) => !gone.has(n));
+  if (shown.length === 0) return null;
+  return (
+    <div className="ex-gallery">
+      {shown.map((n) => (
+        <img
+          key={n}
+          src={`${API_URL}/exercises/${slug}/image${n}`}
+          alt={t("exercise.photo", { n })}
+          loading="lazy"
+          onError={() => setGone((g) => new Set(g).add(n))}
+        />
+      ))}
+    </div>
+  );
+}
+
 // ---------- Ficha do exercício ----------
 
 type DetailProps = {
   exercise: ExerciseSummary;
   content: ExercisesContent;
+  /** Nome da categoria no idioma da pessoa. */
+  categoryName: string;
   age: AgeGroup;
   /** Dia que vem já escolhido na caixa de data. */
   initialDate: string;
@@ -350,7 +359,7 @@ type DetailProps = {
   onAdded: () => void;
 };
 
-function ExerciseDetail({ exercise: e, content, age, initialDate, onBack, onFavorite, onAdded }: DetailProps) {
+function ExerciseDetail({ exercise: e, content, categoryName, age, initialDate, onBack, onFavorite, onAdded }: DetailProps) {
   const t = useT();
   const loadText = useLoadText();
   const text = content.exercises[e.slug];
@@ -389,7 +398,7 @@ function ExerciseDetail({ exercise: e, content, age, initialDate, onBack, onFavo
   };
 
   const today = localToday();
-  const Icon = catIcon[e.category];
+  const Icon = catIcon(e.category);
 
   return (
     <section className="panel recipe exercise-detail">
@@ -397,6 +406,7 @@ function ExerciseDetail({ exercise: e, content, age, initialDate, onBack, onFavo
         <ArrowLeft size={16} aria-hidden="true" /> {t("exercise.back")}
       </button>
       <ExerciseImage slug={e.slug} category={e.category} className="recipe-hero" />
+      <ExtraImages slug={e.slug} />
       {!videoFailed && (
         <video
           className="ex-video"
@@ -414,7 +424,7 @@ function ExerciseDetail({ exercise: e, content, age, initialDate, onBack, onFavo
       <p className="muted">{text.summary}</p>
       <div className="chips">
         <span className="chip static">
-          <Icon size={14} aria-hidden="true" /> {t(catKey(e.category))}
+          <Icon size={14} aria-hidden="true" /> {categoryName}
         </span>
         {e.equipment.map((x) => (
           <span key={x} className="chip static">
@@ -461,6 +471,26 @@ function ExerciseDetail({ exercise: e, content, age, initialDate, onBack, onFavo
           <li key={i}>{s}</li>
         ))}
       </ol>
+      {text.tips && text.tips.length > 0 && (
+        <>
+          <h3>{t("exercise.tips")}</h3>
+          <ul className="ex-lines">
+            {text.tips.map((s, i) => (
+              <li key={i}>{s}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {text.benefits && text.benefits.length > 0 && (
+        <>
+          <h3>{t("exercise.benefits")}</h3>
+          <ul className="ex-lines">
+            {text.benefits.map((s, i) => (
+              <li key={i}>{s}</li>
+            ))}
+          </ul>
+        </>
+      )}
       {text.care && (
         <ul className="advice">
           <li className="advice-attention">
@@ -634,7 +664,7 @@ function Plan({ content, version, onChanged, onOpen, onAdd }: PlanProps) {
           <p className="small">{t("exercise.plan.empty")}</p>
         ) : (
           <ul className="plan-items">
-            {list.map((i) => (
+            {list.filter((i) => content.exercises[i.slug]).map((i) => (
               <li key={i.id} className={i.done ? "done" : undefined}>
                 <button
                   type="button"
@@ -646,7 +676,7 @@ function Plan({ content, version, onChanged, onOpen, onAdd }: PlanProps) {
                   {i.done ? <CircleCheck size={22} aria-hidden="true" /> : <Circle size={22} aria-hidden="true" />}
                 </button>
                 <button type="button" className="plan-name" onClick={() => onOpen(i.slug)}>
-                  {content.exercises[i.slug]?.title ?? i.slug}
+                  {content.exercises[i.slug]!.title}
                 </button>
                 <button type="button" className="icon-btn" aria-label={t("exercise.plan.remove")} onClick={() => void remove(i)}>
                   <Trash2 size={18} aria-hidden="true" />

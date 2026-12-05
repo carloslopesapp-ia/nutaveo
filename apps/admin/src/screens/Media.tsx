@@ -73,7 +73,7 @@ export function Media({ kind }: { kind: MediaKind }) {
   );
 }
 
-function Slot(props: { kind: MediaKind; slug: string; slot: string; type: MediaType; has: boolean; version: number; onChanged: () => void }) {
+export function Slot(props: { kind: MediaKind; slug: string; slot: string; type: MediaType; has: boolean; version: number; onChanged: () => void }) {
   const { kind, slug, slot, type, has, version, onChanged } = props;
   const t = useT();
   const input = useRef<HTMLInputElement>(null);

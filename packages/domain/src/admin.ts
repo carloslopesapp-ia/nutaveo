@@ -30,7 +30,7 @@ export const isMediaKind = (v: string): v is MediaKind => (mediaKinds as readonl
 /** As molduras de cada tipo de conteúdo. */
 export const mediaSlots: Record<MediaKind, Record<string, MediaType>> = {
   recipes: { image: "image" },
-  exercises: { image: "image", video: "video" },
+  exercises: { image: "image", image2: "image", image3: "image", image4: "image", image5: "image", video: "video" },
   waste: { before: "image", after: "image" },
 };
 
@@ -43,6 +43,9 @@ export function mediaSlugs(kind: MediaKind): string[] {
 /** Onde o ficheiro fica no R2 (as mesmas chaves que as rotas públicas já leem). */
 export function mediaKey(kind: MediaKind, slug: string, slot: string, ext: string): string {
   if (kind === "waste") return `waste/${slug}-${slot}.${ext}`;
+  // Exercícios: a 1.ª imagem é exercises/<slug>.webp; as outras exercises/<slug>-2.webp ... -5.webp.
+  const n = /^image([2-5])$/.exec(slot)?.[1];
+  if (kind === "exercises" && n) return `exercises/${slug}-${n}.${ext}`;
   return `${kind}/${slug}.${ext}`;
 }
 

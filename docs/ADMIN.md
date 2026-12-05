@@ -21,3 +21,5 @@ Analogia: até aqui o menu do restaurante estava impresso (conteúdo no código)
 3. Exercícios, dicas e desperdício. 4. Dicionário, perigos e aditivos (campo "revisto por profissional"). 5. Consulta: tabelas, utilizadores, pagamentos.
 
 ## Fase 2 (receitas): ver [ADMIN-RECEITAS.md](ADMIN-RECEITAS.md)
+
+## Fase 3 (exercícios): ver [ADMIN-EXERCICIOS.md](ADMIN-EXERCICIOS.md)
