@@ -87,6 +87,9 @@ export function recipeSheetHtml(recipe: AdminRecipe, t: T, locale: string, photo
   const ingredients = recipe.ingredients.map((i) => `<li><span>${esc(measure(i.qty, i.unit))}</span> ${esc(i.name)}${i.note ? ` <em>(${esc(i.note)})</em>` : ""}</li>`).join("");
   const seasonings = recipe.seasonings.map((s) => `<li><span>${esc(measure(s.qty, s.unit))}</span> ${esc(s.name)}</li>`).join("");
   const steps = recipe.steps.map((s) => `<li>${esc(s.text)}</li>`).join("");
+  const extra = (title: string, list: { text: string }[]) => (list.length ? `<h2>${esc(title)}</h2><ul class="plain">${list.map((x) => `<li>${esc(x.text)}</li>`).join("")}</ul>` : "");
+  const benefits = extra(t("admin.rb.benefits"), recipe.benefits ?? []);
+  const subs = extra(t("admin.rb.subs"), recipe.substitutions ?? []);
   const tags = recipe.tags.final.map((k) => `<i>${esc(tagName(k))}</i>`).join("");
 
   // ---- Página 2: lista de compras (produto, quantidade, preço, supermercado) ----
@@ -151,6 +154,7 @@ li{padding:2px 0;break-inside:avoid}
 ul li span{font-weight:700;margin-right:3px}
 ol{padding-left:20px}
 ol li{padding:3px 0}
+ul.plain li{padding:2px 0 2px 12px;position:relative}ul.plain li::before{content:"\\2022";position:absolute;left:0;color:#26582E;font-weight:700}
 em{color:#6a786f}
 .micros{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
 .micro h2{margin-top:0!important}
@@ -183,7 +187,7 @@ table.shop tr.sub td{font-weight:700;border-bottom:none;padding-top:6px}
 </style></head><body><div id="sheet"><div id="main">
 <header><div class="txt"><h1>${esc(recipe.title)}</h1>${recipe.description ? `<p class="desc">${esc(recipe.description)}</p>` : ""}${tags ? `<div class="tags">${tags}</div>` : ""}</div>${photo ? `<img class="photo" src="${esc(photo)}" alt="">` : ""}</header>
 <div class="chips">${chips.join("")}</div>
-<div class="cols"><section><h2>${esc(t("admin.rb.ingredients"))}</h2><ul>${ingredients}</ul>${seasonings ? `<h2>${esc(t("admin.rb.seasonings"))}</h2><ul>${seasonings}</ul>` : ""}</section><section><h2>${esc(t("admin.rb.steps"))}</h2><ol>${steps}</ol></section></div>
+<div class="cols"><section><h2>${esc(t("admin.rb.ingredients"))}</h2><ul>${ingredients}</ul>${seasonings ? `<h2>${esc(t("admin.rb.seasonings"))}</h2><ul>${seasonings}</ul>` : ""}</section><section><h2>${esc(t("admin.rb.steps"))}</h2><ol>${steps}</ol>${benefits}${subs}</section></div>
 ${vitamins || minerals ? `<div class="micros">${vitamins}${minerals}</div>` : ""}
 </div>
 <div class="boxes">${boxes}</div>

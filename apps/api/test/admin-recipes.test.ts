@@ -212,6 +212,30 @@ describe("receitas no painel: nutrientes, etiquetas, passos", () => {
     expect((await a.json("DELETE", `/admin/recipes/${other}/steps/${ids[1]}`)).status).toBe(404);
   });
 
+  it("benefícios e substituições: listas separadas dos passos, com ordem própria", async () => {
+    const a = await admin();
+    const id = await newRecipe(a, "PT");
+    const add = async (kind: string, text: string) => (await a.json<{ id: string }>("POST", `/admin/recipes/${id}/steps`, { text, kind })).body.id;
+    await add("step", "Cozer");
+    const b1 = await add("benefit", "Rico em fibra");
+    const b2 = await add("benefit", "Pouca gordura");
+    const s1 = await add("substitution", "Natas por iogurte");
+    expect((await a.json("POST", `/admin/recipes/${id}/steps`, { text: "x", kind: "outra" })).status).toBe(400);
+    let r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.steps.map((s) => s.text)).toEqual(["Cozer"]);
+    expect(r.benefits.map((s) => [s.position, s.text])).toEqual([[0, "Rico em fibra"], [1, "Pouca gordura"]]);
+    expect(r.substitutions.map((s) => s.text)).toEqual(["Natas por iogurte"]);
+    // A ordem só vale dentro da mesma lista.
+    expect((await a.json("PUT", `/admin/recipes/${id}/steps-order`, { ids: [b2, b1] })).status).toBe(400);
+    expect((await a.json("PUT", `/admin/recipes/${id}/steps-order`, { ids: [b2, b1], kind: "benefit" })).status).toBe(200);
+    expect((await a.json("PUT", `/admin/recipes/${id}/steps/${s1}`, { text: "Natas por iogurte grego" })).status).toBe(200);
+    expect((await a.json("DELETE", `/admin/recipes/${id}/steps/${b2}`)).status).toBe(200);
+    r = (await a.json<AdminRecipe>("GET", `/admin/recipes/${id}`)).body;
+    expect(r.benefits.map((s) => [s.position, s.text])).toEqual([[0, "Rico em fibra"]]);
+    expect(r.substitutions.map((s) => s.text)).toEqual(["Natas por iogurte grego"]);
+    expect(r.steps.map((s) => [s.position, s.text])).toEqual([[0, "Cozer"]]);
+  });
+
   it("só publica receitas completas", async () => {
     const a = await admin();
     const id = await newRecipe(a, "PT");

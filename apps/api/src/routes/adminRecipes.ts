@@ -5,7 +5,7 @@
  * GET             /admin/foods?country=PT&q=arroz     ingredientes: só a tabela oficial desse país
  * GET/POST        /admin/recipes                      GET/PUT/DELETE /admin/recipes/:id
  * POST            /admin/recipes/:id/ingredients      PUT/DELETE .../ingredients/:ingId
- * POST            /admin/recipes/:id/steps            PUT/DELETE .../steps/:stepId    PUT .../steps-order
+ * POST            /admin/recipes/:id/steps            PUT/DELETE .../steps/:stepId    PUT .../steps-order  (body.kind: step | benefit | substitution)
  * PUT/DELETE      /admin/recipes/:id/image            carregar ficheiro / tirar
  * POST            /admin/recipes/:id/image/generate   IA (candidata, só entra com /accept)
  * GET             /admin/recipes/:id/image[?candidate=1]   POST .../image/accept   DELETE .../image/candidate
@@ -16,7 +16,7 @@
 import { Hono } from "hono";
 import { and, asc, count, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
-import { RECIPE_LIMITS_ADMIN, costTotals, countries, matchCostLines, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminSupermarket, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeStatus } from "@nutaveo/domain";
+import { RECIPE_LIMITS_ADMIN, costTotals, countries, matchCostLines, densityOf, difficultyLevels, ingredientUnits, isCountUnit, isIngredientUnit, isTagKey, recipeFoodTable, recipeListKinds, recipeStatuses, toGrams, type AdminCategory, type AdminRecipeListItem, type AdminSupermarket, type AdminTag, type CostSource, type Country, type DifficultyLevel, type FoodTableSource, type RecipeListKind, type RecipeStatus } from "@nutaveo/domain";
 import { locales, type Locale } from "@nutaveo/i18n";
 import { requireAdmin } from "../admin";
 import { PriceNotFound } from "../ai/cost";
@@ -441,9 +441,10 @@ adminRecipes.delete("/recipes/:id/seasonings/:sid", async (c) => {
   return c.json({ ok: true });
 });
 
-// ---------- Passos ----------
+// ---------- Passos, benefícios e substituições (3 listas iguais, separadas por "kind") ----------
 
-const stepInput = z.object({ text: z.string().trim().min(1).max(L.stepMax) });
+const stepInput = z.object({ text: z.string().trim().min(1).max(L.stepMax), kind: z.enum(recipeListKinds).default("step") });
+const kindOf = (k: unknown): RecipeListKind => (recipeListKinds as readonly string[]).includes(k as string) ? (k as RecipeListKind) : "step";
 
 adminRecipes.post("/recipes/:id/steps", async (c) => {
   const id = c.req.param("id");
@@ -451,19 +452,20 @@ adminRecipes.post("/recipes/:id/steps", async (c) => {
   if (!p.success) return bad(c);
   const [r] = await c.var.db.select({ id: recipe.id }).from(recipe).where(eq(recipe.id, id));
   if (!r) return c.json({ error: "not_found" }, 404);
-  const [{ n, max }] = await c.var.db.select({ n: count(), max: sql<number>`coalesce(max(${recipeStep.position}), -1)` }).from(recipeStep).where(eq(recipeStep.recipeId, id));
+  const same = and(eq(recipeStep.recipeId, id), eq(recipeStep.kind, p.data.kind));
+  const [{ n, max }] = await c.var.db.select({ n: count(), max: sql<number>`coalesce(max(${recipeStep.position}), -1)` }).from(recipeStep).where(same);
   if (Number(n) >= L.stepsMax) return c.json({ error: "too_many" }, 422);
   const stepId = newId("stp");
-  await c.var.db.insert(recipeStep).values({ id: stepId, recipeId: id, position: Number(max) + 1, text: p.data.text });
+  await c.var.db.insert(recipeStep).values({ id: stepId, recipeId: id, kind: p.data.kind, position: Number(max) + 1, text: p.data.text });
   await touch(c, id);
   return c.json({ ok: true, id: stepId });
 });
 
 adminRecipes.put("/recipes/:id/steps-order", async (c) => {
   const id = c.req.param("id");
-  const p = z.object({ ids: z.array(z.string()).max(L.stepsMax) }).safeParse(await c.req.json().catch(() => null));
+  const p = z.object({ ids: z.array(z.string()).max(L.stepsMax), kind: z.enum(recipeListKinds).default("step") }).safeParse(await c.req.json().catch(() => null));
   if (!p.success) return bad(c);
-  const current = await c.var.db.select({ id: recipeStep.id }).from(recipeStep).where(eq(recipeStep.recipeId, id));
+  const current = await c.var.db.select({ id: recipeStep.id }).from(recipeStep).where(and(eq(recipeStep.recipeId, id), eq(recipeStep.kind, p.data.kind)));
   const same = current.length === p.data.ids.length && new Set(p.data.ids).size === p.data.ids.length && current.every((s) => p.data.ids.includes(s.id));
   if (!same) return bad(c, "order");
   for (const [i, stepId] of p.data.ids.entries()) await c.var.db.update(recipeStep).set({ position: i }).where(and(eq(recipeStep.id, stepId), eq(recipeStep.recipeId, id)));
@@ -483,10 +485,10 @@ adminRecipes.put("/recipes/:id/steps/:stepId", async (c) => {
 
 adminRecipes.delete("/recipes/:id/steps/:stepId", async (c) => {
   const { id, stepId } = c.req.param();
-  const res = await c.var.db.delete(recipeStep).where(and(eq(recipeStep.id, stepId), eq(recipeStep.recipeId, id))).returning({ id: recipeStep.id });
+  const res = await c.var.db.delete(recipeStep).where(and(eq(recipeStep.id, stepId), eq(recipeStep.recipeId, id))).returning({ id: recipeStep.id, kind: recipeStep.kind });
   if (res.length === 0) return c.json({ error: "not_found" }, 404);
-  // Fecha o buraco na ordem (0,1,2...).
-  const rest = await c.var.db.select({ id: recipeStep.id }).from(recipeStep).where(eq(recipeStep.recipeId, id)).orderBy(asc(recipeStep.position));
+  // Fecha o buraco na ordem (0,1,2...) só dentro da mesma lista.
+  const rest = await c.var.db.select({ id: recipeStep.id }).from(recipeStep).where(and(eq(recipeStep.recipeId, id), eq(recipeStep.kind, kindOf(res[0]!.kind)))).orderBy(asc(recipeStep.position));
   for (const [i, s] of rest.entries()) await c.var.db.update(recipeStep).set({ position: i }).where(eq(recipeStep.id, s.id));
   await touch(c, id);
   return c.json({ ok: true });
